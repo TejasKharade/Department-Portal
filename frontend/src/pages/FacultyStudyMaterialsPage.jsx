@@ -1,0 +1,482 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { API_BASE_URL, apiRequest } from "../api";
+import { useAuth } from "../context/AuthContext.jsx";
+import "./FacultyStudyMaterialsPage.css";
+
+function formatFileSize(size = 0) {
+  if (size < 1024) return `${size} B`;
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function FacultyStudyMaterialsPage() {
+  const { user, isLoading: isRestoringSession } = useAuth();
+  const [materials, setMaterials] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [courseCode, setCourseCode] = useState("");
+  const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [isCreating, setIsCreating] = useState(false);
+  const [addingToId, setAddingToId] = useState("");
+  const [removingFileId, setRemovingFileId] = useState("");
+  const [deletingMaterialId, setDeletingMaterialId] = useState("");
+  const [downloadingFileId, setDownloadingFileId] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    if (!user?.facultyId) {
+      setIsLoading(false);
+      return;
+    }
+
+    let isMounted = true;
+
+    async function loadMaterials() {
+      setIsLoading(true);
+      setError("");
+
+      try {
+        const [materialResult, courseResult] = await Promise.all([
+          apiRequest("/faculty/study-materials"),
+          apiRequest("/faculty/courses"),
+        ]);
+
+        if (isMounted) {
+          setMaterials(materialResult.data);
+          setCourses(courseResult.data);
+        }
+      } catch (requestError) {
+        if (isMounted) {
+          setError(requestError.message || "Could not load study materials.");
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadMaterials();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [user?.facultyId]);
+
+  const visibleMaterials = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return materials;
+
+    return materials.filter(
+      (material) =>
+        material.title.toLowerCase().includes(query) ||
+        material.courseCode.toLowerCase().includes(query) ||
+        material.description.toLowerCase().includes(query)
+    );
+  }, [materials, search]);
+
+  async function handleCreate(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    setError("");
+    setSuccess("");
+    setIsCreating(true);
+
+    try {
+      const result = await apiRequest("/study-materials", {
+        method: "POST",
+        body: new FormData(form),
+      });
+
+      setMaterials((current) => [result.data, ...current]);
+      form.reset();
+      setCourseCode("");
+      setSuccess("Study material created.");
+    } catch (requestError) {
+      setError(requestError.message || "Could not create study material.");
+    } finally {
+      setIsCreating(false);
+    }
+  }
+
+  async function handleAddFiles(event, materialId) {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    setError("");
+    setSuccess("");
+    setAddingToId(materialId);
+
+    try {
+      const result = await apiRequest(
+        `/study-materials/${materialId}/files`,
+        {
+          method: "POST",
+          body: new FormData(form),
+        }
+      );
+
+      setMaterials((current) =>
+        current.map((material) =>
+          material._id === materialId ? result.data : material
+        )
+      );
+      form.reset();
+      setSuccess("Files added.");
+    } catch (requestError) {
+      setError(requestError.message || "Could not add files.");
+    } finally {
+      setAddingToId("");
+    }
+  }
+
+  async function handleRemoveFile(materialId, fileId) {
+    if (!window.confirm("Remove this file from the study material?")) return;
+
+    setError("");
+    setSuccess("");
+    setRemovingFileId(fileId);
+
+    try {
+      const result = await apiRequest(
+        `/study-materials/${materialId}/files/${fileId}`,
+        { method: "DELETE" }
+      );
+
+      setMaterials((current) =>
+        current.map((material) =>
+          material._id === materialId ? result.data : material
+        )
+      );
+      setSuccess("File removed.");
+    } catch (requestError) {
+      setError(requestError.message || "Could not remove this file.");
+    } finally {
+      setRemovingFileId("");
+    }
+  }
+
+  async function handleDeleteMaterial(material) {
+    const shouldDelete = window.confirm(
+      `Delete “${material.title}” and all of its attached files?`
+    );
+
+    if (!shouldDelete) return;
+
+    setError("");
+    setSuccess("");
+    setDeletingMaterialId(material._id);
+
+    try {
+      await apiRequest(`/study-materials/${material._id}`, {
+        method: "DELETE",
+      });
+
+      setMaterials((current) =>
+        current.filter((item) => item._id !== material._id)
+      );
+      setSuccess("Study material and its files deleted.");
+    } catch (requestError) {
+      setError(requestError.message || "Could not delete the study material.");
+    } finally {
+      setDeletingMaterialId("");
+    }
+  }
+
+  async function handleDownload(materialId, file) {
+    setError("");
+    setDownloadingFileId(file._id);
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/study-materials/${materialId}/files/${file._id}/download`,
+        { credentials: "include" }
+      );
+
+      if (!response.ok) {
+        let result = null;
+
+        try {
+          result = await response.json();
+        } catch {
+          // The server may return a non-JSON error response.
+        }
+
+        throw new Error(result?.message || "Could not download this file.");
+      }
+
+      const blob = await response.blob();
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = file.fileName || "study-material";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (requestError) {
+      setError(requestError.message || "Could not download this file.");
+    } finally {
+      setDownloadingFileId("");
+    }
+  }
+
+  if (isRestoringSession) {
+    return (
+      <main className="faculty-materials-state">
+        <p>Loading your account…</p>
+      </main>
+    );
+  }
+
+  if (!user?.facultyId) {
+    return (
+      <main className="faculty-materials-state">
+        <h1>Study materials</h1>
+        <p>Sign in as faculty to manage course materials.</p>
+        <Link to="/login/faculty">Go to faculty login</Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="faculty-materials-page">
+      <Link className="faculty-materials-back" to="/faculty">
+        ← Faculty dashboard
+      </Link>
+
+      <header className="faculty-materials-heading">
+        <p className="faculty-materials-kicker">COURSE RESOURCES</p>
+        <h1>Study materials</h1>
+        <p>Create a resource and attach one or more files for a course.</p>
+      </header>
+
+      {error && <p className="faculty-materials-error" role="alert">{error}</p>}
+      {success && (
+        <p className="faculty-materials-success" role="status">{success}</p>
+      )}
+
+      <section className="faculty-material-create">
+        <div className="faculty-material-section-heading">
+          <h2>Add study material</h2>
+          <p>Enter the exact course code used by the department.</p>
+        </div>
+
+        <div className="faculty-material-create-layout">
+          <form className="faculty-material-form" onSubmit={handleCreate}>
+            <div className="faculty-material-form-grid">
+              <label>
+                Course code
+                <input
+                  name="courseCode"
+                  value={courseCode}
+                  onChange={(event) => setCourseCode(event.target.value)}
+                  placeholder="e.g. 2646PC11"
+                  required
+                />
+              </label>
+
+              <label>
+                Title
+                <input name="title" placeholder="Material title" required />
+              </label>
+            </div>
+
+            <label>
+              Description
+              <textarea
+                name="description"
+                rows="3"
+                placeholder="Briefly describe these resources"
+                required
+              />
+            </label>
+
+            <label>
+              Files
+              <input name="files" type="file" multiple required />
+            </label>
+
+            <button type="submit" disabled={isCreating}>
+              {isCreating ? "Creating…" : "Create study material"}
+            </button>
+          </form>
+
+          <aside className="faculty-course-reference">
+          <div className="faculty-course-reference-heading">
+            <div>
+              <h3>Course code reference</h3>
+              <p>Use the exact course code when creating a resource.</p>
+            </div>
+            <span>{courses.length} active courses</span>
+          </div>
+
+          {isLoading ? (
+            <p className="faculty-course-reference-empty">Loading courses…</p>
+          ) : courses.length === 0 ? (
+            <p className="faculty-course-reference-empty">
+              No active courses are available.
+            </p>
+          ) : (
+            <div className="faculty-course-reference-list">
+              {courses.map((course) => (
+                <div className="faculty-course-reference-row" key={course._id}>
+                  <code>{course.code}</code>
+                  <span>{course.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCourseCode(course.code);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    aria-label={`Use course code ${course.code}`}
+                  >
+                    Use code
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          </aside>
+        </div>
+      </section>
+
+      <section className="faculty-material-history">
+        <div className="faculty-material-section-heading">
+          <p className="faculty-materials-kicker">SHARED RESOURCES</p>
+          <h2>Course materials</h2>
+        </div>
+
+        <label className="faculty-material-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search by course, title, or description"
+            aria-label="Search study materials"
+          />
+        </label>
+
+        {isLoading ? (
+          <p className="faculty-materials-empty">Loading materials…</p>
+        ) : visibleMaterials.length === 0 ? (
+          <p className="faculty-materials-empty">
+            {materials.length === 0
+              ? "No study materials have been added yet."
+              : "No materials match your search."}
+          </p>
+        ) : (
+          <div className="faculty-material-scrollbox">
+            <div className="faculty-material-list">
+              {visibleMaterials.map((material) => {
+                const isOwner = String(material.createdBy) === String(user.id);
+
+                return (
+                  <article className="faculty-material-card" key={material._id}>
+                    <div className="faculty-material-card-heading">
+                      <div>
+                        <span className="faculty-material-course">
+                          {material.courseCode}
+                        </span>
+                        <h3>{material.title}</h3>
+                      </div>
+                      <div className="faculty-material-card-tools">
+                        <span className="faculty-material-count">
+                          {material.files.length}{" "}
+                          {material.files.length === 1 ? "file" : "files"}
+                        </span>
+                        {isOwner && (
+                          <button
+                            type="button"
+                            className="faculty-material-delete-record"
+                            onClick={() => handleDeleteMaterial(material)}
+                            disabled={deletingMaterialId === material._id}
+                          >
+                            {deletingMaterialId === material._id
+                              ? "Deleting…"
+                              : "Delete material"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="faculty-material-description">
+                      {material.description}
+                    </p>
+
+                    <div className="faculty-material-files">
+                      {material.files.map((file) => (
+                        <div className="faculty-material-file" key={file._id}>
+                          <div>
+                            <strong>{file.fileName}</strong>
+                            <small>{formatFileSize(file.fileSize)}</small>
+                          </div>
+
+                          <div className="faculty-material-file-actions">
+                            <button
+                              type="button"
+                              onClick={() => handleDownload(material._id, file)}
+                              disabled={downloadingFileId === file._id}
+                            >
+                              {downloadingFileId === file._id
+                                ? "Downloading…"
+                                : "Download"}
+                            </button>
+
+                            {isOwner && (
+                              <button
+                                type="button"
+                                className="faculty-material-remove"
+                                onClick={() =>
+                                  handleRemoveFile(material._id, file._id)
+                                }
+                                disabled={removingFileId === file._id}
+                              >
+                                {removingFileId === file._id
+                                  ? "Removing…"
+                                  : "Remove"}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {isOwner && (
+                      <form
+                        className="faculty-material-add-files"
+                        onSubmit={(event) =>
+                          handleAddFiles(event, material._id)
+                        }
+                      >
+                        <label>
+                          Add files
+                          <input name="files" type="file" multiple required />
+                        </label>
+                        <button
+                          type="submit"
+                          disabled={addingToId === material._id}
+                        >
+                          {addingToId === material._id
+                            ? "Uploading…"
+                            : "Add files"}
+                        </button>
+                      </form>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default FacultyStudyMaterialsPage;

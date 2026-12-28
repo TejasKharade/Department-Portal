@@ -1,0 +1,299 @@
+.student-dashboard {
+  width: min(100% - 40px, 1180px);
+  margin: 22px auto 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.student-dashboard-state {
+  padding: 30px;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgb(29 47 84 / 8%);
+}
+
+.student-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 62px;
+  margin-bottom: 27px;
+  padding: 0 4px;
+}
+
+.student-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #17395b;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.student-brand:hover,
+.student-section-card:hover {
+  text-decoration: none;
+}
+
+.student-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: #173d60;
+}
+
+.student-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #596579;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.student-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #cce5e1;
+  border-radius: 50%;
+  color: #176d68;
+  background: #e9f6f3;
+  font-size: 12px;
+}
+
+.student-account a {
+  color: #53647a;
+  font-size: 12px;
+}
+
+.student-account button {
+  padding: 8px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  color: #34445b;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.student-account button:hover {
+  border-color: #aab9ca;
+  background: #f8fafc;
+}
+
+.student-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 190px;
+  padding: clamp(25px, 5vw, 42px);
+  overflow: hidden;
+  border: 1px solid #244e70;
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 15%, rgb(95 194 178 / 24%), transparent 25%),
+    linear-gradient(120deg, #142d4d, #1b5067);
+  box-shadow: 0 14px 32px rgb(18 48 76 / 13%);
+}
+
+.student-kicker {
+  margin: 0 0 9px;
+  color: #92d9ce;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.student-welcome h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.student-welcome p:last-child {
+  margin: 0;
+  color: #cfdae7;
+  font-size: 14px;
+}
+
+.track-pill {
+  min-width: 170px;
+  padding: 15px 17px;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.track-pill span,
+.track-pill strong {
+  display: block;
+}
+
+.track-pill span {
+  margin-bottom: 6px;
+  color: #c4d5df;
+  font-size: 11px;
+}
+
+.track-pill strong {
+  color: #fff;
+  font-size: 15px;
+}
+
+.student-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.student-section-card {
+  position: relative;
+  display: flex;
+  min-height: 196px;
+  flex-direction: column;
+  padding: 21px 22px 44px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  color: inherit;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.student-section-card:hover {
+  transform: translateY(-2px);
+  border-color: #b8d4d0;
+  box-shadow: 0 12px 28px rgb(26 49 78 / 9%);
+}
+
+.student-section-card:focus-visible {
+  outline: 3px solid rgb(50 143 138 / 35%);
+  outline-offset: 3px;
+}
+
+.section-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.section-card-number {
+  color: #25857f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.section-card-label {
+  color: #8b96a6;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.section-card-title {
+  color: #17395b;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.section-card-description {
+  max-width: 380px;
+  margin-top: 8px;
+  color: #718095;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.section-card-arrow {
+  position: absolute;
+  right: 21px;
+  bottom: 16px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: #176d68;
+  background: #e9f6f3;
+  font-size: 17px;
+  transition: transform 160ms ease;
+}
+
+.student-section-card:hover .section-card-arrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 680px) {
+  .student-dashboard {
+    width: min(100% - 28px, 1180px);
+    margin-top: 12px;
+  }
+
+  .student-topbar {
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .student-account {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .student-prn {
+    display: none;
+  }
+
+  .student-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .track-pill {
+    width: 100%;
+  }
+
+  .student-sections {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .student-section-card {
+    min-height: 170px;
+  }
+}
+
+@media (max-width: 390px) {
+  .student-brand {
+    font-size: 12px;
+  }
+
+  .student-account {
+    gap: 6px;
+  }
+
+  .student-account button {
+    padding: 7px 9px;
+  }
+}

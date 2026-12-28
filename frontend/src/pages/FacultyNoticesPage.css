@@ -1,0 +1,259 @@
+.faculty-notices-page,
+.faculty-notices-state {
+  width: min(100% - 40px, 940px);
+  margin: 32px auto 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.faculty-notices-state {
+  padding: 30px;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.faculty-notices-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #53647a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.faculty-notices-heading {
+  margin-bottom: 24px;
+}
+
+.faculty-notices-kicker {
+  margin: 0 0 8px;
+  color: #25857f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.faculty-notices-heading h1 {
+  margin: 0 0 7px;
+  color: #172b46;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.faculty-notices-heading > p:last-child {
+  margin: 0;
+  color: #718095;
+  font-size: 14px;
+}
+
+.faculty-notice-create,
+.faculty-notice-card {
+  padding: 21px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
+}
+
+.faculty-notice-section-heading {
+  margin-bottom: 16px;
+}
+
+.faculty-notice-section-heading h2 {
+  margin: 0;
+  color: #20344f;
+  font-size: 17px;
+}
+
+.faculty-notice-section-heading p:not(.faculty-notices-kicker) {
+  margin: 6px 0 0;
+  color: #7a8799;
+  font-size: 12px;
+}
+
+.faculty-notice-form,
+.faculty-notice-edit-form {
+  display: grid;
+  gap: 13px;
+}
+
+.faculty-notice-form label,
+.faculty-notice-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #35465d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.faculty-notice-form input,
+.faculty-notice-form textarea,
+.faculty-notice-form select,
+.faculty-notice-edit-form input,
+.faculty-notice-edit-form textarea,
+.faculty-notice-edit-form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  outline: none;
+  color: #263750;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.faculty-notice-form textarea,
+.faculty-notice-edit-form textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.faculty-notice-form input:focus,
+.faculty-notice-form textarea:focus,
+.faculty-notice-form select:focus,
+.faculty-notice-edit-form input:focus,
+.faculty-notice-edit-form textarea:focus,
+.faculty-notice-edit-form select:focus {
+  border-color: #328f8a;
+  box-shadow: 0 0 0 3px rgb(50 143 138 / 12%);
+}
+
+.faculty-notice-form > button,
+.faculty-notice-actions button {
+  justify-self: start;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  background: #173d60;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.faculty-notice-form > button:disabled,
+.faculty-notice-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.faculty-notice-history {
+  margin-top: 28px;
+}
+
+.faculty-notice-list {
+  display: grid;
+  gap: 13px;
+}
+
+.faculty-notice-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faculty-notice-date {
+  margin: 0 0 7px;
+  color: #25857f;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.faculty-notice-card h3 {
+  margin: 0;
+  color: #20344f;
+  font-size: 15px;
+}
+
+.faculty-notice-track {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #176d68;
+  background: #e9f6f3;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.faculty-notice-description {
+  margin: 13px 0 0;
+  color: #5f6d81;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.faculty-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.faculty-notice-actions .notice-cancel-button {
+  border-color: #dce2ea;
+  color: #53647a;
+  background: #fff;
+}
+
+.faculty-notice-actions .notice-deactivate-button {
+  border-color: #efd0cd;
+  color: #9e3028;
+  background: #fff7f6;
+}
+
+.faculty-notices-empty {
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px dashed #d4dce7;
+  border-radius: 12px;
+  color: #7c899b;
+  background: rgb(255 255 255 / 70%);
+  font-size: 12px;
+  text-align: center;
+}
+
+.faculty-notices-error,
+.faculty-notices-success {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.faculty-notices-error {
+  border: 1px solid #f0c4c1;
+  color: #9e3028;
+  background: #fff5f4;
+}
+
+.faculty-notices-success {
+  border: 1px solid #b9dfce;
+  color: #176c49;
+  background: #effaf4;
+}
+
+@media (max-width: 580px) {
+  .faculty-notices-page,
+  .faculty-notices-state {
+    width: min(100% - 28px, 940px);
+    margin-top: 20px;
+  }
+
+  .faculty-notice-create,
+  .faculty-notice-card {
+    padding: 17px;
+  }
+
+  .faculty-notice-card-heading {
+    flex-direction: column;
+  }
+}

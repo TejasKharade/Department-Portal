@@ -1,0 +1,309 @@
+.faculty-leave-page,
+.faculty-leave-state {
+  width: min(100% - 40px, 940px);
+  margin: 32px auto 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.faculty-leave-state {
+  padding: 30px;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.faculty-leave-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #53647a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.faculty-leave-heading {
+  margin-bottom: 24px;
+}
+
+.faculty-leave-kicker {
+  margin: 0 0 8px;
+  color: #25857f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.faculty-leave-heading h1 {
+  margin: 0 0 7px;
+  color: #172b46;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.faculty-leave-heading > p:last-child {
+  margin: 0;
+  color: #718095;
+  font-size: 14px;
+}
+
+.faculty-leave-list {
+  display: grid;
+  gap: 15px;
+}
+
+.faculty-leave-card {
+  padding: 21px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
+}
+
+.faculty-leave-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faculty-pending-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #8a6212;
+  background: #fff5d9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.faculty-leave-card h2 {
+  margin: 0;
+  color: #20344f;
+  font-size: 17px;
+}
+
+.faculty-student-meta,
+.faculty-request-sent {
+  margin: 5px 0 0;
+  color: #8490a1;
+  font-size: 11px;
+}
+
+.faculty-request-sent {
+  flex: 0 0 auto;
+}
+
+.faculty-leave-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.faculty-leave-dates > div {
+  padding: 12px 13px;
+  border: 1px solid #edf0f4;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.faculty-leave-dates span,
+.faculty-leave-dates strong {
+  display: block;
+}
+
+.faculty-leave-dates span {
+  margin-bottom: 5px;
+  color: #8994a4;
+  font-size: 10px;
+}
+
+.faculty-leave-dates strong {
+  color: #35465d;
+  font-size: 12px;
+}
+
+.faculty-request-reason {
+  margin-top: 17px;
+}
+
+.faculty-request-reason h3,
+.faculty-proof-section h3 {
+  margin: 0 0 7px;
+  color: #35465d;
+  font-size: 11px;
+}
+
+.faculty-request-reason p {
+  margin: 0;
+  color: #5f6d81;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.faculty-proof-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+}
+
+.faculty-proof-list {
+  display: grid;
+}
+
+.faculty-proof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #f0f2f5;
+  color: #53647a;
+  font-size: 11px;
+}
+
+.faculty-proof-row button {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid #d6e6e3;
+  border-radius: 7px;
+  color: #176d68;
+  background: #f4fbf9;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.faculty-proof-row button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.faculty-no-proof {
+  margin: 0;
+  color: #8994a4;
+  font-size: 11px;
+}
+
+.faculty-remarks-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 17px;
+  color: #35465d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.faculty-remarks-field span {
+  color: #8994a4;
+  font-weight: 500;
+}
+
+.faculty-remarks-field textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  outline: none;
+  color: #263750;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.faculty-remarks-field textarea:focus {
+  border-color: #328f8a;
+  box-shadow: 0 0 0 3px rgb(50 143 138 / 12%);
+}
+
+.faculty-review-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.faculty-review-actions button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.faculty-approve-button {
+  color: #fff;
+  background: #176d68;
+}
+
+.faculty-reject-button {
+  border-color: #efd0cd !important;
+  color: #9e3028;
+  background: #fff7f6;
+}
+
+.faculty-review-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.faculty-leave-empty {
+  margin: 0;
+  padding: 25px 18px;
+  border: 1px dashed #d4dce7;
+  border-radius: 12px;
+  color: #7c899b;
+  background: rgb(255 255 255 / 70%);
+  font-size: 13px;
+  text-align: center;
+}
+
+.faculty-leave-error,
+.faculty-leave-success {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.faculty-leave-error {
+  border: 1px solid #f0c4c1;
+  color: #9e3028;
+  background: #fff5f4;
+}
+
+.faculty-leave-success {
+  border: 1px solid #b9dfce;
+  color: #176c49;
+  background: #effaf4;
+}
+
+@media (max-width: 580px) {
+  .faculty-leave-page,
+  .faculty-leave-state {
+    width: min(100% - 28px, 940px);
+    margin-top: 20px;
+  }
+
+  .faculty-leave-card {
+    padding: 17px;
+  }
+
+  .faculty-leave-card-top {
+    flex-direction: column;
+  }
+
+  .faculty-leave-dates {
+    grid-template-columns: 1fr;
+  }
+}

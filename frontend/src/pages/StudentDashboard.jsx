@@ -1,0 +1,131 @@
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import "./StudentDashboard.css";
+
+const studentSections = [
+  {
+    number: "01",
+    title: "Courses",
+    description: "View the courses available for your assigned track.",
+    path: "/student/courses",
+    label: "ACADEMICS",
+  },
+  {
+    number: "02",
+    title: "Notices",
+    description: "Read department updates and important announcements.",
+    path: "/student/notices",
+    label: "UPDATES",
+  },
+  {
+    number: "03",
+    title: "Study materials",
+    description: "Find learning resources shared for your courses.",
+    path: "/student/study-materials",
+    label: "RESOURCES",
+  },
+  {
+    number: "04",
+    title: "Lab assignments",
+    description: "Review posted practical work and manage your submissions.",
+    path: "/student/lab-assignments",
+    label: "PRACTICAL WORK",
+  },
+  {
+    number: "05",
+    title: "Leave requests",
+    description: "Create a request or check the status of one you sent.",
+    path: "/student/leave-requests",
+    label: "STUDENT SERVICES",
+  },
+];
+
+function StudentDashboard() {
+  const { user, logout, isLoading } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await logout();
+    } finally {
+      navigate("/login/student", { replace: true });
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <main className="student-dashboard student-dashboard-state">
+        <p>Loading your account…</p>
+      </main>
+    );
+  }
+
+  if (!user?.prn) {
+    return (
+      <main className="student-dashboard student-dashboard-state">
+        <h1>Student portal</h1>
+        <p>Sign in as a student to open your portal.</p>
+        <Link to="/login/student">Go to student login</Link>
+      </main>
+    );
+  }
+
+  const trackLabel =
+    user.assignedTrack === "FDE_BDF" ? "FDE / BDF" : "IRT / 3DV";
+
+  return (
+    <main className="student-dashboard">
+      <header className="student-topbar">
+        <Link className="student-brand" to="/student">
+          <span className="student-brand-mark">D</span>
+          <span>Department Portal</span>
+        </Link>
+
+        <div className="student-account">
+          <span className="student-avatar">{user.prn.slice(-2)}</span>
+          <span className="student-prn">{user.prn}</span>
+          <Link to="/change-password">Password</Link>
+          <button type="button" onClick={handleLogout}>
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <section className="student-welcome">
+        <div>
+          <p className="student-kicker">STUDENT PORTAL · SEMESTER 6</p>
+          <h1>Welcome back</h1>
+          <p>Choose a section to continue.</p>
+        </div>
+        <div className="track-pill">
+          <span>Your assigned track</span>
+          <strong>{trackLabel}</strong>
+        </div>
+      </section>
+
+      <section className="student-sections" aria-label="Student portal sections">
+        {studentSections.map((section) => (
+          <Link
+            className="student-section-card"
+            key={section.path}
+            to={section.path}
+          >
+            <span className="section-card-topline">
+              <span className="section-card-number">{section.number}</span>
+              <span className="section-card-label">{section.label}</span>
+            </span>
+            <span className="section-card-title">{section.title}</span>
+            <span className="section-card-description">
+              {section.description}
+            </span>
+            <span className="section-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        ))}
+      </section>
+    </main>
+  );
+}
+
+export default StudentDashboard;

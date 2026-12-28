@@ -1,0 +1,329 @@
+const mongoose = require("mongoose");
+const fs = require("fs/promises");
+
+const Student = require("../models/student");
+const LabAssignment = require("../models/LabAssignment");
+const Submission = require("../models/Submission");
+
+// Delete stored files
+async function removeFiles(paths) {
+  for (const path of paths) {
+    try {
+      await fs.unlink(path);
+    } catch (error) {
+      console.error("File cleanup failed:", error.message);
+    }
+  }
+}
+
+// Convert uploaded file information into submission fields
+function getFileDetails(files) {
+  return files.map((file) => ({
+    fileName: file.originalname,
+    filePath: file.path,
+    fileType: file.mimetype,
+    fileSize: file.size
+  }));
+}
+
+// Determine whether a submission is late
+function getSubmissionStatus(assignment, submittedAt) {
+  if (
+    assignment.dueDate &&
+    submittedAt.getTime() > assignment.dueDate.getTime()
+  ) {
+    return "LATE";
+  }
+
+  return "SUBMITTED";
+}
+
+// Find an existing submission
+async function findEditableSubmission(req, res) {
+  const prn = req.params.prn.toUpperCase();
+  const { submissionId } = req.params;
+
+  if (!mongoose.isValidObjectId(submissionId)) {
+    res.status(400).json({
+      success: false,
+      message: "Invalid submission ID"
+    });
+
+    return null;
+  }
+
+  const student = await Student.findOne({ prn });
+
+  if (!student) {
+    res.status(404).json({
+      success: false,
+      message: "Student not found"
+    });
+
+    return null;
+  }
+
+  const submission = await Submission.findOne({
+    _id: submissionId,
+    student: student._id
+  }).populate("labAssignment");
+
+  if (!submission || !submission.labAssignment) {
+    res.status(404).json({
+      success: false,
+      message: "Submission not found"
+    });
+
+    return null;
+  }
+
+  if (!submission.labAssignment.isActive) {
+    res.status(400).json({
+      success: false,
+      message: "Assignment is inactive"
+    });
+
+    return null;
+  }
+
+  return submission;
+}
+
+// 1. Create a submission
+async function submitAssignment(req, res, next) {
+  const uploadedFiles = Array.isArray(req.files)
+    ? req.files
+    : [];
+
+  let saved = false;
+
+  try {
+    const prn = req.params.prn.toUpperCase();
+    const { assignmentId } = req.params;
+
+    if (!mongoose.isValidObjectId(assignmentId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid assignment ID"
+      });
+    }
+
+    if (uploadedFiles.length < 1 || uploadedFiles.length > 10) {
+      return res.status(400).json({
+        success: false,
+        message: "Upload between 1 and 10 files"
+      });
+    }
+
+    const student = await Student.findOne({ prn });
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found"
+      });
+    }
+
+    const assignment = await LabAssignment.findById(assignmentId);
+
+    if (!assignment || !assignment.isActive) {
+      return res.status(404).json({
+        success: false,
+        message: "Assignment not found"
+      });
+    }
+
+    const existingSubmission = await Submission.findOne({
+      student: student._id,
+      labAssignment: assignment._id
+    });
+
+    if (existingSubmission) {
+      return res.status(409).json({
+        success: false,
+        message: "Submission already exists. Add files to it instead."
+      });
+    }
+
+    const submittedAt = new Date();
+
+    const submission = new Submission({
+      student: student._id,
+      labAssignment: assignment._id,
+      files: getFileDetails(uploadedFiles),
+      status: getSubmissionStatus(assignment, submittedAt),
+      submittedAt
+    });
+
+    await submission.save();
+    saved = true;
+
+    return res.status(201).json({
+      success: true,
+      message: "Submission created",
+      data: submission
+    });
+  } catch (error) {
+    next(error);
+  } finally {
+    if (!saved) {
+      await removeFiles(uploadedFiles.map((file) => file.path));
+    }
+  }
+}
+
+// 2. Get a student's submissions
+async function getStudentSubmissions(req, res, next) {
+  try {
+    const prn = req.params.prn.toUpperCase();
+
+    const student = await Student.findOne({ prn });
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found"
+      });
+    }
+
+    const submissions = await Submission.find({
+      student: student._id
+    }).populate("labAssignment");
+
+    return res.status(200).json({
+      success: true,
+      count: submissions.length,
+      data: submissions
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// 3. Add files to an existing submission
+async function addSubmissionFiles(req, res, next) {
+  const uploadedFiles = Array.isArray(req.files)
+    ? req.files
+    : [];
+
+  let saved = false;
+
+  try {
+    const submission = await findEditableSubmission(req, res);
+
+    if (!submission) return;
+
+    if (uploadedFiles.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Upload at least one file"
+      });
+    }
+
+    const totalFiles =
+      submission.files.length + uploadedFiles.length;
+
+    if (totalFiles > 10) {
+      return res.status(400).json({
+        success: false,
+        message: "A submission can contain a maximum of 10 files"
+      });
+    }
+
+    submission.files.push(...getFileDetails(uploadedFiles));
+
+    const submittedAt = new Date();
+
+    submission.submittedAt = submittedAt;
+    submission.status = getSubmissionStatus(
+      submission.labAssignment,
+      submittedAt
+    );
+
+    await submission.save();
+    saved = true;
+
+    return res.status(200).json({
+      success: true,
+      message: "Files added successfully",
+      data: submission
+    });
+  } catch (error) {
+    next(error);
+  } finally {
+    if (!saved) {
+      await removeFiles(uploadedFiles.map((file) => file.path));
+    }
+  }
+}
+
+// 4. Remove an individual file
+async function removeSubmissionFile(req, res, next) {
+  try {
+    const { fileId } = req.params;
+
+    if (!mongoose.isValidObjectId(fileId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid file ID"
+      });
+    }
+
+    const submission = await findEditableSubmission(req, res);
+
+    if (!submission) return;
+
+    const file = submission.files.id(fileId);
+
+    if (!file) {
+      return res.status(404).json({
+        success: false,
+        message: "File not found"
+      });
+    }
+
+    const filePath = file.filePath;
+
+    // Delete the submission if its last file is removed
+    if (submission.files.length === 1) {
+      await submission.deleteOne();
+
+      await removeFiles([filePath]);
+
+      return res.status(200).json({
+        success: true,
+        message: "Final file removed. Submission deleted."
+      });
+    }
+
+    // Remove only the selected file
+    file.deleteOne();
+
+    const submittedAt = new Date();
+
+    submission.submittedAt = submittedAt;
+    submission.status = getSubmissionStatus(
+      submission.labAssignment,
+      submittedAt
+    );
+
+    await submission.save();
+
+    await removeFiles([filePath]);
+
+    return res.status(200).json({
+      success: true,
+      message: "File removed successfully",
+      data: submission
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  submitAssignment,
+  getStudentSubmissions,
+  addSubmissionFiles,
+  removeSubmissionFile
+};

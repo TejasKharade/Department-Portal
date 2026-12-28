@@ -1,0 +1,118 @@
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import "./FacultyDashboard.css";
+
+const facultySections = [
+  {
+    number: "01",
+    title: "Leave requests",
+    description: "Review requests sent specifically to you.",
+    path: "/faculty/leave-requests",
+    label: "STUDENT SERVICES",
+  },
+  {
+    number: "02",
+    title: "Notices",
+    description: "Publish and manage department announcements.",
+    path: "/faculty/notices",
+    label: "UPDATES",
+  },
+  {
+    number: "03",
+    title: "Study materials",
+    description: "Share and manage resources for courses.",
+    path: "/faculty/study-materials",
+    label: "COURSE RESOURCES",
+  },
+  {
+    number: "04",
+    title: "Lab assignments",
+    description: "Choose experiments, set deadlines, and post work to students.",
+    path: "/faculty/lab-assignments",
+    label: "PRACTICAL WORK",
+  },
+];
+
+function FacultyDashboard() {
+  const { user, logout, isLoading } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await logout();
+    } finally {
+      navigate("/login/faculty", { replace: true });
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <main className="faculty-dashboard faculty-dashboard-state">
+        <p>Loading your account…</p>
+      </main>
+    );
+  }
+
+  if (!user?.facultyId) {
+    return (
+      <main className="faculty-dashboard faculty-dashboard-state">
+        <h1>Faculty portal</h1>
+        <p>Sign in as faculty to open your portal.</p>
+        <Link to="/login/faculty">Go to faculty login</Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="faculty-dashboard">
+      <header className="faculty-topbar">
+        <Link className="faculty-brand" to="/faculty">
+          <span className="faculty-brand-mark">D</span>
+          <span>Department Portal</span>
+        </Link>
+
+        <div className="faculty-account">
+          <span className="faculty-avatar">
+            {user.name?.slice(0, 1).toUpperCase() || "F"}
+          </span>
+          <span className="faculty-name">{user.name}</span>
+          <Link to="/change-password">Password</Link>
+          <button type="button" onClick={handleLogout}>
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <section className="faculty-welcome">
+        <div>
+          <p className="faculty-kicker">FACULTY PORTAL</p>
+          <h1>Welcome, {user.name}</h1>
+          <p>Choose an area to manage your department work.</p>
+        </div>
+        <span className="faculty-id-badge">{user.facultyId}</span>
+      </section>
+
+      <section className="faculty-sections" aria-label="Faculty portal sections">
+        {facultySections.map((section) => (
+          <Link
+            className="faculty-section-card"
+            key={section.path}
+            to={section.path}
+          >
+            <span className="faculty-card-topline">
+              <span className="faculty-card-number">{section.number}</span>
+              <span className="faculty-card-label">{section.label}</span>
+            </span>
+            <span className="faculty-card-title">{section.title}</span>
+            <span className="faculty-card-description">
+              {section.description}
+            </span>
+            <span className="faculty-card-arrow" aria-hidden="true">→</span>
+          </Link>
+        ))}
+      </section>
+    </main>
+  );
+}
+
+export default FacultyDashboard;
