@@ -66,7 +66,7 @@ function LoginPage({ role }) {
           <h2 className="department-name">Artificial Intelligence &amp; Data Science</h2>
           <p className="brand-kicker">SEMESTER 6 · DEPARTMENT PORTAL</p>
           <h1>{details.heading}</h1>
-          <p>{details.description}</p>
+          <p className="content-description">{details.description}</p>
           <div className="brand-feature-list" aria-label="Portal features">
             <span>Courses &amp; labs</span>
             <span>Learning resources</span>

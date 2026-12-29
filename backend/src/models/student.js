@@ -2,6 +2,12 @@ const mongoose = require("mongoose");
 
 const studentSchema = new mongoose.Schema(
   {
+    name: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
     prn: {
       type: String,
       required: true,
@@ -23,6 +29,13 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: ["FDE_BDF", "IRT_3DV"]
+    },
+
+    batch: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      enum: ["K", "L", "M", "N"]
     },
 
     passwordHash: {

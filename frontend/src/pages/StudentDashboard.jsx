@@ -118,7 +118,7 @@ function StudentDashboard() {
               <span className="section-card-label">{section.label}</span>
             </span>
             <span className="section-card-title">{section.title}</span>
-            <span className="section-card-description">
+            <span className="section-card-description content-description">
               {section.description}
             </span>
             <span className="section-card-arrow" aria-hidden="true">

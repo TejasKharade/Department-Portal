@@ -493,7 +493,7 @@ function FacultyStudyMaterialsPage() {
                       </div>
                     </div>
 
-                    <p className="faculty-material-description">
+                    <p className="faculty-material-description content-description">
                       {material.description}
                     </p>
 

@@ -210,7 +210,7 @@ function StudentStudyMaterialsPage() {
                         {material.files.length} {material.files.length === 1 ? "file" : "files"}
                       </span>
                     </div>
-                    {material.description && <p className="material-description">{material.description}</p>}
+                    {material.description && <p className="material-description content-description">{material.description}</p>}
                     <div className="material-files">
                       <div className="material-files-heading">
                         <strong>Files in this resource</strong>

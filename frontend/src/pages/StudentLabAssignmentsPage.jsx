@@ -383,7 +383,7 @@ function StudentLabAssignmentsPage() {
                   </span>
                 </div>
 
-                <p className="lab-assignment-description">{assignment.description}</p>
+                <p className="lab-assignment-description content-description">{assignment.description}</p>
 
                 <div className="lab-assignment-meta">
                   <span><strong>Due</strong> {formatDate(assignment.dueDate)}</span>

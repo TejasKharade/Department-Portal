@@ -694,3 +694,28 @@
 @media (max-width: 580px) {
   .leave-heading { min-height: 0; border-radius: 16px; }
 }
+
+.leave-section-heading h2 { font-size: 26px; }
+.leave-section-heading p:not(.leave-kicker) { font-size: 19px; }
+.leave-form label,
+.leave-edit-form label,
+.leave-add-proof-form label { font-size: 19px; }
+.leave-form input,
+.leave-form select,
+.leave-form textarea,
+.leave-edit-form input,
+.leave-edit-form textarea,
+.leave-add-proof-form input { font-size: 18px; }
+.leave-request-reason,
+.leave-remarks { font-size: 20px; line-height: 1.6; }
+.leave-proof-section h3 { font-size: 21px; font-weight: 700; }
+.leave-request-range { font-size: 19px; }
+.leave-request-date,
+.leave-reviewer,
+.leave-proof-info strong,
+.leave-no-proof { font-size: 17px; }
+.leave-proof-info small { font-size: 15px; }
+.leave-submit,
+.leave-proof-actions button,
+.leave-add-proof-form button,
+.leave-request-actions button { font-size: 17px; }

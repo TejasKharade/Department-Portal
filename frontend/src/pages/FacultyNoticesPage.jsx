@@ -295,7 +295,7 @@ function FacultyNoticesPage() {
                     </span>
                   </div>
 
-                  <p className="faculty-notice-description">
+                  <p className="faculty-notice-description content-description">
                     {notice.description}
                   </p>
 

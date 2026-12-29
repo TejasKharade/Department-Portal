@@ -334,7 +334,7 @@ async function getPendingLeaveRequests(req, res, next) {
       assignedFaculty: req.user.id,
       status: "PENDING"
     })
-      .populate("student", "prn rollNo assignedTrack")
+      .populate("student", "name prn rollNo assignedTrack batch")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({

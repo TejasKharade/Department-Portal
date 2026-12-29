@@ -169,7 +169,7 @@ function StudentNoticesPage() {
               </div>
 
               <h2>{notice.title}</h2>
-              <p className="notice-description">{notice.description}</p>
+              <p className="notice-description content-description">{notice.description}</p>
 
               <footer className="notice-card-footer">
                 <span className="notice-publisher">

@@ -289,7 +289,7 @@ function FacultyLabAssignmentsPage() {
                         {assignment.isPublished ? "Posted" : "Not posted"}
                       </span>
                     </div>
-                    <p>{assignment.description}</p>
+                    <p className="content-description">{assignment.description}</p>
                     <form onSubmit={(event) => handlePost(event, assignment)}>
                       <label>
                         Due date <span>(optional)</span>

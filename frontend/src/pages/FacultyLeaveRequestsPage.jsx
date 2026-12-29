@@ -189,11 +189,12 @@ function FacultyLeaveRequestsPage() {
               <div className="faculty-leave-card-top">
                 <div>
                   <span className="faculty-pending-badge">PENDING REVIEW</span>
-                  <h2>{request.student?.prn || "Student"}</h2>
+                  <h2>{request.student?.name || "Student"}</h2>
                   <p className="faculty-student-meta">
-                    Roll {request.student?.rollNo || "—"}
+                    PRN: {request.student?.prn || "—"} · Roll: {request.student?.rollNo || "—"}
+                    {` · Batch: ${request.student?.batch || "—"}`}
                     {request.student?.assignedTrack &&
-                      ` · ${request.student.assignedTrack}`}
+                      ` · Track: ${request.student.assignedTrack}`}
                   </p>
                 </div>
                 <span className="faculty-request-sent">

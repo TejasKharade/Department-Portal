@@ -545,7 +545,7 @@
 .faculty-lab-experiment-list { gap: 16px; padding-top: 4px; }
 .faculty-lab-experiment { padding: 20px; border-radius: 13px; }
 .faculty-lab-experiment h3 { font-size: 19px; }
-.faculty-lab-experiment > p { font-size: 15px; }
+.faculty-lab-experiment > p { font-size: 19px; font-weight: 600; line-height: 1.6; }
 .faculty-lab-experiment-heading > span { padding: 8px 12px; font-size: 13px; }
 
 @media (max-width: 680px) {

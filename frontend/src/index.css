@@ -39,6 +39,14 @@ p {
   line-height: 1.6;
 }
 
+:root .content-description,
+:root .faculty-material-course-resources .content-description,
+:root .brand-copy > .content-description {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;

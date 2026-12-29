@@ -107,7 +107,7 @@ function FacultyDashboard() {
               <span className="faculty-card-label">{section.label}</span>
             </span>
             <span className="faculty-card-title">{section.title}</span>
-            <span className="faculty-card-description">
+            <span className="faculty-card-description content-description">
               {section.description}
             </span>
             <span className="faculty-card-arrow" aria-hidden="true">→</span>

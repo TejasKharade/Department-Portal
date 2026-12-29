@@ -352,20 +352,22 @@
 .faculty-leave-card h2 { font-size: 23px; }
 .faculty-student-meta,
 .faculty-request-sent { font-size: 15px; }
+.faculty-student-meta { font-size: 19px; font-weight: 700; color: #8490a1; line-height: 1.5; }
 .faculty-leave-dates { gap: 16px; margin-top: 22px; }
 .faculty-leave-dates > div { padding: 16px 18px; }
 .faculty-leave-dates span { font-size: 14px; }
 .faculty-leave-dates strong { font-size: 17px; }
 .faculty-request-reason { margin-top: 21px; }
 .faculty-request-reason h3,
-.faculty-proof-section h3 { margin-bottom: 9px; font-size: 16px; }
-.faculty-request-reason p { font-size: 16px; }
+.faculty-proof-section h3 { margin-bottom: 9px; font-size: 21px; font-weight: 700; }
+.faculty-request-reason p { font-size: 20px; line-height: 1.6; }
 .faculty-proof-section { margin-top: 20px; padding-top: 18px; }
 .faculty-proof-row { gap: 16px; padding: 12px 0; font-size: 15px; }
 .faculty-proof-row button { padding: 9px 13px; font-size: 14px; }
 .faculty-no-proof { font-size: 14px; }
-.faculty-remarks-field { gap: 9px; margin-top: 21px; font-size: 15px; }
-.faculty-remarks-field textarea { padding: 13px 15px; font-size: 15px; }
+.faculty-remarks-field { gap: 9px; margin-top: 21px; font-size: 21px; font-weight: 700; }
+.faculty-remarks-field span { font-size: 15px; }
+.faculty-remarks-field textarea { padding: 13px 15px; font-size: 20px; font-weight: 400; }
 .faculty-review-actions { gap: 12px; margin-top: 19px; }
 .faculty-review-actions button { min-height: 44px; padding: 0 19px; font-size: 14px; }
 .faculty-leave-empty { padding: 34px 24px; font-size: 16px; }
