@@ -1,7 +1,9 @@
-const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
-const { randomUUID } = require("crypto");
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import { randomUUID } from "crypto";
+import { fileURLToPath } from "node:url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const uploadDirectory = path.join(
   __dirname,
@@ -24,4 +26,4 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-module.exports = upload.array("proofFiles");
+export default upload.array("proofFiles");

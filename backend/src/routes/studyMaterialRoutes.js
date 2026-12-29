@@ -1,19 +1,10 @@
-const express = require("express");
+import express from "express";
 
-const upload = require("../middleware/studyMaterialUpload");
+import upload from "../middleware/studyMaterialUpload.js";
 
-const {
-  createStudyMaterial,
-  addStudyMaterialFiles,
-  deleteStudyMaterialFile,
-  deleteStudyMaterial,
-  downloadStudyMaterialFile
-} = require("../controllers/studyMaterialController");
+import { createStudyMaterial, addStudyMaterialFiles, deleteStudyMaterialFile, deleteStudyMaterial, downloadStudyMaterialFile } from "../controllers/studyMaterialController.js";
 
-const {
-  requireAuth,
-  requireRole
-} = require("../middleware/authMiddleware");
+import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -54,4 +45,4 @@ router.get(
   downloadStudyMaterialFile
 );
 
-module.exports = router;
+export default router;

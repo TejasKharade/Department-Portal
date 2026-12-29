@@ -1,21 +1,14 @@
-const express = require("express");
-const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
-const { randomUUID } = require("crypto");
-const {
-  requireAuth,
-  requireRole,
-  requireOwnStudentPrn
-} = require("../middleware/authMiddleware");
+import express from "express";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+import { randomUUID } from "crypto";
+import { requireAuth, requireRole, requireOwnStudentPrn } from "../middleware/authMiddleware.js";
 
 
-const {
-  submitAssignment,
-  getStudentSubmissions,
-  addSubmissionFiles,
-  removeSubmissionFile
-} = require("../controllers/submissionController");
+import { submitAssignment, getStudentSubmissions, addSubmissionFiles, removeSubmissionFile } from "../controllers/submissionController.js";
+import { fileURLToPath } from "node:url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const router = express.Router();
 
@@ -84,4 +77,4 @@ router.use((err, req, res, next) => {
   next(err);
 });
 
-module.exports = router;
+export default router;

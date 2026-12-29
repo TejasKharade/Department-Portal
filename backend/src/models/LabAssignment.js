@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const labAssignmentSchema = new mongoose.Schema(
   {
@@ -51,4 +51,4 @@ const labAssignmentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("LabAssignment", labAssignmentSchema);
+export default mongoose.model("LabAssignment", labAssignmentSchema);

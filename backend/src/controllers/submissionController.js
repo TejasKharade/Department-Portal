@@ -1,9 +1,9 @@
-const mongoose = require("mongoose");
-const fs = require("fs/promises");
+import mongoose from "mongoose";
+import fs from "fs/promises";
 
-const Student = require("../models/student");
-const LabAssignment = require("../models/LabAssignment");
-const Submission = require("../models/Submission");
+import Student from "../models/student.js";
+import LabAssignment from "../models/LabAssignment.js";
+import Submission from "../models/Submission.js";
 
 // Delete stored files
 async function removeFiles(paths) {
@@ -321,7 +321,7 @@ async function removeSubmissionFile(req, res, next) {
   }
 }
 
-module.exports = {
+export {
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,

@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
-const dns = require("node:dns");
+import mongoose from "mongoose";
+import dns from "node:dns";
 
 async function connectDB() {
   if (!process.env.MONGO_URI) {
@@ -25,4 +25,4 @@ async function connectDB() {
   }
 }
 
-module.exports = connectDB;
+export default connectDB;

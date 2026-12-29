@@ -1,6 +1,6 @@
-const jwt = require("jsonwebtoken");
-const mongoose = require("mongoose");
-const Student = require("../models/student");
+import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
+import Student from "../models/student.js";
 
 function requireAuth(req, res, next) {
   const authorization = req.headers.authorization;
@@ -89,7 +89,7 @@ async function requireOwnStudentPrn(req, res, next) {
   }
 }
 
-module.exports = {
+export {
   requireAuth,
   requireRole,
   requireOwnStudentPrn

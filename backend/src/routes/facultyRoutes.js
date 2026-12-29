@@ -1,27 +1,12 @@
-const express = require("express");
+import express from "express";
 
-const {
-  getFacultyNotices,
-  createNotice,
-  updateNotice,
-  deleteNotice
-} = require("../controllers/noticeController");
+import { getFacultyNotices, createNotice, updateNotice, deleteNotice } from "../controllers/noticeController.js";
 
-const {
-  getFacultyStudyMaterials
-} = require("../controllers/studyMaterialController");
+import { getFacultyStudyMaterials } from "../controllers/studyMaterialController.js";
 
-const {
-  getAvailableFaculty,
-  getFacultyCourses,
-  getFacultyLabAssignments,
-  updateFacultyLabAssignment
-} = require("../controllers/facultyController");
+import { getAvailableFaculty, getFacultyCourses, getFacultyLabAssignments, updateFacultyLabAssignment } from "../controllers/facultyController.js";
 
-const {
-  requireAuth,
-  requireRole
-} = require("../middleware/authMiddleware");
+import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -88,4 +73,4 @@ router.get(
   getFacultyStudyMaterials
 );
 
-module.exports = router;
+export default router;
