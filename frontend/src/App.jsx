@@ -13,6 +13,7 @@ import FacultyLeaveRequestsPage from "./pages/FacultyLeaveRequestsPage.jsx";
 import FacultyNoticesPage from "./pages/FacultyNoticesPage.jsx";
 import FacultyStudyMaterialsPage from "./pages/FacultyStudyMaterialsPage.jsx";
 import FacultyLabAssignmentsPage from "./pages/FacultyLabAssignmentsPage.jsx";
+import FacultyAssignmentSubmissionsPage from "./pages/FacultyAssignmentSubmissionsPage.jsx";
 
 function PagePlaceholder({ title, role }) {
   const { user, logout } = useAuth();
@@ -121,6 +122,10 @@ function App() {
         path="/faculty/lab-assignments"
         element={<FacultyLabAssignmentsPage />}
         />
+      <Route
+        path="/faculty/lab-assignments/:assignmentId/submissions"
+        element={<FacultyAssignmentSubmissionsPage />}
+      />
  
       <Route path="*" element={<PagePlaceholder title="Page not found" />} />
     </Routes>

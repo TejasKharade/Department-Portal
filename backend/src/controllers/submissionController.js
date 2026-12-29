@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const fs = require("fs/promises");
 
 const Student = require("../models/student");
+const Faculty = require("../models/Faculty");
 const LabAssignment = require("../models/LabAssignment");
 const Submission = require("../models/Submission");
 
@@ -350,7 +351,82 @@ async function removeSubmissionFile(req, res, next) {
   }
 }
 
+// Faculty can inspect submissions for one experiment and one batch at a time.
+async function getFacultyAssignmentSubmissions(req, res, next) {
+  try {
+    const { assignmentId } = req.params;
+    const batch = typeof req.query.batch === "string"
+      ? req.query.batch.trim().toUpperCase()
+      : "";
+    if (!mongoose.isValidObjectId(assignmentId) || !["K", "L", "M", "N"].includes(batch)) {
+      return res.status(400).json({
+        success: false, message: "Provide a valid assignment ID and batch (K, L, M or N)"
+      });
+    }
+    const faculty = await Faculty.findOne({ _id: req.user.id, isActive: true }).select("_id");
+    if (!faculty) {
+      return res.status(403).json({ success: false, message: "Active faculty account required" });
+    }
+    const assignment = await LabAssignment.findById(assignmentId)
+      .select("title courseCode part track");
+    if (!assignment) {
+      return res.status(404).json({ success: false, message: "Lab assignment not found" });
+    }
+    const students = await Student.find({ batch }).select("_id");
+    const submissions = await Submission.find({
+      labAssignment: assignmentId,
+      student: { $in: students.map((student) => student._id) }
+    })
+      .populate("student", "name prn rollNo batch assignedTrack")
+      .sort({ submittedAt: -1 });
+    const data = submissions.filter((item) => item.student).map((item) => ({
+      _id: item._id,
+      student: item.student,
+      status: item.status,
+      submittedAt: item.submittedAt,
+      files: item.files.map((file) => ({
+        _id: file._id,
+        fileName: file.fileName,
+        fileType: file.fileType,
+        fileSize: file.fileSize
+      }))
+    }));
+    return res.json({ success: true, data, assignment, batch, count: data.length });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function downloadFacultySubmissionFile(req, res, next) {
+  try {
+    const { submissionId, fileId } = req.params;
+    if (!mongoose.isValidObjectId(submissionId) || !mongoose.isValidObjectId(fileId)) {
+      return res.status(400).json({ success: false, message: "Invalid submission or file ID" });
+    }
+    const faculty = await Faculty.findOne({ _id: req.user.id, isActive: true }).select("_id");
+    if (!faculty) {
+      return res.status(403).json({ success: false, message: "Active faculty account required" });
+    }
+    const submission = await Submission.findById(submissionId);
+    const file = submission?.files.id(fileId);
+    if (!file) {
+      return res.status(404).json({ success: false, message: "Submission file not found" });
+    }
+    return res.download(file.filePath, file.fileName, (error) => {
+      if (!error) return;
+      if (error.code === "ENOENT" && !res.headersSent) {
+        return res.status(404).json({ success: false, message: "File is missing from storage" });
+      }
+      next(error);
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
+  getFacultyAssignmentSubmissions,
+  downloadFacultySubmissionFile,
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,

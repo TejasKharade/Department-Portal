@@ -1,4 +1,8 @@
 const express = require("express");
+const {
+  getFacultyAssignmentSubmissions,
+  downloadFacultySubmissionFile
+} = require("../controllers/submissionController");
 
 const {
   getFacultyNotices,
@@ -44,6 +48,20 @@ router.get(
   requireAuth,
   requireRole("faculty"),
   getFacultyLabAssignments
+);
+
+router.get(
+  "/lab-assignments/:assignmentId/submissions",
+  requireAuth,
+  requireRole("faculty"),
+  getFacultyAssignmentSubmissions
+);
+
+router.get(
+  "/submissions/:submissionId/files/:fileId/download",
+  requireAuth,
+  requireRole("faculty"),
+  downloadFacultySubmissionFile
 );
 
 router.patch(

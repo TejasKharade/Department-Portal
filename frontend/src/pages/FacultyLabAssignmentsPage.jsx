@@ -322,6 +322,14 @@ function FacultyLabAssignmentsPage() {
                             Current: {formatDate(assignment.dueDate)}
                           </span>
                         )}
+                        {assignment.isPublished && (
+                          <Link
+                            className="faculty-lab-submissions-link"
+                            to={`/faculty/lab-assignments/${assignment._id}/submissions`}
+                          >
+                            View submissions →
+                          </Link>
+                        )}
                       </div>
                     </form>
                   </article>
