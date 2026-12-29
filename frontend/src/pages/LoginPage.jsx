@@ -56,8 +56,8 @@ function LoginPage({ role }) {
             <img src={pictLogo} alt="PICT emblem" />
           </span>
           <span className="portal-brand-copy">
-            <strong>PICT</strong>
-            <span>Pune Institute of Computer Technology</span>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
+            <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
 

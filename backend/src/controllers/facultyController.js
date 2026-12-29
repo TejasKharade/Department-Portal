@@ -24,7 +24,7 @@ async function getAvailableFaculty(req, res, next) {
 async function getFacultyCourses(req, res, next) {
   try {
     const courses = await Course.find({ isActive: true })
-      .select("code name displayAbbr category isLab track")
+      .select("code name displayAbbr category isLab track mdmSubjectCode")
       .sort({ code: 1 });
 
     return res.status(200).json({

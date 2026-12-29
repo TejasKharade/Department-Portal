@@ -1,4 +1,4 @@
-.file-preview-actions {
+.file-preview-actions, .file-actions-row {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,7 +18,20 @@
   font-weight: 700;
 }
 
-.file-preview-actions .file-preview-trigger:hover { background: #d9eeea; }
+.file-preview-actions .file-preview-trigger:hover:not(:disabled) {
+  border-color: #82b8b0;
+  color: #104b50;
+  background: #d9eeea;
+}
+.file-preview-actions .file-preview-trigger:active:not(:disabled) {
+  border-color: #68a59d;
+  color: #104b50;
+  background: #c5e5df;
+}
+.file-preview-actions .file-preview-trigger:focus-visible {
+  outline: 2px solid #28776f;
+  outline-offset: 2px;
+}
 .file-preview-actions [role="alert"] { color: #9e3028; font-size: 14px; }
 
 .file-preview-dialog {

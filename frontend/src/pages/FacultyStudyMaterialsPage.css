@@ -398,7 +398,7 @@
   gap: 7px;
 }
 
-.faculty-material-file-actions button {
+.faculty-material-file-actions button:not(.file-preview-trigger) {
   padding: 7px 10px;
   border: 1px solid #ead9bd;
   border-radius: 7px;
@@ -416,7 +416,7 @@
   background: #fff7f6;
 }
 
-.faculty-material-file-actions button:disabled {
+.faculty-material-file-actions button:not(.file-preview-trigger):disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -590,7 +590,7 @@
 .faculty-material-file strong { font-size: 15px; }
 .faculty-material-file small { font-size: 13px; }
 .faculty-material-file-actions { gap: 9px; }
-.faculty-material-file-actions button { padding: 9px 12px; font-size: 13px; }
+.faculty-material-file-actions button:not(.file-preview-trigger) { padding: 9px 12px; font-size: 13px; }
 .faculty-material-add-files { gap: 12px; margin-top: 16px; }
 .faculty-materials-empty { padding: 32px 22px; font-size: 16px; }
 .faculty-materials-error,
@@ -759,7 +759,7 @@
 .faculty-material-course-resources .faculty-material-file { padding: 15px 2px; }
 .faculty-material-course-resources .faculty-material-file strong { font-size: 16px; }
 .faculty-material-course-resources .faculty-material-file small { font-size: 14px; }
-.faculty-material-course-resources .faculty-material-file-actions button { padding: 10px 14px; font-size: 14px; }
+.faculty-material-course-resources .faculty-material-file-actions button:not(.file-preview-trigger) { padding: 10px 14px; font-size: 14px; }
 .faculty-material-course-resources .faculty-material-add-files label { font-size: 15px; }
 .faculty-material-course-resources .faculty-material-add-files input { font-size: 15px; }
 .faculty-material-course-resources .faculty-material-add-files > button { font-size: 14px; }

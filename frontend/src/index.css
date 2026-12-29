@@ -71,3 +71,28 @@ a:hover {
     padding: 24px;
   }
 }
+
+.portal-college-name.portal-college-name {
+  color: #004880;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 800;
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+.portal-brand-text {
+  display: grid;
+  gap: 3px;
+}
+
+.portal-brand-text > span {
+  color: #76562f;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.portal-brand-copy .portal-college-name {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #fff;
+}

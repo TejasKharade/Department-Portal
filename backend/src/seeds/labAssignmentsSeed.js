@@ -10,6 +10,8 @@ const bdfLab = require("./labData/bdfLab");
 const irtLab = require("./labData/irtLab");
 const visionLab = require("./labData/visionLab");
 const nlpLab = require("./labData/nlpLab");
+const fintechTutorial = require("./labData/fintechTutorial");
+const motrLab = require("./labData/motrLab");
 
 // Lab metadata
 const labs = [
@@ -42,6 +44,18 @@ const labs = [
     track: "ALL",
     part: null,
     experiments: nlpLab
+  },
+  {
+    courseCode: "2606MD52",
+    track: "ALL",
+    part: null,
+    experiments: fintechTutorial
+  },
+  {
+    courseCode: "2606MD32",
+    track: "ALL",
+    part: null,
+    experiments: motrLab
   }
 ];
 

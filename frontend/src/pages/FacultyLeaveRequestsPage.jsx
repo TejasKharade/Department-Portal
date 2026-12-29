@@ -156,7 +156,7 @@ function FacultyLeaveRequestsPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="faculty-leave-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -227,7 +227,7 @@ function FacultyLeaveRequestsPage() {
                     {request.proofFiles.map((file) => (
                       <div className="faculty-proof-row" key={file._id}>
                         <span>{file.fileName}</span>
-                        <div className="file-preview-actions">
+                        <div className="file-actions-row">
                           <FilePreviewActions file={file} path={`/leave-requests/${request._id}/proof-files/${file._id}`} />
                           <button
                             type="button"

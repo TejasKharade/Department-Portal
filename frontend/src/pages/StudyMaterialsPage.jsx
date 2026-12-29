@@ -146,7 +146,7 @@ function StudentStudyMaterialsPage() {
         <Link className="materials-brand" to="/student">
           <span className="materials-brand-logo"><img src={pictLogo} alt="PICT logo" /></span>
           <span className="materials-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -225,7 +225,7 @@ function StudentStudyMaterialsPage() {
                               <small>{formatFileSize(file.fileSize)}</small>
                             </div>
                           </div>
-                          <div className="file-preview-actions">
+                          <div className="file-actions-row">
                             <FilePreviewActions file={file} path={`/study-materials/${material._id}/files/${file._id}/download`} />
                             <button
                               type="button"

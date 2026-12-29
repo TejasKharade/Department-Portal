@@ -4,6 +4,7 @@ const fs = require("fs/promises");
 const Student = require("../models/student");
 const Faculty = require("../models/Faculty");
 const Course = require("../models/Course");
+const { studentCourseFilter } = require("../utils/studentCourseAccess");
 const LabAssignment = require("../models/LabAssignment");
 const Submission = require("../models/Submission");
 
@@ -133,6 +134,16 @@ async function submitAssignment(req, res, next) {
         success: false,
         message: "Assignment not found"
       });
+    }
+
+    const course = await Course.findOne({
+      ...studentCourseFilter(student),
+      code: assignment.courseCode,
+      isLab: true
+    }).select("_id");
+    if (!course || !assignment.isPublished ||
+        !["ALL", student.assignedTrack].includes(assignment.track)) {
+      return res.status(404).json({ success: false, message: "Assignment not found" });
     }
 
     const existingSubmission = await Submission.findOne({
@@ -375,13 +386,17 @@ async function getFacultyAssignmentSubmissions(req, res, next) {
     }
     const course = await Course.findOne({
       code: assignment.courseCode, isLab: true, isActive: true
-    }).select("track");
+    }).select("track mdmSubjectCode");
     const eligibleTracks = ["FDE_BDF", "IRT_3DV"].filter((track) =>
       course && ["ALL", track].includes(course.track) &&
       ["ALL", track].includes(assignment.track) && assignment.isActive
     );
-    const students = await Student.find({ batch, assignedTrack: { $in: eligibleTracks } })
-      .select("name prn rollNo batch assignedTrack")
+    const students = await Student.find({
+      batch,
+      assignedTrack: { $in: eligibleTracks },
+      ...(course?.mdmSubjectCode ? { assignedMdmCourseCode: course.mdmSubjectCode } : {})
+    })
+      .select("name prn rollNo batch assignedTrack assignedMdmCourseCode")
       .sort({ rollNo: 1 });
     const submissions = await Submission.find({
       labAssignment: assignmentId,

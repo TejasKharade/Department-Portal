@@ -543,6 +543,8 @@
   font-size: 14px;
 }
 .faculty-lab-group { border-color: #dcd4c7; background: #fbfaf7; }
+
+.faculty-lab-experiment .content-description { white-space: pre-line; }
 .faculty-lab-experiment-list { gap: 16px; padding-top: 4px; }
 .faculty-lab-experiment { padding: 20px; border-radius: 13px; }
 .faculty-lab-experiment h3 { font-size: 19px; }

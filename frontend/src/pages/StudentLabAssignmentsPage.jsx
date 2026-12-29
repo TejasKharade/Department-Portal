@@ -21,7 +21,7 @@ function isPastDue(value) {
 }
 
 function getExperimentNumber(title = "") {
-  const match = title.match(/^\s*(?:experiment|expt\.?)[\s#]*(\d+)/i);
+  const match = title.match(/^\s*(?:experiment|expt\.?|tutorial)[\s#]*(\d+)/i);
   return match ? Number(match[1]) : null;
 }
 
@@ -267,7 +267,7 @@ function StudentLabAssignmentsPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="lab-assignments-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>

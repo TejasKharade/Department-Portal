@@ -31,6 +31,13 @@ const studentSchema = new mongoose.Schema(
       enum: ["FDE_BDF", "IRT_3DV"]
     },
 
+    assignedMdmCourseCode: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      default: null
+    },
+
     batch: {
       type: String,
       trim: true,

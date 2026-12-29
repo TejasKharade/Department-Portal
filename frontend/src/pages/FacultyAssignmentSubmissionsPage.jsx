@@ -32,9 +32,11 @@ export default function FacultyAssignmentSubmissionsPage() {
   const [batch, setBatch] = useState("K");
   const [status, setStatus] = useState("SUBMITTED");
   const [response, setResponse] = useState(null);
+  const [assignmentInfo, setAssignmentInfo] = useState(null);
   const requestKey = `${user?.facultyId || ""}:${assignmentId}:${batch}`;
   const current = response?.key === requestKey ? response : null;
   const result = current?.data;
+  const assignment = assignmentInfo?.id === assignmentId ? assignmentInfo.data : null;
   const error = current?.error;
   const loading = !current;
   const visibleStudents = (result?.data || []).filter((item) => item.status === status);
@@ -43,7 +45,12 @@ export default function FacultyAssignmentSubmissionsPage() {
     if (!user?.facultyId) return undefined;
     let active = true;
     apiRequest(`/faculty/lab-assignments/${encodeURIComponent(assignmentId)}/submissions?batch=${batch}`)
-      .then((data) => { if (active) setResponse({ key: requestKey, data }); })
+      .then((data) => {
+        if (active) {
+          setAssignmentInfo({ id: assignmentId, data: data.assignment });
+          setResponse({ key: requestKey, data });
+        }
+      })
       .catch((err) => {
         if (active) setResponse({ key: requestKey, error: err.message || "Could not load submissions." });
       });
@@ -64,16 +71,16 @@ export default function FacultyAssignmentSubmissionsPage() {
       <header className="faculty-sub-brand">
         <Link to="/faculty">
           <img src={pictLogo} alt="PICT logo" />
-          <span><strong>PICT</strong><small>AI &amp; DS Department Portal</small></span>
+          <span><strong className="portal-college-name">Pune Institute of Computer Technology</strong><small>AI &amp; DS Department Portal</small></span>
         </Link>
       </header>
       <Link className="faculty-sub-back" to="/faculty/lab-assignments">← Lab assignments</Link>
       <section className="faculty-sub-hero">
         <p>LAB SUBMISSIONS</p>
-        <h1>{result?.assignment?.title || "Student submissions"}</h1>
+        <h1>{assignment?.title || "Student submissions"}</h1>
         <div>
-          {result?.assignment?.courseCode && <span>{result.assignment.courseCode}</span>}
-          {result?.assignment?.part && <span>{result.assignment.part.replace("_", "-")}</span>}
+          {assignment?.courseCode && <span>{assignment.courseCode}</span>}
+          {assignment?.part && <span>{assignment.part.replace("_", "-")}</span>}
         </div>
       </section>
       <section className="faculty-sub-content">
@@ -93,12 +100,12 @@ export default function FacultyAssignmentSubmissionsPage() {
           <h2>Batch {batch} progress</h2>
           {!loading && !error && <span>{result?.count || 0} eligible students</span>}
         </div>
-        {!loading && !error && (
+        {!error && (
           <div className="faculty-sub-statuses" aria-label="Filter by submission status">
             {statuses.map((item) => (
               <button key={item.key} type="button" className={`faculty-sub-filter-${item.count}`}
                 aria-pressed={status === item.key} onClick={() => setStatus(item.key)}>
-                {item.label} <strong>{result?.counts?.[item.count] || 0}</strong>
+                {item.label} <strong>{loading ? "—" : result?.counts?.[item.count] || 0}</strong>
               </button>
             ))}
           </div>

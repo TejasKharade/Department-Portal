@@ -346,6 +346,24 @@
   color: #102e50;
 }
 
+.student-brand-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.student-brand-copy strong {
+  color: #004880;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.student-brand-copy > span {
+  color: #76562f;
+  font-size: 15px;
+  font-weight: 650;
+}
+
 .student-account {
   color: #5e6570;
 }

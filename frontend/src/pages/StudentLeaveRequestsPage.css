@@ -351,7 +351,7 @@
   gap: 6px;
 }
 
-.leave-proof-actions button,
+.leave-proof-actions button:not(.file-preview-trigger),
 .leave-add-proof-form button {
   min-height: 30px;
   padding: 6px 9px;
@@ -365,7 +365,7 @@
   font-weight: 700;
 }
 
-.leave-proof-actions button:hover:not(:disabled),
+.leave-proof-actions button:not(.file-preview-trigger):hover:not(:disabled),
 .leave-add-proof-form button:hover:not(:disabled) {
   border-color: #d5b17f;
   background: #f7ead5;
@@ -377,7 +377,7 @@
   background: #fff7f6;
 }
 
-.leave-proof-actions button:disabled,
+.leave-proof-actions button:not(.file-preview-trigger):disabled,
 .leave-add-proof-form button:disabled {
   cursor: wait;
   opacity: 0.65;
@@ -604,7 +604,7 @@
 .leave-proof-info strong { font-size: 14px; }
 .leave-proof-info small { font-size: 13px; }
 .leave-proof-actions { gap: 8px; }
-.leave-proof-actions button,
+.leave-proof-actions button:not(.file-preview-trigger),
 .leave-add-proof-form button { min-height: 38px; padding: 8px 12px; font-size: 14px; }
 .leave-no-proof { font-size: 14px; }
 .leave-add-proof-form { gap: 12px; margin-top: 16px; }
@@ -716,6 +716,6 @@
 .leave-no-proof { font-size: 17px; }
 .leave-proof-info small { font-size: 15px; }
 .leave-submit,
-.leave-proof-actions button,
+.leave-proof-actions button:not(.file-preview-trigger),
 .leave-add-proof-form button,
 .leave-request-actions button { font-size: 17px; }

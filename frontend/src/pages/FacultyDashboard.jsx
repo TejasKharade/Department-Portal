@@ -71,7 +71,10 @@ function FacultyDashboard() {
           <span className="faculty-brand-logo">
             <img src={pictLogo} alt="PICT logo" />
           </span>
-          <span>AI &amp; DS Department Portal</span>
+          <span className="portal-brand-text">
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
         </Link>
 
         <div className="faculty-account">

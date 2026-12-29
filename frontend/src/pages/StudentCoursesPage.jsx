@@ -107,7 +107,7 @@ function StudentCoursesPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="courses-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -199,12 +199,20 @@ function StudentCoursesPage() {
                     <span>{course.track === "ALL" ? "All tracks" : course.track}</span>
                   </div>
 
-                  <Link
-                    className="course-material-link"
-                    to={`/student/study-materials/${encodeURIComponent(course.code)}`}
-                  >
-                    View study materials <span aria-hidden="true">→</span>
-                  </Link>
+                  <div className="course-card-actions">
+                    <Link
+                      className="course-action-link"
+                      to={`/student/study-materials/${encodeURIComponent(course.code)}`}
+                    >
+                      View study materials <span aria-hidden="true">→</span>
+                    </Link>
+                    {(course.isLab || course.hasSyllabus) && (
+                      <Link className="course-action-link"
+                        to={`/student/courses/${encodeURIComponent(course.code)}/syllabus`}>
+                        View course syllabus <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

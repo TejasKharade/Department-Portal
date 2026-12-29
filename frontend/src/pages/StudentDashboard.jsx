@@ -81,7 +81,10 @@ function StudentDashboard() {
           <span className="student-brand-logo">
             <img src={pictLogo} alt="PICT logo" />
           </span>
-          <span>AI &amp; DS Department Portal</span>
+          <span className="student-brand-copy">
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
         </Link>
 
         <div className="student-account">

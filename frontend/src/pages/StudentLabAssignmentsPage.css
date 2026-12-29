@@ -284,6 +284,7 @@
 }
 
 .lab-assignment-description {
+  white-space: pre-line;
   margin: 12px 0;
   color: #67758a;
   font-size: 12px;
@@ -433,7 +434,7 @@
   white-space: nowrap;
 }
 
-.lab-submission-files li button {
+.lab-submission-files li button:not(.file-preview-trigger) {
   flex: 0 0 auto;
   padding: 5px 8px;
   border: 1px solid #efd0cd;
@@ -446,7 +447,7 @@
   font-weight: 700;
 }
 
-.lab-submission-files li button:disabled {
+.lab-submission-files li button:not(.file-preview-trigger):disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -641,7 +642,7 @@
 .lab-submission-heading p { font-size: 13px; }
 .lab-late-note { font-size: 13px; }
 .lab-submission-files li > span { font-size: 13px; }
-.lab-submission-files li button { font-size: 12px; }
+.lab-submission-files li button:not(.file-preview-trigger) { font-size: 12px; }
 .lab-assignments-empty { font-size: 16px; }
 .lab-assignments-empty h2 { font-size: 19px; }
 .lab-assignments-empty p { font-size: 15px; }

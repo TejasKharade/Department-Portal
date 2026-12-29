@@ -3,7 +3,8 @@ const express = require("express");
 const {
   getStudent,
   getStudentCourses,
-  getStudentLabAssignments
+  getStudentLabAssignments,
+  getStudentCourseSyllabus
 } = require("../controllers/studentsController");
 
 const {
@@ -30,6 +31,7 @@ router.use(
 );
 
 router.get("/:prn/lab-assignments", getStudentLabAssignments);
+router.get("/:prn/courses/:courseCode/syllabus", getStudentCourseSyllabus);
 router.get("/:prn/courses", getStudentCourses);
 router.get("/:prn", getStudent);
 router.get("/:prn/notices", getStudentNotices);

@@ -29,7 +29,7 @@ function formatTrack(track) {
 }
 
 function getExperimentNumber(title = "") {
-  const match = title.match(/^\s*(?:experiment|expt\.?)[\s#]*(\d+)/i);
+  const match = title.match(/^\s*(?:experiment|expt\.?|tutorial)[\s#]*(\d+)/i);
   return match ? Number(match[1]) : null;
 }
 
@@ -125,15 +125,19 @@ function FacultyLabAssignmentsPage() {
     if (!query) return groups;
 
     return groups
-      .map((group) => ({
-        ...group,
-        assignments: group.assignments.filter((assignment) =>
-          `${assignment.title} ${assignment.description} ${assignment.courseCode}`
-            .toLowerCase()
-            .includes(query)
-        ),
-      }))
-      .filter((group) => group.assignments.length > 0);
+      .map((group) => {
+        const matchesCourse = `${group.course?.name || ""} ${group.courseCode}`
+          .toLowerCase().includes(query);
+        return {
+          ...group,
+          assignments: matchesCourse ? group.assignments : group.assignments.filter((assignment) =>
+            `${assignment.title} ${assignment.description} ${assignment.courseCode}`
+              .toLowerCase().includes(query)
+          ),
+          matchesCourse
+        };
+      })
+      .filter((group) => group.matchesCourse || group.assignments.length > 0);
   }, [groups, search]);
 
   const publishedCount = assignments.filter((item) => item.isPublished).length;
@@ -215,7 +219,7 @@ function FacultyLabAssignmentsPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="faculty-lab-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>

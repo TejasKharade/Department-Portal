@@ -167,7 +167,7 @@
   font-size: 11px;
 }
 
-.faculty-proof-row button {
+.faculty-proof-row button:not(.file-preview-trigger) {
   flex: 0 0 auto;
   padding: 7px 10px;
   border: 1px solid #ead9bd;
@@ -180,7 +180,7 @@
   font-weight: 700;
 }
 
-.faculty-proof-row button:disabled {
+.faculty-proof-row button:not(.file-preview-trigger):disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -363,7 +363,7 @@
 .faculty-request-reason p { font-size: 20px; line-height: 1.6; }
 .faculty-proof-section { margin-top: 20px; padding-top: 18px; }
 .faculty-proof-row { gap: 16px; padding: 12px 0; font-size: 15px; }
-.faculty-proof-row button { padding: 9px 13px; font-size: 14px; }
+.faculty-proof-row button:not(.file-preview-trigger) { padding: 9px 13px; font-size: 14px; }
 .faculty-no-proof { font-size: 14px; }
 .faculty-remarks-field { gap: 9px; margin-top: 21px; font-size: 21px; font-weight: 700; }
 .faculty-remarks-field span { font-size: 15px; }

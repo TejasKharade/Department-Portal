@@ -4,6 +4,7 @@ import { useAuth } from "./context/AuthContext.jsx";
 import ChangePasswordPage from "./pages/ChangePasswordPage.jsx";
 import StudentDashboard from "./pages/StudentDashboard.jsx";
 import StudentCoursesPage from "./pages/StudentCoursesPage.jsx";
+import StudentCourseSyllabusPage from "./pages/StudentCourseSyllabusPage.jsx";
 import StudentNoticesPage from "./pages/StudentNoticesPage.jsx";
 import StudentStudyMaterialsPage from "./pages/StudyMaterialsPage.jsx";
 import StudentLeaveRequestsPage from "./pages/StudentLeaveRequestsPage.jsx";
@@ -83,6 +84,7 @@ function App() {
         path="/student/courses"
         element={<StudentCoursesPage />}
       />
+      <Route path="/student/courses/:courseCode/syllabus" element={<StudentCourseSyllabusPage />} />
       <Route
         path="/student/notices"
         element={<StudentNoticesPage />}

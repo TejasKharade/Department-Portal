@@ -158,9 +158,9 @@
 .material-file-info small { display: block; }
 .material-file-info strong { overflow: hidden; color: #33445d; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
 .material-file-info small { margin-top: 4px; color: #929cac; font-size: 13px; }
-.material-file-row button { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border: 1px solid #173a5c; border-radius: 8px; color: #fff; background: #173a5c; cursor: pointer; font: inherit; font-size: 14px; font-weight: 750; }
-.material-file-row button:hover:not(:disabled) { border-color: #245b75; background: #245b75; }
-.material-file-row button:disabled { cursor: wait; opacity: .65; }
+.material-file-row button:not(.file-preview-trigger) { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border: 1px solid #173a5c; border-radius: 8px; color: #fff; background: #173a5c; cursor: pointer; font: inherit; font-size: 14px; font-weight: 750; }
+.material-file-row button:not(.file-preview-trigger):hover:not(:disabled) { border-color: #245b75; background: #245b75; }
+.material-file-row button:not(.file-preview-trigger):disabled { cursor: wait; opacity: .65; }
 
 .materials-empty { margin: 0; padding: 42px 22px; border: 1px dashed #d9c9ae; border-radius: 16px; color: #65758a; background: rgb(255 255 255 / 75%); font-size: 17px; text-align: center; }
 .materials-error { margin: 14px 0; padding: 13px 15px; border: 1px solid #f0c4c1; border-radius: 9px; color: #9e3028; background: #fff5f4; font-size: 15px; }

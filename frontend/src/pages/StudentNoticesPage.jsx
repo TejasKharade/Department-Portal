@@ -100,7 +100,7 @@ function StudentNoticesPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="notices-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
