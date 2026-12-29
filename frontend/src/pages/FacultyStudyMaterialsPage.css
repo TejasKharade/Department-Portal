@@ -613,3 +613,162 @@
   .faculty-material-card { padding: 20px; }
   .faculty-course-reference-row { grid-template-columns: minmax(80px, .35fr) minmax(0, 1fr); }
 }
+
+.faculty-materials-heading {
+  position: relative;
+  overflow: hidden;
+  min-height: 235px;
+  margin-bottom: 28px;
+  padding: clamp(30px, 4vw, 48px);
+  border: 1px solid #173a5c;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #142f50 0%, #1a4962 65%, #267078 100%);
+  box-shadow: 0 16px 40px rgb(20 47 80 / 13%);
+}
+.faculty-materials-heading::after {
+  position: absolute;
+  right: -66px;
+  bottom: -136px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgb(255 255 255 / 4%), 0 0 0 72px rgb(255 255 255 / 3%);
+  content: "";
+  pointer-events: none;
+}
+.faculty-materials-heading > * { position: relative; z-index: 1; }
+.faculty-materials-kicker { color: #9be4db; }
+.faculty-materials-heading h1 { color: #fff; }
+.faculty-materials-heading > p:last-child { color: #e0edf1; }
+@media (max-width: 620px) { .faculty-materials-heading { min-height: 0; border-radius: 16px; } }
+
+.faculty-material-list { gap: 18px; }
+.faculty-material-course-group {
+  overflow: hidden;
+  border: 1px solid #e0d5c4;
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
+}
+.faculty-material-course-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 21px;
+  border-bottom: 1px solid #e8dfd1;
+  background: linear-gradient(100deg, #f6efe4, #fffaf2);
+}
+.faculty-material-course-group-heading > div > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #9b7139;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.faculty-material-course-group-heading h3 {
+  margin: 0 0 7px;
+  color: #173a5c;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.faculty-material-course-group-heading code {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid #d9e8e5;
+  border-radius: 6px;
+  color: #236a68;
+  background: #edf7f4;
+  font-size: 12px;
+  font-weight: 800;
+}
+.faculty-material-course-group-heading > strong {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #e5d5b8;
+  border-radius: 999px;
+  color: #805c2e;
+  background: #fff9ef;
+  font-size: 13px;
+}
+.faculty-material-course-resources { display: grid; gap: 12px; padding: 15px; }
+.faculty-material-course-resources .faculty-material-card {
+  padding: 18px 20px;
+  border-color: #ece5da;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.faculty-material-course-resources .faculty-material-card h3 { font-size: 19px; }
+
+@media (max-width: 620px) {
+  .faculty-material-course-group-heading { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px; }
+  .faculty-material-course-resources { padding: 10px; }
+  .faculty-material-course-resources .faculty-material-card { padding: 15px; }
+}
+
+.faculty-material-course-group-heading {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 25px;
+  border-bottom-color: #31566b;
+  background: linear-gradient(115deg, #142f50 0%, #1a4962 68%, #267078 100%);
+}
+.faculty-material-course-group-heading::after {
+  position: absolute;
+  top: -92px;
+  right: -26px;
+  width: 205px;
+  height: 205px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(255 255 255 / 4%);
+  content: "";
+  pointer-events: none;
+}
+.faculty-material-course-group-heading > div,
+.faculty-material-course-group-heading > strong { position: relative; z-index: 1; }
+.faculty-material-course-group-heading > div > span { margin-bottom: 7px; color: #9be4db; font-size: 13px; }
+.faculty-material-course-group-heading h3 { margin-bottom: 9px; color: #fff; font-size: 24px; }
+.faculty-material-course-group-heading code {
+  padding: 6px 10px;
+  border-color: rgb(255 255 255 / 26%);
+  color: #e6f5f2;
+  background: rgb(255 255 255 / 10%);
+  font-size: 14px;
+}
+.faculty-material-course-group-heading > strong {
+  padding: 10px 14px;
+  border-color: rgb(255 255 255 / 24%);
+  color: #fff;
+  background: rgb(255 255 255 / 10%);
+  font-size: 15px;
+}
+.faculty-material-course-resources { gap: 16px; padding: 18px; background: #fbfaf7; }
+.faculty-material-course-resources .faculty-material-card {
+  padding: 22px 24px;
+  border-color: #e6dfd4;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgb(26 49 78 / 4%);
+}
+.faculty-material-course-resources .faculty-material-card h3 { font-size: 23px; line-height: 1.35; }
+.faculty-material-course-resources .faculty-material-description { font-size: 17px; line-height: 1.7; }
+.faculty-material-course-resources .faculty-material-count { padding: 10px 14px; font-size: 14px; }
+.faculty-material-course-resources .faculty-material-delete-record { font-size: 14px; }
+.faculty-material-course-resources .faculty-material-file { padding: 15px 2px; }
+.faculty-material-course-resources .faculty-material-file strong { font-size: 16px; }
+.faculty-material-course-resources .faculty-material-file small { font-size: 14px; }
+.faculty-material-course-resources .faculty-material-file-actions button { padding: 10px 14px; font-size: 14px; }
+.faculty-material-course-resources .faculty-material-add-files label { font-size: 15px; }
+.faculty-material-course-resources .faculty-material-add-files input { font-size: 15px; }
+.faculty-material-course-resources .faculty-material-add-files > button { font-size: 14px; }
+
+@media (max-width: 620px) {
+  .faculty-material-course-group-heading { padding: 18px; }
+  .faculty-material-course-group-heading h3 { font-size: 20px; }
+  .faculty-material-course-resources { padding: 11px; }
+  .faculty-material-course-resources .faculty-material-card { padding: 17px; }
+  .faculty-material-course-resources .faculty-material-card h3 { font-size: 20px; }
+  .faculty-material-course-resources .faculty-material-description { font-size: 16px; }
+}

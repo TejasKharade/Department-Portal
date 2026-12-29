@@ -401,3 +401,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+.course-card { overflow: visible; }
+.course-card-banner { padding: 0; border: 0; background: transparent; }
+.course-card-banner::after { display: none; }
+.course-card-top { margin-bottom: 23px; }
+.course-card-banner h2 {
+  min-height: 58px;
+  margin: 0;
+  color: #20344f;
+  font-size: 20px;
+  line-height: 1.42;
+}
+.course-card-banner .course-code {
+  margin: 11px 0 23px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #805c2e;
+  background: #fbf3e7;
+  font-size: 15px;
+}
+.course-card-body { padding: 0; }
+

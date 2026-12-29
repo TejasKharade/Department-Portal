@@ -406,3 +406,30 @@ body:has(.faculty-dashboard:not(.faculty-dashboard-state)) {
   .faculty-card-title { font-size: 22px; }
   .faculty-card-description { font-size: 15px; }
 }
+
+.faculty-welcome {
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #142f50 0%, #1a4962 65%, #267078 100%);
+}
+.faculty-welcome::after {
+  position: absolute;
+  right: -66px;
+  bottom: -136px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgb(255 255 255 / 4%), 0 0 0 72px rgb(255 255 255 / 3%);
+  content: "";
+  pointer-events: none;
+}
+.faculty-welcome > div:first-child,
+.faculty-id-badge { position: relative; z-index: 1; }
+.faculty-kicker { color: #9be4db; font-size: 14px; }
+.faculty-welcome h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.faculty-welcome p:last-child { color: #e0edf1; font-size: 18px; }
+.faculty-id-badge { border-color: rgb(255 255 255 / 25%); color: #fff; background: rgb(255 255 255 / 10%); }
+@media (max-width: 680px) { .faculty-welcome { min-height: 0; border-radius: 16px; } }

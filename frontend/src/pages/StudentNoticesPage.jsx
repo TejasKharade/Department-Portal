@@ -140,8 +140,16 @@ function StudentNoticesPage() {
         </p>
       ) : (
         <section className="notices-list" aria-label="Notices">
+          <div className="notices-board-heading">
+            <div>
+              <span>NOTICE BOARD</span>
+              <h2>Latest department updates</h2>
+            </div>
+            <strong>{visibleNotices.length} {visibleNotices.length === 1 ? "notice" : "notices"}</strong>
+          </div>
           {visibleNotices.map((notice) => (
             <article className="notice-card" key={notice._id}>
+              <span className="notice-pin" aria-hidden="true" />
               <div className="notice-card-heading">
                 <div className="notice-card-kind">
                   <span className="notice-kind-mark" aria-hidden="true">N</span>

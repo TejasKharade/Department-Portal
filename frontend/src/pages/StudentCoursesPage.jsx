@@ -181,27 +181,31 @@ function StudentCoursesPage() {
           <section className="courses-grid" aria-label="Available courses">
             {visibleCourses.map((course) => (
               <article className="course-card" key={course._id}>
-                <div className="course-card-top">
-                  <span className="course-card-abbr">{course.displayAbbr}</span>
-                  <span className="course-category">
-                    {categoryLabels[course.category] || course.category}
-                  </span>
+                <div className="course-card-banner">
+                  <div className="course-card-top">
+                    <span className="course-card-abbr">{course.displayAbbr}</span>
+                    <span className="course-category">
+                      {categoryLabels[course.category] || course.category}
+                    </span>
+                  </div>
+
+                  <h2>{course.name}</h2>
+                  <p className="course-code">{course.code}</p>
                 </div>
 
-                <h2>{course.name}</h2>
-                <p className="course-code">{course.code}</p>
+                <div className="course-card-body">
+                  <div className="course-card-footer">
+                    <span>{course.isLab ? "Practical course" : "Theory course"}</span>
+                    <span>{course.track === "ALL" ? "All tracks" : course.track}</span>
+                  </div>
 
-                <div className="course-card-footer">
-                  <span>{course.isLab ? "Practical course" : "Theory course"}</span>
-                  <span>{course.track === "ALL" ? "All tracks" : course.track}</span>
+                  <Link
+                    className="course-material-link"
+                    to={`/student/study-materials/${encodeURIComponent(course.code)}`}
+                  >
+                    View study materials <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
-
-                <Link
-                  className="course-material-link"
-                  to={`/student/study-materials/${encodeURIComponent(course.code)}`}
-                >
-                  View study materials <span aria-hidden="true">→</span>
-                </Link>
               </article>
             ))}
           </section>

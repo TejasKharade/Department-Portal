@@ -83,6 +83,28 @@ function FacultyStudyMaterialsPage() {
     [courses]
   );
 
+  const materialGroups = useMemo(() => {
+    const grouped = new Map();
+
+    for (const material of visibleMaterials) {
+      const code = material.courseCode.toUpperCase();
+      if (!grouped.has(code)) {
+        grouped.set(code, {
+          courseCode: code,
+          course: courseByCode.get(code),
+          materials: [],
+        });
+      }
+      grouped.get(code).materials.push(material);
+    }
+
+    return [...grouped.values()].sort((left, right) =>
+      (left.course?.name || left.courseCode).localeCompare(
+        right.course?.name || right.courseCode
+      )
+    );
+  }, [courseByCode, visibleMaterials]);
+
   async function handleCreate(event) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -392,17 +414,26 @@ function FacultyStudyMaterialsPage() {
         ) : (
           <div className="faculty-material-scrollbox">
             <div className="faculty-material-list">
-              {visibleMaterials.map((material) => {
-                const isOwner = String(material.createdBy) === String(user.id);
+              {materialGroups.map((group) => (
+                <section className="faculty-material-course-group" key={group.courseCode}>
+                  <header className="faculty-material-course-group-heading">
+                    <div>
+                      <span>COURSE MATERIALS</span>
+                      <h3>{group.course?.name || "Course name unavailable"}</h3>
+                      <code>{group.courseCode}</code>
+                    </div>
+                    <strong>
+                      {group.materials.length} {group.materials.length === 1 ? "resource" : "resources"}
+                    </strong>
+                  </header>
+                  <div className="faculty-material-course-resources">
+                    {group.materials.map((material) => {
+                      const isOwner = String(material.createdBy) === String(user.id);
 
-                return (
-                  <article className="faculty-material-card" key={material._id}>
+                      return (
+                        <article className="faculty-material-card" key={material._id}>
                     <div className="faculty-material-card-heading">
                       <div>
-                        <span className="faculty-material-course-name">
-                          {courseByCode.get(material.courseCode.toUpperCase())?.name || "Course name unavailable"}
-                        </span>
-                        <span className="faculty-material-course-code">{material.courseCode}</span>
                         <h3>{material.title}</h3>
                       </div>
                       <div className="faculty-material-card-tools">
@@ -488,9 +519,12 @@ function FacultyStudyMaterialsPage() {
                         </button>
                       </form>
                     )}
-                  </article>
-                );
-              })}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
             </div>
           </div>
         )}

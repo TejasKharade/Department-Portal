@@ -470,3 +470,32 @@
   .faculty-notice-card-heading { padding-right: 22px; }
   .faculty-notice-publisher { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
+
+.faculty-notices-heading {
+  position: relative;
+  overflow: hidden;
+  min-height: 235px;
+  margin-bottom: 28px;
+  padding: clamp(30px, 4vw, 48px);
+  border: 1px solid #173a5c;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #142f50 0%, #1a4962 65%, #267078 100%);
+  box-shadow: 0 16px 40px rgb(20 47 80 / 13%);
+}
+.faculty-notices-heading::after {
+  position: absolute;
+  right: -66px;
+  bottom: -136px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgb(255 255 255 / 4%), 0 0 0 72px rgb(255 255 255 / 3%);
+  content: "";
+  pointer-events: none;
+}
+.faculty-notices-heading > * { position: relative; z-index: 1; }
+.faculty-notices-kicker { color: #9be4db; }
+.faculty-notices-heading h1 { color: #fff; }
+.faculty-notices-heading > p:last-child { color: #e0edf1; }
+@media (max-width: 580px) { .faculty-notices-heading { min-height: 0; border-radius: 16px; } }
