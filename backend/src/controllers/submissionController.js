@@ -257,6 +257,35 @@ async function addSubmissionFiles(req, res, next) {
   }
 }
 
+// Download a file belonging to the signed-in student's submission.
+async function downloadSubmissionFile(req, res, next) {
+  try {
+    const { submissionId, fileId } = req.params;
+    if (!mongoose.isValidObjectId(submissionId) || !mongoose.isValidObjectId(fileId)) {
+      return res.status(400).json({ success: false, message: "Invalid submission or file ID" });
+    }
+
+    const submission = await Submission.findOne({
+      _id: submissionId,
+      student: req.student._id
+    });
+    const file = submission?.files.id(fileId);
+    if (!file) {
+      return res.status(404).json({ success: false, message: "Submission file not found" });
+    }
+
+    return res.download(file.filePath, file.fileName, (error) => {
+      if (!error) return;
+      if (error.code === "ENOENT" && !res.headersSent) {
+        return res.status(404).json({ success: false, message: "File is missing from storage" });
+      }
+      return next(error);
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 // 4. Remove an individual file
 async function removeSubmissionFile(req, res, next) {
   try {
@@ -325,5 +354,6 @@ module.exports = {
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,
+  downloadSubmissionFile,
   removeSubmissionFile
 };

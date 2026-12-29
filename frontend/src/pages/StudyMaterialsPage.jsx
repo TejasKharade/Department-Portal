@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudyMaterialsPage.css";
 
@@ -213,7 +214,7 @@ function StudentStudyMaterialsPage() {
                     <div className="material-files">
                       <div className="material-files-heading">
                         <strong>Files in this resource</strong>
-                        <span>Download a file to view or save it</span>
+                        <span>View or download a file</span>
                       </div>
                       {material.files.map((file) => (
                         <div className="material-file-row" key={file._id}>
@@ -224,13 +225,16 @@ function StudentStudyMaterialsPage() {
                               <small>{formatFileSize(file.fileSize)}</small>
                             </div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => handleDownload(material._id, file)}
-                            disabled={downloadingFileId === file._id}
-                          >
-                            {downloadingFileId === file._id ? "Downloading…" : "Download"}
-                          </button>
+                          <div className="file-preview-actions">
+                            <FilePreviewActions file={file} path={`/study-materials/${material._id}/files/${file._id}/download`} />
+                            <button
+                              type="button"
+                              onClick={() => handleDownload(material._id, file)}
+                              disabled={downloadingFileId === file._id}
+                            >
+                              {downloadingFileId === file._id ? "Downloading…" : "Download"}
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>

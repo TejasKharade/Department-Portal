@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudentLabAssignmentsPage.css";
 
@@ -405,6 +406,7 @@ function StudentLabAssignmentsPage() {
                       {submission.files.map((file) => (
                         <li key={file._id}>
                           <span title={file.fileName}>{file.fileName}</span>
+                          <FilePreviewActions file={file} path={`/students/${encodeURIComponent(prn)}/submissions/${submission._id}/files/${file._id}/download`} showDownload />
                           <button
                             type="button"
                             onClick={() => handleRemoveFile(submission, file)}

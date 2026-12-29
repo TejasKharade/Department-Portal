@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLeaveRequestsPage.css";
 
@@ -225,15 +226,16 @@ function FacultyLeaveRequestsPage() {
                     {request.proofFiles.map((file) => (
                       <div className="faculty-proof-row" key={file._id}>
                         <span>{file.fileName}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadProof(request._id, file)}
-                          disabled={downloadingFileId === file._id}
-                        >
-                          {downloadingFileId === file._id
-                            ? "Downloading…"
-                            : "Download"}
-                        </button>
+                        <div className="file-preview-actions">
+                          <FilePreviewActions file={file} path={`/leave-requests/${request._id}/proof-files/${file._id}`} />
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadProof(request._id, file)}
+                            disabled={downloadingFileId === file._id}
+                          >
+                            {downloadingFileId === file._id ? "Downloading…" : "Download"}
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>

@@ -14,6 +14,7 @@ const {
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,
+  downloadSubmissionFile,
   removeSubmissionFile
 } = require("../controllers/submissionController");
 
@@ -71,6 +72,11 @@ router.post(
 router.delete(
   "/:prn/submissions/:submissionId/files/:fileId",
   removeSubmissionFile
+);
+
+router.get(
+  "/:prn/submissions/:submissionId/files/:fileId/download",
+  downloadSubmissionFile
 );
 
 router.use((err, req, res, next) => {

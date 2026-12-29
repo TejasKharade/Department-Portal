@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyStudyMaterialsPage.css";
 
@@ -16,6 +17,7 @@ function FacultyStudyMaterialsPage() {
   const [materials, setMaterials] = useState([]);
   const [courses, setCourses] = useState([]);
   const [courseCode, setCourseCode] = useState("");
+  const [selectedFiles, setSelectedFiles] = useState([]);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
@@ -111,23 +113,44 @@ function FacultyStudyMaterialsPage() {
 
     setError("");
     setSuccess("");
+    if (!selectedFiles.length) {
+      setError("Select at least one file to create study material.");
+      return;
+    }
     setIsCreating(true);
 
     try {
+      const formData = new FormData(form);
+      selectedFiles.forEach((file) => formData.append("files", file));
       const result = await apiRequest("/study-materials", {
         method: "POST",
-        body: new FormData(form),
+        body: formData,
       });
 
       setMaterials((current) => [result.data, ...current]);
       form.reset();
       setCourseCode("");
+      setSelectedFiles([]);
       setSuccess("Study material created.");
     } catch (requestError) {
       setError(requestError.message || "Could not create study material.");
     } finally {
       setIsCreating(false);
     }
+  }
+
+  function handleSelectFiles(event) {
+    const files = Array.from(event.target.files || []);
+    setSelectedFiles((current) => {
+      const next = [...current];
+      for (const file of files) {
+        if (!next.some((item) => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) {
+          next.push(file);
+        }
+      }
+      return next;
+    });
+    event.target.value = "";
   }
 
   async function handleAddFiles(event, materialId) {
@@ -339,8 +362,22 @@ function FacultyStudyMaterialsPage() {
 
             <label>
               Files
-              <input name="files" type="file" multiple required />
+              <input type="file" multiple onChange={handleSelectFiles} disabled={isCreating} />
+              <small>Select multiple files at once or choose more files in another selection.</small>
             </label>
+
+            {selectedFiles.length > 0 && (
+              <ul className="faculty-selected-files" aria-label="Files ready to upload">
+                {selectedFiles.map((file, index) => (
+                  <li key={`${file.name}-${file.size}-${file.lastModified}`}>
+                    <span>{file.name} · {formatFileSize(file.size)}</span>
+                    <button type="button" disabled={isCreating} onClick={() => setSelectedFiles((current) => current.filter((_, i) => i !== index))}>
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <button type="submit" disabled={isCreating}>
               {isCreating ? "Creating…" : "Create study material"}
@@ -469,6 +506,7 @@ function FacultyStudyMaterialsPage() {
                           </div>
 
                           <div className="faculty-material-file-actions">
+                            <FilePreviewActions file={file} path={`/study-materials/${material._id}/files/${file._id}/download`} />
                             <button
                               type="button"
                               onClick={() => handleDownload(material._id, file)}

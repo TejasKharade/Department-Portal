@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudentLeaveRequestsPage.css";
 
@@ -473,6 +474,7 @@ function StudentLeaveRequestsPage() {
                             </div>
 
                             <div className="leave-proof-actions">
+                              <FilePreviewActions file={file} path={`/leave-requests/${request._id}/proof-files/${file._id}`} />
                               <button
                                 type="button"
                                 onClick={() => handleDownloadProof(request._id, file)}
