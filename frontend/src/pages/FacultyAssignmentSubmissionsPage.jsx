@@ -7,6 +7,11 @@ import pictLogo from "../assets/pict-logo.png";
 import "./FacultyAssignmentSubmissionsPage.css";
 
 const batches = ["K", "L", "M", "N"];
+const statuses = [
+  { key: "SUBMITTED", label: "Submitted", count: "submitted" },
+  { key: "LATE", label: "Late", count: "late" },
+  { key: "PENDING", label: "Pending", count: "pending" },
+];
 
 function formatSubmitted(value) {
   return value ? new Date(value).toLocaleString(undefined, {
@@ -14,16 +19,25 @@ function formatSubmitted(value) {
   }) : "Unknown time";
 }
 
+function formatFileSize(bytes) {
+  if (!Number.isFinite(bytes)) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function FacultyAssignmentSubmissionsPage() {
   const { assignmentId } = useParams();
   const { user, isLoading: restoring } = useAuth();
   const [batch, setBatch] = useState("K");
+  const [status, setStatus] = useState("SUBMITTED");
   const [response, setResponse] = useState(null);
   const requestKey = `${user?.facultyId || ""}:${assignmentId}:${batch}`;
   const current = response?.key === requestKey ? response : null;
   const result = current?.data;
   const error = current?.error;
   const loading = !current;
+  const visibleStudents = (result?.data || []).filter((item) => item.status === status);
 
   useEffect(() => {
     if (!user?.facultyId) return undefined;
@@ -76,34 +90,65 @@ export default function FacultyAssignmentSubmissionsPage() {
           ))}
         </div>
         <div className="faculty-sub-list-heading">
-          <h2>Batch {batch} submissions</h2>
-          {!loading && !error && <span>{result?.count || 0} submitted</span>}
+          <h2>Batch {batch} progress</h2>
+          {!loading && !error && <span>{result?.count || 0} eligible students</span>}
         </div>
+        {!loading && !error && (
+          <div className="faculty-sub-statuses" aria-label="Filter by submission status">
+            {statuses.map((item) => (
+              <button key={item.key} type="button" className={`faculty-sub-filter-${item.count}`}
+                aria-pressed={status === item.key} onClick={() => setStatus(item.key)}>
+                {item.label} <strong>{result?.counts?.[item.count] || 0}</strong>
+              </button>
+            ))}
+          </div>
+        )}
+        {!loading && !error && status === "PENDING" && result?.counts?.overdue > 0 && (
+          <p className="faculty-sub-overdue-summary">{result.counts.overdue} pending students are overdue.</p>
+        )}
         {loading ? <p role="status">Loading submissions…</p>
           : error ? <p role="alert" className="faculty-sub-error">{error}</p>
-          : !result?.data?.length ? <p className="faculty-sub-empty">No submissions from Batch {batch} for this experiment yet.</p>
+          : !visibleStudents.length ? <p className="faculty-sub-empty">No {status === "SUBMITTED" ? "on-time submissions" : status === "LATE" ? "late submissions" : "pending students"} in Batch {batch} for this experiment.</p>
           : <div className="faculty-sub-list">
-            {result.data.map((submission) => (
-              <article key={submission._id} className="faculty-sub-card">
+            {visibleStudents.map((submission) => (
+              <article key={submission.student._id} className="faculty-sub-card" data-status={submission.status}>
                 <div className="faculty-sub-student">
                   <div>
                     <h3>{submission.student.name}</h3>
-                    <p>PRN: {submission.student.prn} · Roll: {submission.student.rollNo} · Batch: {submission.student.batch}</p>
-                    <p>Submitted {formatSubmitted(submission.submittedAt)}</p>
+                    <div className="faculty-sub-student-meta">
+                      <span>PRN <strong>{submission.student.prn}</strong></span>
+                      <span>Roll <strong>{submission.student.rollNo}</strong></span>
+                      <span>Batch <strong>{submission.student.batch}</strong></span>
+                    </div>
+                    {submission.status !== "PENDING" && <p>Submitted {formatSubmitted(submission.submittedAt)}</p>}
                   </div>
-                  <span className={submission.status === "LATE" ? "faculty-sub-late" : "faculty-sub-on-time"}>
-                    {submission.status === "LATE" ? "Late" : "Submitted"}
+                  <span className={submission.status === "PENDING"
+                    ? submission.overdue ? "faculty-sub-overdue" : "faculty-sub-pending"
+                    : submission.status === "LATE" ? "faculty-sub-late" : "faculty-sub-on-time"}>
+                    {submission.status === "PENDING" ? submission.overdue ? "Overdue" : "Pending"
+                      : submission.status === "LATE" ? "Late" : "Submitted"}
                   </span>
                 </div>
-                <ul className="faculty-sub-files">
+                {submission.files.length > 0 && <div className="faculty-sub-attachments">
+                  <h4>Submitted files <span>{submission.files.length}</span></h4>
+                  <ul className="faculty-sub-files">
                   {submission.files.map((file) => (
                     <li key={file._id}>
-                      <span>{file.fileName}</span>
+                      <div className="faculty-sub-file-info">
+                        <span className="faculty-sub-file-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                            <path d="M6 3h8l5 5v13H6z" strokeLinejoin="round" />
+                            <path d="M14 3v6h5M9 13h7M9 16h7" strokeLinecap="round" />
+                          </svg>
+                        </span>
+                        <span><strong>{file.fileName}</strong><small>{formatFileSize(file.fileSize)}</small></span>
+                      </div>
                       <FilePreviewActions file={file} showDownload
                         path={`/faculty/submissions/${submission._id}/files/${file._id}/download`} />
                     </li>
                   ))}
-                </ul>
+                  </ul>
+                </div>}
               </article>
             ))}
           </div>}

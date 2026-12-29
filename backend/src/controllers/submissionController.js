@@ -3,6 +3,7 @@ const fs = require("fs/promises");
 
 const Student = require("../models/student");
 const Faculty = require("../models/Faculty");
+const Course = require("../models/Course");
 const LabAssignment = require("../models/LabAssignment");
 const Submission = require("../models/Submission");
 
@@ -368,30 +369,58 @@ async function getFacultyAssignmentSubmissions(req, res, next) {
       return res.status(403).json({ success: false, message: "Active faculty account required" });
     }
     const assignment = await LabAssignment.findById(assignmentId)
-      .select("title courseCode part track");
+      .select("title courseCode part track dueDate isPublished isActive");
     if (!assignment) {
       return res.status(404).json({ success: false, message: "Lab assignment not found" });
     }
-    const students = await Student.find({ batch }).select("_id");
+    const course = await Course.findOne({
+      code: assignment.courseCode, isLab: true, isActive: true
+    }).select("track");
+    const eligibleTracks = ["FDE_BDF", "IRT_3DV"].filter((track) =>
+      course && ["ALL", track].includes(course.track) &&
+      ["ALL", track].includes(assignment.track) && assignment.isActive
+    );
+    const students = await Student.find({ batch, assignedTrack: { $in: eligibleTracks } })
+      .select("name prn rollNo batch assignedTrack")
+      .sort({ rollNo: 1 });
     const submissions = await Submission.find({
       labAssignment: assignmentId,
       student: { $in: students.map((student) => student._id) }
-    })
-      .populate("student", "name prn rollNo batch assignedTrack")
-      .sort({ submittedAt: -1 });
-    const data = submissions.filter((item) => item.student).map((item) => ({
-      _id: item._id,
-      student: item.student,
-      status: item.status,
-      submittedAt: item.submittedAt,
-      files: item.files.map((file) => ({
-        _id: file._id,
-        fileName: file.fileName,
-        fileType: file.fileType,
-        fileSize: file.fileSize
-      }))
-    }));
-    return res.json({ success: true, data, assignment, batch, count: data.length });
+    });
+    const byStudent = new Map(submissions.map((item) => [item.student.toString(), item]));
+    const now = Date.now();
+    const overdue = Boolean(assignment.dueDate && assignment.dueDate.getTime() < now);
+    const data = students.flatMap((student) => {
+      const item = byStudent.get(student._id.toString());
+      if (!item) {
+        // Unpublished work is not pending for students.
+        if (!assignment.isPublished) return [];
+        return [{
+          _id: null, student, status: "PENDING", overdue,
+          submittedAt: null, files: []
+        }];
+      }
+      return [{
+        _id: item._id,
+        student,
+        status: item.status,
+        overdue: false,
+        submittedAt: item.submittedAt,
+        files: item.files.map((file) => ({
+          _id: file._id,
+          fileName: file.fileName,
+          fileType: file.fileType,
+          fileSize: file.fileSize
+        }))
+      }];
+    });
+    const counts = {
+      submitted: data.filter((item) => item.status === "SUBMITTED").length,
+      late: data.filter((item) => item.status === "LATE").length,
+      pending: data.filter((item) => item.status === "PENDING").length,
+      overdue: data.filter((item) => item.overdue).length
+    };
+    return res.json({ success: true, data, assignment, batch, counts, count: data.length });
   } catch (error) {
     next(error);
   }

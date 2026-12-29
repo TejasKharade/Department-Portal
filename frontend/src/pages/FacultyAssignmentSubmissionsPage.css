@@ -2,58 +2,134 @@
   width: min(100% - 48px, 1440px);
   margin: 32px auto 60px;
   color: #183752;
+  font-size: 18px;
 }
 .faculty-sub-brand {
   border-bottom: 1px solid #e4ded4;
-  padding-bottom: 18px;
+  padding-bottom: 20px;
   margin-bottom: 24px;
 }
-.faculty-sub-brand a { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
-.faculty-sub-brand img { width: 54px; height: 54px; border-radius: 50%; }
-.faculty-sub-brand span { display: grid; gap: 3px; }
-.faculty-sub-brand strong { color: #102e50; font-size: 20px; letter-spacing: .08em; }
-.faculty-sub-brand small { color: #76562f; font-size: 15px; font-weight: 650; }
-.faculty-sub-back { display: inline-block; margin-bottom: 22px; color: #805c2e; font-weight: 700; }
+.faculty-sub-brand a { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+.faculty-sub-brand img { width: 64px; height: 64px; border-radius: 50%; }
+.faculty-sub-brand span { display: grid; gap: 4px; }
+.faculty-sub-brand strong { color: #102e50; font-size: 25px; font-weight: 900; letter-spacing: .08em; }
+.faculty-sub-brand small { color: #76562f; font-size: 17px; font-weight: 700; }
+.faculty-sub-back { display: inline-block; margin-bottom: 22px; color: #805c2e; font-size: 18px; font-weight: 700; }
 .faculty-sub-hero {
-  padding: clamp(28px, 4vw, 48px);
+  padding: clamp(30px, 4vw, 52px);
   border: 1px solid #173a5c;
   border-radius: 22px;
   background: linear-gradient(115deg, #142f50, #1a4962 65%, #267078);
   color: white;
 }
-.faculty-sub-hero p { color: #9be4db; font-size: 14px; font-weight: 800; letter-spacing: .13em; margin: 0 0 12px; }
-.faculty-sub-hero h1 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 0 0 16px; color: white; }
-.faculty-sub-hero div { display: flex; gap: 8px; }
-.faculty-sub-hero span { padding: 6px 12px; background: #ffffff20; border-radius: 8px; font-weight: 700; }
-.faculty-sub-content { margin-top: 24px; padding: clamp(18px, 3vw, 32px); border: 1px solid #e4ded4; border-radius: 18px; background: white; }
-.faculty-sub-content h2 { font-size: 24px; margin: 0 0 16px; }
-.faculty-sub-batches { display: flex; flex-wrap: wrap; gap: 10px; }
+.faculty-sub-hero p { color: #9be4db; font-size: 15px; font-weight: 800; letter-spacing: .13em; margin: 0 0 12px; }
+.faculty-sub-hero h1 { font-size: clamp(2.3rem, 4vw, 3.7rem); line-height: 1.12; margin: 0 0 18px; color: white; }
+.faculty-sub-hero div { display: flex; flex-wrap: wrap; gap: 10px; }
+.faculty-sub-hero span { padding: 8px 14px; border: 1px solid #ffffff40; background: #ffffff20; border-radius: 9px; font-size: 17px; font-weight: 700; }
+.faculty-sub-content {
+  margin-top: 26px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #e4ded4;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(26 49 78 / 5%);
+}
+.faculty-sub-content h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 18px; line-height: 1.25; }
+.faculty-sub-batches, .faculty-sub-statuses { display: flex; flex-wrap: wrap; gap: 12px; }
 .faculty-sub-batches button, .faculty-lab-submissions-link {
   border: 1px solid #bdd5d5;
-  border-radius: 9px;
-  padding: 10px 16px;
+  border-radius: 11px;
+  padding: 12px 20px;
   background: #eff7f6;
   color: #15575d;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
 }
-.faculty-sub-batches button[aria-pressed="true"] { color: white; background: #194b63; border-color: #194b63; }
 .faculty-lab-submissions-link { display: inline-block; text-decoration: none; }
-.faculty-sub-list-heading { margin-top: 30px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; }
-.faculty-sub-list-heading > span { color: #617387; font-weight: 700; }
-.faculty-sub-list { display: grid; gap: 14px; }
-.faculty-sub-card { border: 1px solid #dce4eb; border-radius: 14px; padding: 22px; background: #f9fbfc; }
-.faculty-sub-student { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-.faculty-sub-student h3 { font-size: 22px; margin: 0 0 6px; }
-.faculty-sub-student p { font-size: 16px; color: #50657a; margin: 4px 0; }
-.faculty-sub-on-time, .faculty-sub-late { padding: 6px 12px; border-radius: 999px; font-weight: 750; }
+.faculty-sub-batches button[aria-pressed="true"] { color: white; background: #194b63; border-color: #194b63; }
+.faculty-sub-list-heading {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #e3e9ee;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.faculty-sub-list-heading > span { color: #52687c; font-size: 17px; font-weight: 700; }
+.faculty-sub-statuses { margin: 0 0 22px; }
+.faculty-sub-statuses button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid #d6e0e8;
+  border-radius: 11px;
+  color: #40556b;
+  background: #f5f8fa;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.faculty-sub-statuses button strong { padding: 2px 9px; border-radius: 999px; background: #e2eaf0; }
+.faculty-sub-statuses button[aria-pressed="true"] { border-color: #194b63; background: #194b63; color: white; }
+.faculty-sub-statuses button[aria-pressed="true"] strong { background: #ffffff25; }
+.faculty-sub-page button:focus-visible, .faculty-sub-back:focus-visible { outline: 3px solid #329991; outline-offset: 3px; }
+.faculty-sub-list { display: grid; gap: 18px; }
+.faculty-sub-card {
+  border: 1px solid #dce4eb;
+  border-left: 5px solid #40947b;
+  border-radius: 16px;
+  padding: clamp(20px, 2.5vw, 30px);
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(26 49 78 / 6%);
+}
+.faculty-sub-card[data-status="LATE"] { border-left-color: #c58a32; }
+.faculty-sub-card[data-status="PENDING"] { border-left-color: #8395aa; }
+.faculty-sub-student { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.faculty-sub-student h3 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.25; color: #173a5c; margin: 0 0 12px; }
+.faculty-sub-student-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.faculty-sub-student-meta span { font-size: 17px; color: #50657a; }
+.faculty-sub-student-meta strong { color: #243e57; font-weight: 750; }
+.faculty-sub-student p { font-size: 17px; color: #50657a; margin: 12px 0 0; }
+.faculty-sub-on-time, .faculty-sub-late, .faculty-sub-pending, .faculty-sub-overdue {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 750;
+}
 .faculty-sub-on-time { background: #e1f2e8; color: #21633e; }
 .faculty-sub-late { background: #fff0d9; color: #85500c; }
-.faculty-sub-files { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
-.faculty-sub-files li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid #e0e6ec; border-radius: 8px; background: white; overflow-wrap: anywhere; }
-.faculty-sub-empty { color: #617387; padding: 18px; border: 1px dashed #cbd7e2; border-radius: 10px; }
-.faculty-sub-error { color: #a12b23; }
+.faculty-sub-pending { background: #e8edf3; color: #465b71; }
+.faculty-sub-overdue { background: #fde7e4; color: #a12b23; }
+.faculty-sub-attachments { border-top: 1px solid #e3e9ee; margin-top: 20px; padding-top: 16px; }
+.faculty-sub-attachments h4 { margin: 0 0 12px; font-size: 18px; color: #304a62; }
+.faculty-sub-attachments h4 span { margin-left: 5px; color: #62788c; }
+.faculty-sub-files { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.faculty-sub-files li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #dce6eb;
+  border-radius: 11px;
+  background: #f5f9fa;
+}
+.faculty-sub-file-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; }
+.faculty-sub-file-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; color: #21666c; background: #e1f0ed; border-radius: 10px; }
+.faculty-sub-file-icon svg { width: 25px; height: 25px; }
+.faculty-sub-file-info > span:last-child { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.faculty-sub-file-info strong { font-size: 18px; color: #203e58; }
+.faculty-sub-file-info small { font-size: 15px; color: #52687c; }
+.faculty-sub-files .file-preview-trigger { min-height: 42px; padding: 0 16px; font-size: 17px; }
+.faculty-sub-empty { color: #52687c; padding: 20px; border: 1px dashed #cbd7e2; border-radius: 12px; font-size: 18px; }
+.faculty-sub-error, .faculty-sub-overdue-summary { color: #a12b23; font-weight: 700; }
 @media (max-width: 580px) {
-  .faculty-sub-page { width: calc(100% - 28px); margin-top: 20px; }
+  .faculty-sub-page { width: calc(100% - 28px); margin-top: 20px; font-size: 16px; }
+  .faculty-sub-brand img { width: 52px; height: 52px; }
+  .faculty-sub-card { padding: 18px; }
+  .faculty-sub-files .file-preview-actions { width: 100%; }
 }

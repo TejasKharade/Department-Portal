@@ -505,6 +505,7 @@
   position: sticky;
   overflow: hidden;
   align-items: center;
+  border-radius: 14px;
   padding: 20px 22px;
   border-bottom-color: #31566b;
   background: linear-gradient(115deg, #142f50 0%, #1a4962 68%, #267078 100%);
