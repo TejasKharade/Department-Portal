@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLeaveRequestsPage.css";
 
 function formatDate(value) {
@@ -148,6 +149,19 @@ function FacultyLeaveRequestsPage() {
 
   return (
     <main className="faculty-leave-page">
+      <header className="faculty-leave-brandbar">
+        <Link className="faculty-leave-brand" to="/faculty">
+          <span className="faculty-leave-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="faculty-leave-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="faculty-leave-brand-context">FACULTY PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="faculty-leave-back" to="/faculty">
         ← Faculty dashboard
       </Link>

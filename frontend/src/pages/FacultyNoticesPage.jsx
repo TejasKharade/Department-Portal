@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./FacultyNoticesPage.css";
 
 const emptyDraft = {
@@ -179,6 +180,19 @@ function FacultyNoticesPage() {
 
   return (
     <main className="faculty-notices-page">
+      <header className="faculty-notices-brandbar">
+        <Link className="faculty-notices-brand" to="/faculty">
+          <span className="faculty-notices-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="faculty-notices-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="faculty-notices-brand-context">FACULTY PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="faculty-notices-back" to="/faculty">
         ← Faculty dashboard
       </Link>
@@ -259,12 +273,18 @@ function FacultyNoticesPage() {
           <div className="faculty-notice-list">
             {notices.map((notice) => {
               const isOwner =
-                String(notice.createdBy) === String(user.id);
+                String(notice.createdBy?._id || notice.createdBy) === String(user.id);
+              const publisherName =
+                notice.createdBy?.name || (isOwner ? user.name : "Faculty member");
 
               return (
                 <article className="faculty-notice-card" key={notice._id}>
+                  <span className="faculty-notice-pin" aria-hidden="true" />
                   <div className="faculty-notice-card-heading">
                     <div>
+                      <span className="faculty-notice-document-label">
+                        OFFICIAL DEPARTMENT NOTICE
+                      </span>
                       <p className="faculty-notice-date">
                         Published {formatDate(notice.publishedAt)}
                       </p>
@@ -278,6 +298,14 @@ function FacultyNoticesPage() {
                   <p className="faculty-notice-description">
                     {notice.description}
                   </p>
+
+                  <footer className="faculty-notice-publisher">
+                    <span>
+                      <small>Published by</small>
+                      <strong>{publisherName}</strong>
+                    </span>
+                    <span className="faculty-notice-signature">PICT · AI &amp; DS Department</span>
+                  </footer>
 
                   {isOwner &&
                     (editingId === notice._id ? (

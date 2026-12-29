@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import "./LoginPage.css";
 import { Link, useNavigate } from "react-router-dom";
+import pictLogo from "../assets/pict-logo.png";
 
 const roleDetails = {
   student: {
@@ -50,29 +51,41 @@ function LoginPage({ role }) {
   return (
     <div className="login-layout">
       <section className="login-brand-panel">
-        <Link className="portal-brand" to="/" aria-label="Department Portal home">
-          <span className="portal-brand-mark">D</span>
-          <span>Department Portal</span>
+        <Link className="portal-brand" to="/" aria-label="PICT Department Portal home">
+          <span className="portal-logo-frame">
+            <img src={pictLogo} alt="PICT emblem" />
+          </span>
+          <span className="portal-brand-copy">
+            <strong>PICT</strong>
+            <span>Pune Institute of Computer Technology</span>
+          </span>
         </Link>
 
         <div className="brand-copy">
-          <p className="brand-kicker">SEMESTER 6 · DEPARTMENT OF AI & DS</p>
+          <p className="department-label">DEPARTMENT OF</p>
+          <h2 className="department-name">Artificial Intelligence &amp; Data Science</h2>
+          <p className="brand-kicker">SEMESTER 6 · DEPARTMENT PORTAL</p>
           <h1>{details.heading}</h1>
           <p>{details.description}</p>
+          <div className="brand-feature-list" aria-label="Portal features">
+            <span>Courses &amp; labs</span>
+            <span>Learning resources</span>
+            <span>Department updates</span>
+          </div>
         </div>
 
         <div className="brand-footer">
           <span className="brand-footer-dot" />
-          A shared space for learning and teaching
+          Pune, Maharashtra
         </div>
       </section>
 
       <section className="login-form-panel">
         <div className="login-form-wrap">
-          <p className="form-kicker">WELCOME BACK</p>
-          <h2>Sign in to your portal</h2>
+          <p className="form-kicker">PORTAL ACCESS</p>
+          <h2>Welcome back</h2>
           <p className="form-intro">
-            Choose your account type, then enter your sign-in details.
+            Sign in to the PICT Department of AI &amp; DS portal.
           </p>
 
           <div className="role-picker" aria-label="Account type">
@@ -132,7 +145,7 @@ function LoginPage({ role }) {
           </p>
         </div>
 
-        <p className="login-copyright">Department Portal · Semester 6</p>
+        <p className="login-copyright">PICT · Department of AI &amp; DS · Semester 6</p>
       </section>
     </div>
   );

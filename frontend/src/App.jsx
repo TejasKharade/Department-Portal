@@ -91,6 +91,10 @@ function App() {
         element={<StudentStudyMaterialsPage />}
       />
       <Route
+        path="/student/study-materials/:courseCode"
+        element={<StudentStudyMaterialsPage />}
+      />
+      <Route
         path="/student/leave-requests"
         element={<StudentLeaveRequestsPage />}
       />

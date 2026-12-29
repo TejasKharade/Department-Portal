@@ -319,6 +319,7 @@ async function deleteStudyMaterial(req, res, next) {
 async function getFacultyStudyMaterials(req, res, next) {
   try {
     const materials = await StudyMaterial.find({
+      createdBy: req.user.id,
       isActive: true
     }).sort({ createdAt: -1 });
 

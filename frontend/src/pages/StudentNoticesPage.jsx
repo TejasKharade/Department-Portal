@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./StudentNoticesPage.css";
 
 function formatDate(value) {
@@ -93,6 +94,19 @@ function StudentNoticesPage() {
 
   return (
     <main className="notices-page">
+      <header className="notices-brandbar">
+        <Link className="notices-brand" to="/student">
+          <span className="notices-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="notices-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="notices-brand-context">STUDENT PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="notices-back-link" to="/student">
         ← Student dashboard
       </Link>
@@ -129,11 +143,12 @@ function StudentNoticesPage() {
           {visibleNotices.map((notice) => (
             <article className="notice-card" key={notice._id}>
               <div className="notice-card-heading">
-                <div>
-                  <p className="notice-date">
-                    Published {formatDate(notice.publishedAt)}
-                  </p>
-                  <h2>{notice.title}</h2>
+                <div className="notice-card-kind">
+                  <span className="notice-kind-mark" aria-hidden="true">N</span>
+                  <div>
+                    <span className="notice-kind-label">OFFICIAL DEPARTMENT NOTICE</span>
+                    <p className="notice-date">Published {formatDate(notice.publishedAt)}</p>
+                  </div>
                 </div>
 
                 <span className="notice-audience">
@@ -145,7 +160,18 @@ function StudentNoticesPage() {
                 </span>
               </div>
 
+              <h2>{notice.title}</h2>
               <p className="notice-description">{notice.description}</p>
+
+              <footer className="notice-card-footer">
+                <span className="notice-publisher">
+                  <small>Published by</small>
+                  <strong>{notice.createdBy?.name || "Department faculty"}</strong>
+                </span>
+                <span className="notice-department-signature">
+                  PICT <span aria-hidden="true">·</span> AI &amp; DS Department
+                </span>
+              </footer>
             </article>
           ))}
         </section>

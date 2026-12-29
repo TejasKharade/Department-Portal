@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLabAssignmentsPage.css";
 
 function toDateInputValue(value) {
@@ -208,6 +209,19 @@ function FacultyLabAssignmentsPage() {
 
   return (
     <main className="faculty-lab-page">
+      <header className="faculty-lab-brandbar">
+        <Link className="faculty-lab-brand" to="/faculty">
+          <span className="faculty-lab-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="faculty-lab-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="faculty-lab-brand-context">FACULTY PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="faculty-lab-back" to="/faculty">← Faculty dashboard</Link>
 
       <header className="faculty-lab-heading">

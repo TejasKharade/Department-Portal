@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./StudentCoursesPage.css";
 
 const categoryLabels = {
@@ -100,6 +101,19 @@ function StudentCoursesPage() {
 
   return (
     <main className="courses-page">
+      <header className="courses-brandbar">
+        <Link className="courses-brand" to="/student">
+          <span className="courses-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="courses-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="courses-brand-context">STUDENT PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="courses-back-link" to="/student">
         ← Student dashboard
       </Link>
@@ -184,7 +198,7 @@ function StudentCoursesPage() {
 
                 <Link
                   className="course-material-link"
-                  to={`/student/study-materials?courseCode=${encodeURIComponent(course.code)}`}
+                  to={`/student/study-materials/${encodeURIComponent(course.code)}`}
                 >
                   View study materials <span aria-hidden="true">→</span>
                 </Link>

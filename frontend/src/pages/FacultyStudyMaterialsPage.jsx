@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./FacultyStudyMaterialsPage.css";
 
 function formatFileSize(size = 0) {
@@ -76,6 +77,11 @@ function FacultyStudyMaterialsPage() {
         material.description.toLowerCase().includes(query)
     );
   }, [materials, search]);
+
+  const courseByCode = useMemo(
+    () => new Map(courses.map((course) => [course.code.toUpperCase(), course])),
+    [courses]
+  );
 
   async function handleCreate(event) {
     event.preventDefault();
@@ -245,6 +251,19 @@ function FacultyStudyMaterialsPage() {
 
   return (
     <main className="faculty-materials-page">
+      <header className="faculty-materials-brandbar">
+        <Link className="faculty-materials-brand" to="/faculty">
+          <span className="faculty-materials-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="faculty-materials-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="faculty-materials-brand-context">FACULTY PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="faculty-materials-back" to="/faculty">
         ← Faculty dashboard
       </Link>
@@ -380,9 +399,10 @@ function FacultyStudyMaterialsPage() {
                   <article className="faculty-material-card" key={material._id}>
                     <div className="faculty-material-card-heading">
                       <div>
-                        <span className="faculty-material-course">
-                          {material.courseCode}
+                        <span className="faculty-material-course-name">
+                          {courseByCode.get(material.courseCode.toUpperCase())?.name || "Course name unavailable"}
                         </span>
+                        <span className="faculty-material-course-code">{material.courseCode}</span>
                         <h3>{material.title}</h3>
                       </div>
                       <div className="faculty-material-card-tools">

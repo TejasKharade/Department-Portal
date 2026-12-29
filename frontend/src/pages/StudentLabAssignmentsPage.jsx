@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./StudentLabAssignmentsPage.css";
 
 function formatDate(value) {
@@ -259,6 +260,19 @@ function StudentLabAssignmentsPage() {
 
   return (
     <main className="lab-assignments-page">
+      <header className="lab-assignments-brandbar">
+        <Link className="lab-assignments-brand" to="/student">
+          <span className="lab-assignments-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span className="lab-assignments-brand-copy">
+            <strong>PICT</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
+        </Link>
+        <span className="lab-assignments-brand-context">STUDENT PORTAL · SEMESTER 6</span>
+      </header>
+
       <Link className="lab-assignments-back" to="/student">
         ← Student dashboard
       </Link>

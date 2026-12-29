@@ -11,7 +11,7 @@
 
 .faculty-dashboard-state {
   padding: 30px;
-  border: 1px solid #e3e8f2;
+  border: 1px solid #e8e1d7;
   border-radius: 16px;
   background: #fff;
 }
@@ -29,9 +29,9 @@
 .faculty-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #17395b;
-  font-size: 15px;
+  gap: 12px;
+  color: #102e50;
+  font-size: 17px;
   font-weight: 750;
 }
 
@@ -40,14 +40,24 @@
   text-decoration: none;
 }
 
-.faculty-brand-mark {
+.faculty-brand-logo {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
   place-items: center;
-  border-radius: 11px;
-  color: #fff;
-  background: #173d60;
+  overflow: hidden;
+  border: 1px solid #e6dfd4;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(26 49 78 / 8%);
+}
+
+.faculty-brand-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .faculty-account {
@@ -64,10 +74,10 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid #cce5e1;
+  border: 1px solid #ead9bd;
   border-radius: 50%;
-  color: #176d68;
-  background: #e9f6f3;
+  color: #805c2e;
+  background: #f7ead5;
   font-size: 13px;
 }
 
@@ -78,7 +88,7 @@
 
 .faculty-account button {
   padding: 8px 12px;
-  border: 1px solid #dce2ea;
+  border: 1px solid #e6dfd4;
   border-radius: 8px;
   color: #34445b;
   background: #fff;
@@ -106,7 +116,7 @@
 
 .faculty-kicker {
   margin: 0 0 9px;
-  color: #92d9ce;
+  color: #e2af6a;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -148,7 +158,7 @@
   min-height: 190px;
   flex-direction: column;
   padding: 21px 22px 44px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e1d7;
   border-radius: 14px;
   color: inherit;
   background: #fff;
@@ -161,7 +171,7 @@
 
 .faculty-section-card:hover {
   transform: translateY(-2px);
-  border-color: #b8d4d0;
+  border-color: #d5b17f;
   box-shadow: 0 12px 28px rgb(26 49 78 / 9%);
 }
 
@@ -173,7 +183,7 @@
 }
 
 .faculty-card-number {
-  color: #25857f;
+  color: #a87537;
   font-size: 12px;
   font-weight: 800;
 }
@@ -187,7 +197,7 @@
 }
 
 .faculty-card-title {
-  color: #17395b;
+  color: #102e50;
   font-size: 17px;
   font-weight: 750;
 }
@@ -208,8 +218,8 @@
   height: 28px;
   place-items: center;
   border-radius: 50%;
-  color: #176d68;
-  background: #e9f6f3;
+  color: #805c2e;
+  background: #f7ead5;
 }
 
 @media (max-width: 850px) {
@@ -226,6 +236,7 @@
   }
 
   .faculty-topbar {
+    flex-wrap: wrap;
     align-items: flex-start;
     margin-bottom: 18px;
   }
@@ -253,4 +264,145 @@
   .faculty-section-card {
     min-height: 165px;
   }
+}
+
+/* PICT navy, ivory, and gold dashboard theme */
+.faculty-dashboard:not(.faculty-dashboard-state) {
+  width: min(100% - 40px, 1180px);
+  margin: 22px auto 48px;
+  padding: 0;
+  background: transparent;
+}
+
+.faculty-brand {
+  color: #102e50;
+}
+
+.faculty-account {
+  color: #5e6570;
+}
+
+.faculty-account a {
+  color: #76562f;
+}
+
+.faculty-account button {
+  border-color: #e6dfd4;
+  color: #24384f;
+  background: #fffdfa;
+}
+
+.faculty-account button:hover {
+  border-color: #d2ad78;
+  background: #fff9ef;
+}
+
+.faculty-welcome {
+  border-color: #263e56;
+  background:
+    radial-gradient(circle at 88% 8%, rgb(226 175 106 / 20%), transparent 26%),
+    linear-gradient(132deg, #0b203a 0%, #102e50 57%, #174762 100%);
+  box-shadow: 0 18px 40px rgb(11 32 58 / 16%);
+}
+
+.faculty-kicker {
+  color: #e2af6a;
+}
+
+.faculty-id-badge {
+  border-color: rgb(226 175 106 / 30%);
+  color: #f4d9ad;
+  background: rgb(255 255 255 / 7%);
+}
+
+.faculty-section-card {
+  border-color: #e8e1d7;
+  background: linear-gradient(145deg, #fff 12%, #fffdf9 100%);
+  box-shadow: 0 8px 24px rgb(42 43 44 / 5%);
+}
+
+.faculty-section-card:hover {
+  border-color: #d5b17f;
+  box-shadow: 0 16px 34px rgb(42 43 44 / 10%);
+}
+
+.faculty-card-number {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #ead9bd;
+  border-radius: 10px;
+  color: #91662f;
+  background: #fbf3e7;
+}
+
+.faculty-card-label {
+  color: #9a805d;
+}
+
+.faculty-card-title {
+  color: #102e50;
+}
+
+.faculty-card-description {
+  color: #6e7379;
+}
+
+.faculty-card-arrow {
+  color: #805c2e;
+  background: #f7ead5;
+}
+
+body:has(.faculty-dashboard:not(.faculty-dashboard-state)) {
+  background: #f8f6f1;
+}
+
+@media (max-width: 620px) {
+  .faculty-dashboard:not(.faculty-dashboard-state) {
+    width: min(100% - 28px, 1180px);
+    margin: 12px auto 48px;
+  }
+}
+
+/* Match the student dashboard's width and reading scale. */
+.faculty-dashboard:not(.faculty-dashboard-state) {
+  width: min(100% - 56px, 1320px);
+}
+
+.faculty-brand { font-size: 17px; }
+.faculty-brand-logo { width: 48px; height: 48px; }
+.faculty-account { gap: 16px; font-size: 15px; }
+.faculty-avatar { width: 42px; height: 42px; font-size: 14px; }
+.faculty-account a,
+.faculty-account button { font-size: 14px; }
+.faculty-account button { padding: 10px 15px; }
+
+.faculty-welcome { min-height: 240px; padding: clamp(32px, 5vw, 58px); }
+.faculty-kicker { font-size: 12px; }
+.faculty-welcome h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.faculty-welcome p:last-child { font-size: 18px; }
+.faculty-id-badge { padding: 14px 18px; font-size: 15px; }
+
+.faculty-sections {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.faculty-section-card { min-height: 238px; padding: 27px 28px 56px; border-radius: 17px; }
+.faculty-card-topline { margin-bottom: 25px; }
+.faculty-card-number { width: 38px; height: 38px; font-size: 14px; }
+.faculty-card-label { font-size: 11px; }
+.faculty-card-title { font-size: 24px; }
+.faculty-card-description { margin-top: 11px; font-size: 16px; }
+.faculty-card-arrow { right: 24px; bottom: 19px; width: 36px; height: 36px; font-size: 21px; }
+
+@media (max-width: 680px) {
+  .faculty-dashboard:not(.faculty-dashboard-state) { width: min(100% - 28px, 1320px); }
+  .faculty-welcome { min-height: 0; padding: 30px 26px; }
+  .faculty-welcome h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .faculty-sections { grid-template-columns: 1fr; gap: 12px; }
+  .faculty-section-card { min-height: 205px; padding: 23px 22px 52px; }
+  .faculty-card-title { font-size: 22px; }
+  .faculty-card-description { font-size: 15px; }
 }

@@ -83,7 +83,9 @@ async function getStudentNotices(req, res, next) {
       publishedAt: {
         $lte: new Date()
       }
-    }).sort({ publishedAt: -1 });
+    })
+      .populate("createdBy", "name")
+      .sort({ publishedAt: -1 });
 
     return res.status(200).json({
       success: true,
@@ -213,7 +215,9 @@ async function getFacultyNotices(req, res, next) {
     const notices = await Notice.find({
       isActive: true,
       publishedAt: { $lte: new Date() }
-    }).sort({ publishedAt: -1 });
+    })
+      .populate("createdBy", "name facultyId")
+      .sort({ publishedAt: -1 });
 
     return res.status(200).json({
       success: true,

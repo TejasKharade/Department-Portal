@@ -7,7 +7,7 @@
 
 .lab-assignments-state {
   padding: 30px;
-  border: 1px solid #e3e8f2;
+  border: 1px solid #e8e1d7;
   border-radius: 16px;
   background: #fff;
 }
@@ -22,7 +22,7 @@
 }
 
 .lab-assignments-back:hover {
-  color: #176d68;
+  color: #805c2e;
 }
 
 .lab-assignments-heading {
@@ -35,7 +35,7 @@
 
 .lab-assignments-kicker {
   margin: 0 0 8px;
-  color: #25857f;
+  color: #a87537;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -58,10 +58,10 @@
   display: grid;
   min-width: 88px;
   padding: 11px 15px;
-  border: 1px solid #d5e9e5;
+  border: 1px solid #ead9bd;
   border-radius: 12px;
-  color: #176d68;
-  background: #eff8f6;
+  color: #805c2e;
+  background: #fbf3e7;
   text-align: center;
 }
 
@@ -83,7 +83,7 @@
   gap: 15px;
   margin-bottom: 16px;
   padding: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e1d7;
   border-radius: 12px;
   background: #fff;
 }
@@ -132,9 +132,9 @@
 
 .lab-assignments-filters button:hover,
 .lab-assignments-filters button.is-selected {
-  border-color: #d5e9e5;
-  color: #176d68;
-  background: #eff8f6;
+  border-color: #ead9bd;
+  color: #805c2e;
+  background: #fbf3e7;
 }
 
 .lab-course-groups {
@@ -148,9 +148,9 @@
   max-height: 590px;
   overflow-y: auto;
   padding: 0 18px 18px;
-  border: 1px solid #dfe6ee;
+  border: 1px solid #e8e1d7;
   border-radius: 15px;
-  background: #f7f9fc;
+  background: #fffaf2;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
@@ -165,13 +165,13 @@
   gap: 18px;
   margin-bottom: 14px;
   padding: 19px 2px 14px;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f7f9fc;
+  border-bottom: 1px solid #e8e1d7;
+  background: #fffaf2;
 }
 
 .lab-course-group-heading p {
   margin: 0 0 5px;
-  color: #25857f;
+  color: #a87537;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -197,7 +197,7 @@
 .lab-course-group-subtitle strong {
   padding: 4px 7px;
   border-radius: 6px;
-  color: #176d68;
+  color: #805c2e;
   background: #e5f3f0;
   font-size: 10px;
 }
@@ -205,10 +205,10 @@
 .lab-course-group-count {
   flex: 0 0 auto;
   padding: 7px 10px;
-  border: 1px solid #d5e9e5;
+  border: 1px solid #ead9bd;
   border-radius: 999px;
-  color: #176d68;
-  background: #eff8f6;
+  color: #805c2e;
+  background: #fbf3e7;
   font-size: 10px;
   font-weight: 700;
 }
@@ -223,7 +223,7 @@
 .lab-assignment-card {
   min-width: 0;
   padding: 19px 20px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e1d7;
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
@@ -256,8 +256,8 @@
   height: 29px;
   place-items: center;
   border-radius: 8px;
-  color: #176d68;
-  background: #e9f6f3;
+  color: #805c2e;
+  background: #f7ead5;
   font-size: 10px;
   font-weight: 800;
 }
@@ -296,7 +296,7 @@
   flex-wrap: wrap;
   gap: 9px 18px;
   padding: 10px 0 12px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #eee8df;
   color: #718095;
   font-size: 10px;
 }
@@ -312,7 +312,7 @@
   align-items: flex-end;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #eee8df;
 }
 
 .lab-assignment-first-submit label,
@@ -338,7 +338,7 @@
   width: 100%;
   min-height: 40px;
   padding: 8px 10px;
-  border: 1px solid #dce2ea;
+  border: 1px solid #e6dfd4;
   border-radius: 8px;
   color: #53647a;
   background: #fff;
@@ -353,7 +353,7 @@
   border: 0;
   border-radius: 8px;
   color: #fff;
-  background: #173d60;
+  background: #153b5b;
   cursor: pointer;
   font: inherit;
   font-size: 10px;
@@ -376,9 +376,9 @@
 
 .lab-submission-panel {
   padding: 13px;
-  border: 1px solid #dcebe6;
+  border: 1px solid #ead9bd;
   border-radius: 10px;
-  background: #f8fcfa;
+  background: #fffaf2;
 }
 
 .lab-submission-heading {
@@ -459,7 +459,7 @@
 .lab-assignments-empty {
   margin: 0;
   padding: 32px 18px;
-  border: 1px dashed #d4dce7;
+  border: 1px dashed #e1d6c6;
   border-radius: 12px;
   color: #7c899b;
   background: rgb(255 255 255 / 70%);
@@ -473,8 +473,8 @@
   margin: 0 auto 10px;
   place-items: center;
   border-radius: 50%;
-  color: #176d68;
-  background: #e9f6f3;
+  color: #805c2e;
+  background: #f7ead5;
   font-size: 17px;
 }
 
@@ -558,4 +558,106 @@
   .lab-course-groups {
     grid-template-columns: 1fr;
   }
+}
+
+/* Larger reading sizes and a wider course workspace. */
+.lab-assignments-page,
+.lab-assignments-state {
+  width: min(100% - 48px, 1540px);
+}
+
+.lab-assignments-brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  padding: 0 2px 18px;
+  border-bottom: 1px solid #e8e1d7;
+}
+.lab-assignments-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: #102e50;
+  text-decoration: none;
+}
+.lab-assignments-brand:hover { text-decoration: none; }
+.lab-assignments-brand-logo {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #e6dfd4;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(26 49 78 / 9%);
+}
+.lab-assignments-brand-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lab-assignments-brand-copy { display: grid; gap: 3px; }
+.lab-assignments-brand-copy strong { color: #102e50; font-size: 22px; font-weight: 900; letter-spacing: .08em; }
+.lab-assignments-brand-copy > span { color: #76562f; font-size: 15px; font-weight: 700; }
+.lab-assignments-brand-context { color: #9a805d; font-size: 13px; font-weight: 800; letter-spacing: .13em; }
+
+.lab-assignments-back { font-size: 16px; }
+.lab-assignments-kicker { font-size: 14px; }
+.lab-assignments-heading h1 { font-size: clamp(2.7rem, 5vw, 3.8rem); }
+.lab-assignments-heading > div:first-child > p:last-child { font-size: 18px; }
+.lab-assignments-summary { min-width: 112px; padding: 14px 18px; }
+.lab-assignments-summary strong { font-size: 30px; }
+.lab-assignments-summary span { font-size: 14px; }
+
+.lab-assignments-toolbar { padding: 16px 18px; }
+.lab-assignments-search input { min-height: 42px; font-size: 16px; }
+.lab-assignments-filters { gap: 8px; }
+.lab-assignments-filters button { padding: 10px 14px; font-size: 13px; }
+
+.lab-course-group { max-height: 720px; padding-right: 22px; padding-left: 22px; }
+.lab-course-group-heading { padding-top: 23px; padding-bottom: 17px; }
+.lab-course-group-heading p { font-size: 12px; }
+.lab-course-group-heading h2 { font-size: 24px; }
+.lab-course-group-subtitle { font-size: 14px; }
+.lab-course-group-subtitle strong { font-size: 13px; }
+.lab-course-group-count { padding: 9px 13px; font-size: 13px; }
+.lab-course-assignment-grid { gap: 17px; }
+
+.lab-assignment-card { padding: 24px 25px; }
+.lab-assignment-title-block h2 { font-size: 20px; }
+.lab-assignment-sequence { width: 36px; height: 36px; font-size: 13px; }
+.lab-assignment-status { padding: 9px 13px; font-size: 13px; }
+.lab-assignment-description { font-size: 16px; }
+.lab-assignment-meta { font-size: 14px; }
+.lab-assignment-first-submit label,
+.lab-assignment-upload label { font-size: 14px; }
+.lab-assignment-first-submit input,
+.lab-assignment-upload input { font-size: 14px; }
+.lab-assignment-first-submit > button,
+.lab-assignment-upload > button { font-size: 14px; }
+.lab-assignment-first-submit > p { font-size: 13px; }
+
+.lab-submission-heading h3 { font-size: 16px; }
+.lab-submission-heading p { font-size: 13px; }
+.lab-late-note { font-size: 13px; }
+.lab-submission-files li > span { font-size: 13px; }
+.lab-submission-files li button { font-size: 12px; }
+.lab-assignments-empty { font-size: 16px; }
+.lab-assignments-empty h2 { font-size: 19px; }
+.lab-assignments-empty p { font-size: 15px; }
+.lab-assignments-alert { font-size: 15px; }
+
+@media (max-width: 680px) {
+  .lab-assignments-page,
+  .lab-assignments-state { width: min(100% - 28px, 1540px); }
+  .lab-assignments-brandbar { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .lab-assignments-brand-context { margin-left: 77px; font-size: 10px; }
+  .lab-assignments-heading h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .lab-assignments-heading > div:first-child > p:last-child { font-size: 16px; }
+  .lab-course-group { padding-right: 13px; padding-left: 13px; }
+  .lab-course-group-heading h2 { font-size: 21px; }
+  .lab-assignment-card { padding: 18px; }
+  .lab-assignment-card-top { align-items: flex-start; flex-direction: column; }
+  .lab-assignment-first-submit,
+  .lab-assignment-upload { align-items: stretch; flex-direction: column; }
 }

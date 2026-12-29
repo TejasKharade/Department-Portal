@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import pictLogo from "../assets/pict-logo.png";
 import "./FacultyDashboard.css";
 
 const facultySections = [
@@ -67,8 +68,10 @@ function FacultyDashboard() {
     <main className="faculty-dashboard">
       <header className="faculty-topbar">
         <Link className="faculty-brand" to="/faculty">
-          <span className="faculty-brand-mark">D</span>
-          <span>Department Portal</span>
+          <span className="faculty-brand-logo">
+            <img src={pictLogo} alt="PICT logo" />
+          </span>
+          <span>AI &amp; DS Department Portal</span>
         </Link>
 
         <div className="faculty-account">

@@ -10,7 +10,7 @@
 
 .leave-page-state {
   padding: 30px;
-  border: 1px solid #e3e8f2;
+  border: 1px solid #e8e1d7;
   border-radius: 16px;
   background: #fff;
 }
@@ -29,7 +29,7 @@
 
 .leave-kicker {
   margin: 0 0 8px;
-  color: #25857f;
+  color: #a87537;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -51,7 +51,7 @@
 .leave-form-card,
 .leave-request-card {
   padding: 21px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e1d7;
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 5px 16px rgb(26 49 78 / 4%);
@@ -93,7 +93,7 @@
 .leave-form textarea {
   width: 100%;
   padding: 11px 12px;
-  border: 1px solid #dce2ea;
+  border: 1px solid #e6dfd4;
   border-radius: 9px;
   outline: none;
   color: #263750;
@@ -115,7 +115,7 @@
 .leave-form input:focus,
 .leave-form select:focus,
 .leave-form textarea:focus {
-  border-color: #328f8a;
+  border-color: #b8874a;
   box-shadow: 0 0 0 3px rgb(50 143 138 / 12%);
 }
 
@@ -138,7 +138,7 @@
   border: 0;
   border-radius: 9px;
   color: #fff;
-  background: #173d60;
+  background: #153b5b;
   cursor: pointer;
   font: inherit;
   font-size: 12px;
@@ -146,7 +146,7 @@
 }
 
 .leave-submit:hover:not(:disabled) {
-  background: #205579;
+  background: #205777;
 }
 
 .leave-submit:disabled {
@@ -259,7 +259,7 @@
 }
 
 .leave-request-date {
-  color: #23836d;
+  color: #805c2e;
   font-size: 12px;
   font-weight: 650;
 }
@@ -286,7 +286,7 @@
 .leave-proof-section {
   margin-top: 15px;
   padding-top: 14px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #eee8df;
 }
 
 .leave-proof-section h3 {
@@ -322,8 +322,8 @@
   height: 30px;
   place-items: center;
   border-radius: 8px;
-  color: #176d68;
-  background: #e9f6f3;
+  color: #805c2e;
+  background: #f7ead5;
 }
 
 .leave-proof-info strong,
@@ -355,10 +355,10 @@
 .leave-add-proof-form button {
   min-height: 30px;
   padding: 6px 9px;
-  border: 1px solid #d6e6e3;
+  border: 1px solid #ead9bd;
   border-radius: 7px;
-  color: #176d68;
-  background: #f4fbf9;
+  color: #805c2e;
+  background: #fff9ef;
   cursor: pointer;
   font: inherit;
   font-size: 10px;
@@ -367,8 +367,8 @@
 
 .leave-proof-actions button:hover:not(:disabled),
 .leave-add-proof-form button:hover:not(:disabled) {
-  border-color: #a9d2cb;
-  background: #e9f6f3;
+  border-color: #d5b17f;
+  background: #f7ead5;
 }
 
 .leave-proof-actions .leave-proof-remove {
@@ -410,7 +410,7 @@
   width: 100%;
   min-width: 0;
   padding: 7px;
-  border: 1px solid #dce2ea;
+  border: 1px solid #e6dfd4;
   border-radius: 8px;
   color: #53647a;
   background: #fff;
@@ -427,7 +427,7 @@
   padding: 11px 12px;
   border-radius: 8px;
   color: #53647a;
-  background: #f4f6f9;
+  background: #f8f6f1;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -437,7 +437,7 @@
   gap: 10px;
   margin-top: 16px;
   padding-top: 15px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid #eee8df;
 }
 
 .leave-edit-form label {
@@ -453,7 +453,7 @@
 .leave-edit-form textarea {
   width: 100%;
   padding: 9px 10px;
-  border: 1px solid #dce2ea;
+  border: 1px solid #e6dfd4;
   border-radius: 8px;
   outline: none;
   color: #263750;
@@ -464,7 +464,7 @@
 
 .leave-edit-form input:focus,
 .leave-edit-form textarea:focus {
-  border-color: #328f8a;
+  border-color: #b8874a;
   box-shadow: 0 0 0 3px rgb(50 143 138 / 12%);
 }
 
@@ -478,10 +478,10 @@
 .leave-request-actions button {
   min-height: 34px;
   padding: 7px 12px;
-  border: 1px solid #d6e6e3;
+  border: 1px solid #ead9bd;
   border-radius: 8px;
-  color: #176d68;
-  background: #f4fbf9;
+  color: #805c2e;
+  background: #fff9ef;
   cursor: pointer;
   font: inherit;
   font-size: 11px;
@@ -489,12 +489,12 @@
 }
 
 .leave-request-actions button:hover:not(:disabled) {
-  border-color: #a9d2cb;
-  background: #e9f6f3;
+  border-color: #d5b17f;
+  background: #f7ead5;
 }
 
 .leave-request-actions .leave-secondary-action {
-  border-color: #dce2ea;
+  border-color: #e6dfd4;
   color: #53647a;
   background: #fff;
 }
@@ -513,7 +513,7 @@
 .leave-empty {
   margin: 0;
   padding: 22px 16px;
-  border: 1px dashed #d4dce7;
+  border: 1px dashed #e1d6c6;
   border-radius: 12px;
   color: #7c899b;
   background: rgb(255 255 255 / 70%);
@@ -556,4 +556,109 @@
     right: 12px;
     width: calc(100vw - 24px);
   }
+}
+
+/* Wider layout and more readable form and request history typography. */
+.leave-page,
+.leave-page-state {
+  width: min(100% - 48px, 1440px);
+}
+
+.leave-back-link { font-size: 16px; }
+.leave-heading { margin-bottom: 28px; }
+.leave-kicker { font-size: 14px; }
+.leave-heading h1 { font-size: clamp(2.7rem, 5vw, 3.8rem); }
+.leave-heading > p:last-child { font-size: 18px; }
+
+.leave-form-card,
+.leave-request-card { padding: 28px 30px; border-radius: 16px; }
+.leave-section-heading { margin-bottom: 22px; }
+.leave-section-heading h2 { font-size: 23px; }
+.leave-section-heading p:not(.leave-kicker) { font-size: 16px; }
+.leave-form { gap: 18px; }
+.leave-form label { gap: 9px; font-size: 16px; }
+.leave-form input,
+.leave-form select,
+.leave-form textarea { padding: 13px 15px; font-size: 16px; }
+.leave-form input,
+.leave-form select { min-height: 52px; }
+.leave-date-grid { gap: 18px; }
+.leave-optional { font-size: 13px; }
+.leave-submit { min-height: 50px; padding: 0 21px; font-size: 15px; }
+.leave-error,
+.leave-success { font-size: 15px; }
+.leave-success { width: min(520px, calc(100vw - 32px)); }
+
+.leave-history { margin-top: 36px; }
+.leave-request-list { gap: 18px; }
+.leave-request-top { gap: 16px; }
+.leave-status { padding: 8px 12px; font-size: 13px; }
+.leave-reviewer { font-size: 14px; }
+.leave-request-date { font-size: 15px; }
+.leave-request-range { margin-top: 17px; font-size: 17px; }
+.leave-request-reason { font-size: 16px; }
+.leave-proof-section { margin-top: 20px; padding-top: 18px; }
+.leave-proof-section h3 { font-size: 16px; }
+.leave-proof-row { gap: 16px; padding: 12px 0; }
+.leave-proof-info { gap: 12px; }
+.leave-proof-info strong { font-size: 14px; }
+.leave-proof-info small { font-size: 13px; }
+.leave-proof-actions { gap: 8px; }
+.leave-proof-actions button,
+.leave-add-proof-form button { min-height: 38px; padding: 8px 12px; font-size: 14px; }
+.leave-no-proof { font-size: 14px; }
+.leave-add-proof-form { gap: 12px; margin-top: 16px; }
+.leave-add-proof-form label { gap: 8px; font-size: 14px; }
+.leave-add-proof-form input { padding: 10px; font-size: 14px; }
+.leave-add-proof-form button { min-height: 42px; }
+.leave-remarks { margin-top: 16px; padding: 14px 16px; font-size: 15px; }
+.leave-edit-form { gap: 13px; margin-top: 20px; padding-top: 18px; }
+.leave-edit-form label { gap: 8px; font-size: 15px; }
+.leave-edit-form input,
+.leave-edit-form textarea { padding: 12px 14px; font-size: 15px; }
+.leave-request-actions { gap: 10px; margin-top: 18px; }
+.leave-request-actions button { min-height: 42px; padding: 9px 15px; font-size: 14px; }
+.leave-empty { padding: 28px 20px; font-size: 16px; }
+
+@media (max-width: 580px) {
+  .leave-page,
+  .leave-page-state { width: min(100% - 28px, 1440px); }
+  .leave-form-card,
+  .leave-request-card { padding: 20px; }
+  .leave-heading h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .leave-heading > p:last-child { font-size: 16px; }
+}
+
+.leave-brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  padding: 0 2px 18px;
+  border-bottom: 1px solid #e8e1d7;
+}
+.leave-brand { display: inline-flex; align-items: center; gap: 15px; color: #102e50; text-decoration: none; }
+.leave-brand:hover { text-decoration: none; }
+.leave-brand-logo {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #e6dfd4;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(26 49 78 / 9%);
+}
+.leave-brand-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.leave-brand-copy { display: grid; gap: 3px; }
+.leave-brand-copy strong { color: #102e50; font-size: 22px; font-weight: 900; letter-spacing: .08em; }
+.leave-brand-copy > span { color: #76562f; font-size: 15px; font-weight: 700; }
+.leave-brand-context { color: #9a805d; font-size: 13px; font-weight: 800; letter-spacing: .13em; }
+
+@media (max-width: 580px) {
+  .leave-brandbar { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .leave-brand-context { margin-left: 77px; font-size: 10px; }
 }
