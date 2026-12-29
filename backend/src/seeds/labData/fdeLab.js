@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: 'Create a React functional component that renders a welcome message: "Hello, [Your Name]!" dynamically using JSX.'

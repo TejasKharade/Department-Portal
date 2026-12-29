@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const fileSchema = new mongoose.Schema({
   fileName: {
@@ -69,4 +69,4 @@ submissionSchema.index(
   { unique: true }
 );
 
-module.exports = mongoose.model("Submission", submissionSchema);
+export default mongoose.model("Submission", submissionSchema);

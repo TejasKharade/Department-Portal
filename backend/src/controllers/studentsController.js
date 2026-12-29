@@ -1,6 +1,6 @@
-const Student = require("../models/student.js");
-const Course = require("../models/Course.js");
-const LabAssignment = require("../models/LabAssignment");
+import Student from "../models/student.js";
+import Course from "../models/Course.js";
+import LabAssignment from "../models/LabAssignment.js";
 
 async function getStudent(req, res, next) {
   try {
@@ -98,7 +98,7 @@ async function getStudentLabAssignments(req, res, next) {
   }
 }
 
-module.exports = {
+export {
   getStudent,
   getStudentCourses,
   getStudentLabAssignments

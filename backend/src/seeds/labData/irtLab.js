@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: `Image Preprocessing Pipeline

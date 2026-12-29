@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const proofFileSchema = new mongoose.Schema({
   fileName: {
@@ -47,7 +47,14 @@ const leaveRequestSchema = new mongoose.Schema(
         message: "End date must be on or after the start date."
       }
     },
-
+    requestPdf: {
+      type: {
+        data: Buffer,
+        contentType: String,
+        fileName: String
+      },
+      select: false
+    },
     reason: {
       type: String,
       required: true,
@@ -91,7 +98,7 @@ const leaveRequestSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model(
+export default mongoose.model(
   "LeaveRequest",
   leaveRequestSchema
 );

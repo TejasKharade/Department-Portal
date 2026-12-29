@@ -1,15 +1,9 @@
-const express = require("express");
+import express from "express";
 
-const {
-  studentLogin,
-  facultyLogin,
-  changePassword,
-  logout,
-  getCurrentUser
-} = require("../controllers/authController");
+import { studentLogin, facultyLogin, changePassword, logout, getCurrentUser } from "../controllers/authController.js";
 
 
-const { requireAuth } = require("../middleware/authMiddleware");
+import { requireAuth } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -19,4 +13,4 @@ router.patch("/password", requireAuth, changePassword);
 router.post("/logout", logout);
 router.get("/me", requireAuth, getCurrentUser);
 
-module.exports = router;
+export default router;

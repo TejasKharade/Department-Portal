@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: "Write a Python program to demonstrate Zipf’s Law and Heap’s Law on a sample text corpus."

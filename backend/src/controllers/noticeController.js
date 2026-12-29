@@ -1,7 +1,7 @@
-const Student = require("../models/student");
-const Notice = require("../models/Notice");
-const Faculty = require("../models/Faculty");
-const mongoose = require("mongoose");
+import Student from "../models/student.js";
+import Notice from "../models/Notice.js";
+import Faculty from "../models/Faculty.js";
+import mongoose from "mongoose";
 
 // ************* Utilities *********************
 // Create a notice record
@@ -231,7 +231,7 @@ async function getFacultyNotices(req, res, next) {
 
 
 
-module.exports = {
+export {
   getStudentNotices,
   createNotice,
   updateNotice,

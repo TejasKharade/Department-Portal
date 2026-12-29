@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const fileSchema = new mongoose.Schema({
   fileName: {
@@ -64,7 +64,7 @@ const studyMaterialSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model(
+export default mongoose.model(
   "StudyMaterial",
   studyMaterialSchema
 );

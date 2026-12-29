@@ -1,8 +1,8 @@
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
-const Student = require("../models/student");
-const Faculty = require("../models/Faculty");
+import Student from "../models/student.js";
+import Faculty from "../models/Faculty.js";
 
 const authCookieOptions = {
   httpOnly: true,
@@ -268,7 +268,7 @@ function logout(req, res) {
   });
 }
 
-module.exports = {
+export {
   studentLogin,
   facultyLogin,
   changePassword,
