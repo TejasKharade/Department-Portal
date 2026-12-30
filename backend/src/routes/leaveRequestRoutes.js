@@ -109,7 +109,10 @@ router.get("/leave-requests/:id/pdf", requireAuth, async (req, res, next) => {
     const fileName = `leave-request-${request._id}.pdf`;
 
     await LeaveRequest.updateOne(
-      { _id: request._id },
+      {
+        _id: request._id,
+        __v: request.__v === undefined ? { $exists: false } : request.__v
+      },
       { requestPdf: { data: pdf, contentType: "application/pdf", fileName } }
     );
 

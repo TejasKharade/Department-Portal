@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
+import LeavePdfDownload from "../Components/LeavePdfDownload";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLeaveRequestsPage.css";
 
@@ -217,6 +218,8 @@ function FacultyLeaveRequestsPage() {
                 <h3>Reason</h3>
                 <p>{request.reason}</p>
               </div>
+
+              <LeavePdfDownload requestId={request._id} />
 
               <div className="faculty-proof-section">
                 <h3>Supporting files</h3>

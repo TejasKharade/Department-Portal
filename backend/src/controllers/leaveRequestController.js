@@ -30,6 +30,57 @@ async function findRequestStudent(req, res) {
   return student;
 }
 
+// Save the edited request and its matching PDF together. The version check
+// prevents concurrent edits or a faculty review from being overwritten.
+async function savePendingRequestWithPdf(request, student) {
+  const faculty = await Faculty.findById(request.assignedFaculty);
+  if (!faculty) {
+    const error = new Error("Assigned faculty member not found");
+    error.status = 404;
+    throw error;
+  }
+
+  await request.validate();
+  const data = await buildLeaveRequestPdf({
+    request,
+    student,
+    faculty,
+    proofFiles: request.proofFiles
+  });
+  const version = request.__v;
+
+  return LeaveRequest.findOneAndUpdate(
+    {
+      _id: request._id,
+      student: student._id,
+      status: "PENDING",
+      __v: version === undefined ? { $exists: false } : version
+    },
+    {
+      $set: {
+        startDate: request.startDate,
+        endDate: request.endDate,
+        reason: request.reason,
+        proofFiles: request.proofFiles.toObject(),
+        requestPdf: {
+          data,
+          contentType: "application/pdf",
+          fileName: `leave-request-${request._id}.pdf`
+        }
+      },
+      $inc: { __v: 1 }
+    },
+    { new: true, runValidators: true }
+  );
+}
+
+function requestChanged(res) {
+  return res.status(409).json({
+    success: false,
+    message: "The request changed. Refresh and try again."
+  });
+}
+
 // Create leave request
 // Keep your existing imports (mongoose, fs/promises, Faculty, LeaveRequest, findRequestStudent).
 async function createLeaveRequest(req, res, next) {
@@ -153,12 +204,13 @@ async function updateLeaveRequest(req, res, next) {
     if (endDate !== undefined) request.endDate = endDate;
     if (reason !== undefined) request.reason = reason;
 
-    await request.save();
+    const updated = await savePendingRequestWithPdf(request, student);
+    if (!updated) return requestChanged(res);
 
     return res.status(200).json({
       success: true,
       message: "Leave request updated",
-      data: request
+      data: updated
     });
   } catch (error) {
     next(error);
@@ -207,26 +259,14 @@ async function addLeaveProofFiles(req, res, next) {
       return uploadLimitResponse(res, "A leave request can contain a maximum of 5 proof files.");
     }
 
-    const updated = await LeaveRequest.findOneAndUpdate({
-      _id: requestId,
-      student: student._id,
-      status: "PENDING",
-      $expr: { $lte: [{ $size: "$proofFiles" }, 5 - uploads.length] }
-    }, {
-      $push: {
-        proofFiles: {
-          $each: uploads.map((file) => ({
-            fileName: file.originalname,
-            filePath: file.path,
-            fileType: file.mimetype,
-            fileSize: file.size
-          }))
-        }
-      }
-    }, { new: true, runValidators: true });
-    if (!updated) {
-      return res.status(409).json({ success: false, message: "The request changed. Refresh and try again." });
-    }
+    request.proofFiles.push(...uploads.map((file) => ({
+      fileName: file.originalname,
+      filePath: file.path,
+      fileType: file.mimetype,
+      fileSize: file.size
+    })));
+    const updated = await savePendingRequestWithPdf(request, student);
+    if (!updated) return requestChanged(res);
     saved = true;
 
     return res.status(200).json({
@@ -289,7 +329,8 @@ async function removeLeaveProofFile(req, res, next) {
 
     const filePath = proofFile.filePath;
     proofFile.deleteOne();
-    await request.save();
+    const updated = await savePendingRequestWithPdf(request, student);
+    if (!updated) return requestChanged(res);
 
     await fs.unlink(filePath).catch((error) => {
       console.error("Proof file cleanup failed:", error.message);
@@ -298,7 +339,7 @@ async function removeLeaveProofFile(req, res, next) {
     return res.status(200).json({
       success: true,
       message: "Proof file removed successfully",
-      data: request
+      data: updated
     });
   } catch (error) {
     next(error);

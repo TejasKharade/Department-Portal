@@ -139,7 +139,7 @@ function PreviewDialog({ file, path, onClose }) {
   );
 }
 
-export default function FilePreviewActions({ file, path, showDownload = false }) {
+export default function FilePreviewActions({ file, path, showDownload = false, viewLabel = "View" }) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -157,7 +157,7 @@ export default function FilePreviewActions({ file, path, showDownload = false })
   }
 
   return <div className="file-preview-actions">
-    <button type="button" className="file-preview-trigger" onClick={() => setOpen(true)}>View</button>
+    <button type="button" className="file-preview-trigger" onClick={() => setOpen(true)}>{viewLabel}</button>
     {showDownload && <button type="button" className="file-preview-trigger" onClick={download} disabled={saving}>{saving ? "Downloading…" : "Download"}</button>}
     {error && <span role="alert">{error}</span>}
     {open && <PreviewDialog file={file} path={path} onClose={() => setOpen(false)} />}

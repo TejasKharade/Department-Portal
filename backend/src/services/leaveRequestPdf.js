@@ -54,7 +54,7 @@ function buildLeaveRequestPdf({ request, student, faculty, proofFiles }) {
     doc.text("Yours faithfully,");
     doc.moveDown(2);
     doc.text(student.name || "Student");
-    if (student.rollNumber) doc.text(`Roll No: ${student.rollNumber}`);
+    if (student.rollNo) doc.text(`Roll No: ${student.rollNo}`);
     if (student.department) doc.text(`Department: ${student.department}`);
 
     doc.end();

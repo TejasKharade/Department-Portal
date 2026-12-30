@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
+import LeavePdfDownload from "../Components/LeavePdfDownload";
 import UploadLimitDialog from "../Components/UploadLimitDialog";
 import { uploadLimitMessage } from "../uploadLimits";
 import pictLogo from "../assets/pict-logo.png";
@@ -472,6 +473,8 @@ function StudentLeaveRequestsPage() {
                   <p className="leave-reviewer">
                     Sent to {assignedFaculty?.name || "assigned faculty"}
                   </p>
+
+                  <LeavePdfDownload requestId={request._id} />
 
                   <section className="leave-proof-section" aria-label="Proof files">
                     <h3>Supporting files</h3>
