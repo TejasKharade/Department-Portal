@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
+import UploadLimitDialog from "../Components/UploadLimitDialog";
+import { uploadLimitMessage } from "../uploadLimits";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudentLeaveRequestsPage.css";
 
@@ -50,6 +52,15 @@ function StudentLeaveRequestsPage() {
   const [downloadingProofFileId, setDownloadingProofFileId] = useState("");
   const [removingProofFileId, setRemovingProofFileId] = useState("");
   const [proofError, setProofError] = useState("");
+  const [limitMessage, setLimitMessage] = useState("");
+
+  function checkProofSelection(event, existingCount = 0) {
+    const limit = uploadLimitMessage(Array.from(event.currentTarget.files || []), "leave", existingCount);
+    if (limit) {
+      event.currentTarget.value = "";
+      setLimitMessage(limit);
+    }
+  }
 
   const prn = user?.prn;
 
@@ -103,6 +114,8 @@ function StudentLeaveRequestsPage() {
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
+    const limit = uploadLimitMessage(Array.from(form.elements.proofFiles.files), "leave");
+    if (limit) { setLimitMessage(limit); return; }
     setError("");
     setSuccess("");
     setIsSubmitting(true);
@@ -129,7 +142,8 @@ function StudentLeaveRequestsPage() {
       setFacultyId("");
       form.reset();
     } catch (requestError) {
-      setError(requestError.message || "Could not send the leave request.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setError(requestError.message || "Could not send the leave request.");
     } finally {
       setIsSubmitting(false);
     }
@@ -202,6 +216,9 @@ function StudentLeaveRequestsPage() {
   async function handleAddProofFiles(event, requestId) {
     event.preventDefault();
     const form = event.currentTarget;
+    const existingCount = requests.find((request) => request._id === requestId)?.proofFiles?.length || 0;
+    const limit = uploadLimitMessage(Array.from(form.elements.proofFiles.files), "leave", existingCount);
+    if (limit) { setLimitMessage(limit); return; }
     const formData = new FormData(form);
 
     setError("");
@@ -226,7 +243,8 @@ function StudentLeaveRequestsPage() {
       setSuccess("Proof files added to your pending request.");
       form.reset();
     } catch (requestError) {
-      setProofError(requestError.message || "Could not add proof files.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setProofError(requestError.message || "Could not add proof files.");
     } finally {
       setAddingProofRequestId("");
     }
@@ -320,6 +338,7 @@ function StudentLeaveRequestsPage() {
 
   return (
     <main className="leave-page">
+      {limitMessage && <UploadLimitDialog message={limitMessage} onClose={() => setLimitMessage("")} />}
       <header className="leave-brandbar">
         <Link className="leave-brand" to="/student">
           <span className="leave-brand-logo">
@@ -406,7 +425,7 @@ function StudentLeaveRequestsPage() {
 
           <label>
             Supporting files <span className="leave-optional">(optional)</span>
-            <input name="proofFiles" type="file" multiple />
+            <input name="proofFiles" type="file" multiple onChange={(event) => checkProofSelection(event)} />
           </label>
 
           {error && <p className="leave-error" role="alert">{error}</p>}
@@ -526,6 +545,7 @@ function StudentLeaveRequestsPage() {
                             type="file"
                             name="proofFiles"
                             multiple
+                            onChange={(event) => checkProofSelection(event, request.proofFiles?.length || 0)}
                             required
                           />
                         </label>

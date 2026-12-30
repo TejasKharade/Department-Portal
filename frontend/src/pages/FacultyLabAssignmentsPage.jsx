@@ -2,20 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import { labDateInputValue, LAB_TIME_ZONE } from "../labDeadline";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLabAssignmentsPage.css";
-
-function toDateInputValue(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return localDate.toISOString().slice(0, 10);
-}
 
 function formatDate(value) {
   if (!value) return "No deadline";
   return new Date(value).toLocaleDateString(undefined, {
+    timeZone: LAB_TIME_ZONE,
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -300,7 +294,7 @@ function FacultyLabAssignmentsPage() {
                         <input
                           name="dueDate"
                           type="date"
-                          defaultValue={toDateInputValue(assignment.dueDate)}
+                        defaultValue={labDateInputValue(assignment.dueDate)}
                         />
                       </label>
                       <div className="faculty-lab-actions">

@@ -102,6 +102,18 @@
   line-height: 1.5;
 }
 
+.login-brand-panel .portal-brand-copy .portal-college-name {
+  padding: 0;
+  color: #f2f7fc;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
 .brand-copy {
   position: relative;
   z-index: 1;
@@ -354,6 +366,22 @@
   line-height: 1.5;
 }
 
+.login-cooldown {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #e7c68e;
+  border-radius: 10px;
+  color: #754c16;
+  background: #fff6e6;
+  font-size: 15px;
+}
+
+.login-cooldown b {
+  font-variant-numeric: tabular-nums;
+}
+
 .login-help {
   margin: 22px 0 0;
   color: #7a8189;
@@ -411,6 +439,10 @@
 }
 
 @media (max-width: 480px) {
+  .portal-brand {
+    gap: 13px;
+  }
+
   .portal-brand-copy > span {
     max-width: 240px;
     font-size: 15px;

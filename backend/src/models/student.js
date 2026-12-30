@@ -8,6 +8,17 @@ const studentSchema = new mongoose.Schema(
       trim: true
     },
 
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      maxlength: 254,
+      match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+      default: null,
+      set: (value) => value?.trim() || null,
+      select: false
+    },
+
     prn: {
       type: String,
       required: true,
@@ -53,5 +64,10 @@ const studentSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+studentSchema.index({ email: 1 }, {
+  unique: true,
+  partialFilterExpression: { email: { $type: "string" } }
+});
 
 module.exports = mongoose.model("Student", studentSchema);

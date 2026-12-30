@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
+import UploadLimitDialog from "../Components/UploadLimitDialog";
+import { uploadLimitMessage } from "../uploadLimits";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyStudyMaterialsPage.css";
 
@@ -27,6 +29,7 @@ function FacultyStudyMaterialsPage() {
   const [downloadingFileId, setDownloadingFileId] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [limitMessage, setLimitMessage] = useState("");
 
   useEffect(() => {
     if (!user?.facultyId) {
@@ -117,6 +120,8 @@ function FacultyStudyMaterialsPage() {
       setError("Select at least one file to create study material.");
       return;
     }
+    const limit = uploadLimitMessage(selectedFiles, "material");
+    if (limit) { setLimitMessage(limit); return; }
     setIsCreating(true);
 
     try {
@@ -133,7 +138,8 @@ function FacultyStudyMaterialsPage() {
       setSelectedFiles([]);
       setSuccess("Study material created.");
     } catch (requestError) {
-      setError(requestError.message || "Could not create study material.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setError(requestError.message || "Could not create study material.");
     } finally {
       setIsCreating(false);
     }
@@ -141,6 +147,12 @@ function FacultyStudyMaterialsPage() {
 
   function handleSelectFiles(event) {
     const files = Array.from(event.target.files || []);
+    const limit = uploadLimitMessage(files, "material");
+    if (limit) {
+      event.target.value = "";
+      setLimitMessage(limit);
+      return;
+    }
     setSelectedFiles((current) => {
       const next = [...current];
       for (const file of files) {
@@ -156,6 +168,8 @@ function FacultyStudyMaterialsPage() {
   async function handleAddFiles(event, materialId) {
     event.preventDefault();
     const form = event.currentTarget;
+    const limit = uploadLimitMessage(Array.from(form.elements.files.files), "material");
+    if (limit) { setLimitMessage(limit); return; }
 
     setError("");
     setSuccess("");
@@ -178,7 +192,8 @@ function FacultyStudyMaterialsPage() {
       form.reset();
       setSuccess("Files added.");
     } catch (requestError) {
-      setError(requestError.message || "Could not add files.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setError(requestError.message || "Could not add files.");
     } finally {
       setAddingToId("");
     }
@@ -296,6 +311,7 @@ function FacultyStudyMaterialsPage() {
 
   return (
     <main className="faculty-materials-page">
+      {limitMessage && <UploadLimitDialog message={limitMessage} onClose={() => setLimitMessage("")} />}
       <header className="faculty-materials-brandbar">
         <Link className="faculty-materials-brand" to="/faculty">
           <span className="faculty-materials-brand-logo">
@@ -545,7 +561,10 @@ function FacultyStudyMaterialsPage() {
                       >
                         <label>
                           Add files
-                          <input name="files" type="file" multiple required />
+                          <input name="files" type="file" multiple required onChange={(event) => {
+                            const limit = uploadLimitMessage(Array.from(event.currentTarget.files || []), "material");
+                            if (limit) { event.currentTarget.value = ""; setLimitMessage(limit); }
+                          }} />
                         </label>
                         <button
                           type="submit"

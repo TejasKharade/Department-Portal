@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import "./LoginPage.css";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,6 +21,20 @@ const roleDetails = {
   },
 };
 
+const cooldownStorageKey = "portalLoginCooldowns";
+
+function readCooldowns() {
+  try {
+    return JSON.parse(sessionStorage.getItem(cooldownStorageKey) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+
+function formatCountdown(seconds) {
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 function LoginPage({ role }) {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -28,6 +42,23 @@ function LoginPage({ role }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [cooldowns, setCooldowns] = useState(readCooldowns);
+  const [now, setNow] = useState(Date.now);
+
+  const accountKey = `${role}:${loginId.trim().toUpperCase()}`;
+  const blockedUntil = Math.max(cooldowns.ip || 0, cooldowns[accountKey] || 0);
+  const remaining = Math.max(0, Math.ceil((blockedUntil - now) / 1000));
+
+  useEffect(() => {
+    const end = Math.max(0, ...Object.values(cooldowns));
+    if (end <= Date.now()) return undefined;
+    const timer = window.setInterval(() => {
+      const time = Date.now();
+      setNow(time);
+      if (time >= end) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldowns]);
 
   const details = roleDetails[role];
 
@@ -42,6 +73,18 @@ function LoginPage({ role }) {
         replace: true,
       });
     } catch (requestError) {
+      if (requestError.status === 429 && requestError.retryAfterSeconds > 0) {
+        const time = Date.now();
+        const key = requestError.scope === "ip" ? "ip" : accountKey;
+        const updated = { ...cooldowns, [key]: time + requestError.retryAfterSeconds * 1000 };
+        setCooldowns(updated);
+        setNow(time);
+        try {
+          sessionStorage.setItem(cooldownStorageKey, JSON.stringify(updated));
+        } catch {
+          // The server still enforces the limit if browser storage is unavailable.
+        }
+      }
       setError(requestError.message || "Sign in failed. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -128,13 +171,18 @@ function LoginPage({ role }) {
               required
             />
 
-            {error && (
+            {remaining > 0 ? (
+              <div className="login-cooldown" role="status">
+                <strong>Sign in temporarily paused</strong>
+                <span>Try again in <b>{formatCountdown(remaining)}</b></span>
+              </div>
+            ) : error && error !== "Too many login attempts. Please try again after the timer ends." && (
               <p className="login-error" role="alert">
                 {error}
               </p>
             )}
 
-            <button className="login-submit" type="submit" disabled={isSubmitting}>
+            <button className="login-submit" type="submit" disabled={isSubmitting || remaining > 0}>
               {isSubmitting ? "Signing in…" : "Sign in"}
               {!isSubmitting && <span aria-hidden="true">→</span>}
             </button>

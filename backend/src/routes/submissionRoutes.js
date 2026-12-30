@@ -3,6 +3,7 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const { randomUUID } = require("crypto");
+const { uploadOptions, handleUploadLimits } = require("../middleware/uploadLimits");
 const {
   requireAuth,
   requireRole,
@@ -47,14 +48,13 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: {
-    files: 10
-  }
+  ...uploadOptions("lab")
 });
+const uploadLabFiles = handleUploadLimits(upload.array("files"), "lab");
 
 router.post(
   "/:prn/lab-assignments/:assignmentId/submissions",
-  upload.array("files", 10),
+  uploadLabFiles,
   submitAssignment
 );
 
@@ -65,7 +65,7 @@ router.get(
 
 router.post(
   "/:prn/submissions/:submissionId/files",
-  upload.array("files", 10),
+  uploadLabFiles,
   addSubmissionFiles
 );
 

@@ -7,6 +7,8 @@ const Course = require("../models/Course");
 const { studentCourseFilter } = require("../utils/studentCourseAccess");
 const LabAssignment = require("../models/LabAssignment");
 const Submission = require("../models/Submission");
+const { uploadLimitResponse } = require("../middleware/uploadLimits");
+const { getLabDeadline } = require("../utils/labDeadline");
 
 // Delete stored files
 async function removeFiles(paths) {
@@ -31,9 +33,10 @@ function getFileDetails(files) {
 
 // Determine whether a submission is late
 function getSubmissionStatus(assignment, submittedAt) {
+  const deadline = getLabDeadline(assignment.dueDate);
   if (
-    assignment.dueDate &&
-    submittedAt.getTime() > assignment.dueDate.getTime()
+    deadline &&
+    submittedAt.getTime() > deadline.getTime()
   ) {
     return "LATE";
   }
@@ -236,30 +239,24 @@ async function addSubmissionFiles(req, res, next) {
     const totalFiles =
       submission.files.length + uploadedFiles.length;
 
-    if (totalFiles > 10) {
-      return res.status(400).json({
-        success: false,
-        message: "A submission can contain a maximum of 10 files"
-      });
-    }
-
-    submission.files.push(...getFileDetails(uploadedFiles));
+    if (totalFiles > 10) return uploadLimitResponse(res, "A submission can contain a maximum of 10 files.");
 
     const submittedAt = new Date();
-
-    submission.submittedAt = submittedAt;
-    submission.status = getSubmissionStatus(
-      submission.labAssignment,
-      submittedAt
-    );
-
-    await submission.save();
+    const updated = await Submission.findOneAndUpdate({
+      _id: submission._id,
+      student: submission.student,
+      $expr: { $lte: [{ $size: "$files" }, 10 - uploadedFiles.length] }
+    }, {
+      $push: { files: { $each: getFileDetails(uploadedFiles) } },
+      $set: { submittedAt, status: getSubmissionStatus(submission.labAssignment, submittedAt) }
+    }, { new: true, runValidators: true }).populate("labAssignment");
+    if (!updated) return uploadLimitResponse(res, "A submission can contain a maximum of 10 files.");
     saved = true;
 
     return res.status(200).json({
       success: true,
       message: "Files added successfully",
-      data: submission
+      data: updated
     });
   } catch (error) {
     next(error);
@@ -404,7 +401,8 @@ async function getFacultyAssignmentSubmissions(req, res, next) {
     });
     const byStudent = new Map(submissions.map((item) => [item.student.toString(), item]));
     const now = Date.now();
-    const overdue = Boolean(assignment.dueDate && assignment.dueDate.getTime() < now);
+    const deadline = getLabDeadline(assignment.dueDate);
+    const overdue = Boolean(deadline && deadline.getTime() < now);
     const data = students.flatMap((student) => {
       const item = byStudent.get(student._id.toString());
       if (!item) {

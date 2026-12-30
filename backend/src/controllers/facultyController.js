@@ -2,6 +2,7 @@ const Faculty = require("../models/Faculty");
 const Course = require("../models/Course");
 const LabAssignment = require("../models/LabAssignment");
 const mongoose = require("mongoose");
+const { getLabDeadline } = require("../utils/labDeadline");
 
 async function getAvailableFaculty(req, res, next) {
   try {
@@ -96,8 +97,8 @@ async function updateFacultyLabAssignment(req, res, next) {
       if (dueDate === null || dueDate === "") {
         assignment.dueDate = null;
       } else {
-        const parsedDueDate = new Date(dueDate);
-        if (Number.isNaN(parsedDueDate.getTime())) {
+        const parsedDueDate = getLabDeadline(dueDate);
+        if (!parsedDueDate) {
           return res.status(400).json({
             success: false,
             message: "Provide a valid due date or leave it blank"

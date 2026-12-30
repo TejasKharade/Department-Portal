@@ -21,10 +21,10 @@ async function seedFaculty() {
   try {
     await connectDB();
 
-    const initialPassword = process.env.DEV_INITIAL_PASSWORD;
+    const initialPassword = process.env.FACULTY_INITIAL_PASSWORD;
 
     if (!initialPassword) {
-      throw new Error("DEV_INITIAL_PASSWORD is missing from backend/.env");
+      throw new Error("FACULTY_INITIAL_PASSWORD is missing from backend/.env");
     }
 
     const operations = [];
@@ -51,7 +51,8 @@ async function seedFaculty() {
           filter: { facultyId: member.facultyId },
           update: {
             $set: {
-              name: member.name
+              name: member.name,
+              ...(member.email ? { email: member.email } : {})
             },
             $setOnInsert: {
               facultyId: member.facultyId,

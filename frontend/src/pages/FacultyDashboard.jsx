@@ -78,11 +78,14 @@ function FacultyDashboard() {
         </Link>
 
         <div className="faculty-account">
-          <span className="faculty-avatar">
+          <span className="faculty-avatar" aria-hidden="true">
             {user.name?.slice(0, 1).toUpperCase() || "F"}
           </span>
-          <span className="faculty-name">{user.name}</span>
-          <Link to="/change-password">Password</Link>
+          <span className="faculty-account-identity">
+            <span>Faculty name</span>
+            <strong>{user.name}</strong>
+          </span>
+          <Link to="/change-password">Change password</Link>
           <button type="button" onClick={handleLogout}>
             Sign out
           </button>

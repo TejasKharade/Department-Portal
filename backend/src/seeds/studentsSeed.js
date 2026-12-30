@@ -60,6 +60,7 @@ async function seedStudents() {
               name: student.name,
               rollNo: student.rollNo,
               assignedTrack: student.assignedTrack,
+              ...(student.email ? { email: student.email } : {}),
               ...(student.batch ? { batch: student.batch } : {})
             },
             $setOnInsert: {

@@ -88,9 +88,12 @@ function StudentDashboard() {
         </Link>
 
         <div className="student-account">
-          <span className="student-avatar">{user.prn.slice(-2)}</span>
-          <span className="student-prn">{user.prn}</span>
-          <Link to="/change-password">Password</Link>
+          <span className="student-avatar" aria-hidden="true">{user.prn.slice(-2)}</span>
+          <span className="student-account-identity">
+            <span>Student PRN</span>
+            <strong>{user.prn}</strong>
+          </span>
+          <Link to="/change-password">Change password</Link>
           <button type="button" onClick={handleLogout}>
             Sign out
           </button>
