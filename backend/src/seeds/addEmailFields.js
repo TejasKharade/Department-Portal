@@ -1,8 +1,8 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const Student = require("../models/student");
-const Faculty = require("../models/Faculty");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import Student from "../models/student.js";
+import Faculty from "../models/Faculty.js";
 
 async function addEmailFields() {
   try {

@@ -1,20 +1,14 @@
 import mongoose from "mongoose";
 import fs from "fs/promises";
 
-<<<<<<< HEAD
 import Student from "../models/student.js";
+import Faculty from "../models/Faculty.js";
+import Course from "../models/Course.js";
+import { studentCourseFilter } from "../utils/studentCourseAccess.js";
 import LabAssignment from "../models/LabAssignment.js";
 import Submission from "../models/Submission.js";
-=======
-const Student = require("../models/student");
-const Faculty = require("../models/Faculty");
-const Course = require("../models/Course");
-const { studentCourseFilter } = require("../utils/studentCourseAccess");
-const LabAssignment = require("../models/LabAssignment");
-const Submission = require("../models/Submission");
-const { uploadLimitResponse } = require("../middleware/uploadLimits");
-const { getLabDeadline } = require("../utils/labDeadline");
->>>>>>> origin/main
+import { uploadLimitResponse } from "../middleware/uploadLimits.js";
+import { getLabDeadline } from "../utils/labDeadline.js";
 
 // Delete stored files
 async function removeFiles(paths) {
@@ -366,9 +360,6 @@ async function removeSubmissionFile(req, res, next) {
   }
 }
 
-<<<<<<< HEAD
-export {
-=======
 // Faculty can inspect submissions for one experiment and one batch at a time.
 async function getFacultyAssignmentSubmissions(req, res, next) {
   try {
@@ -475,13 +466,4 @@ async function downloadFacultySubmissionFile(req, res, next) {
   }
 }
 
-module.exports = {
-  getFacultyAssignmentSubmissions,
-  downloadFacultySubmissionFile,
->>>>>>> origin/main
-  submitAssignment,
-  getStudentSubmissions,
-  addSubmissionFiles,
-  downloadSubmissionFile,
-  removeSubmissionFile
-};
+export {getFacultyAssignmentSubmissions, downloadFacultySubmissionFile, submitAssignment, getStudentSubmissions, addSubmissionFiles, downloadSubmissionFile, removeSubmissionFile};

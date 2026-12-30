@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Introduction to Theory of Computation & Regular Languages",
     hours: 8,

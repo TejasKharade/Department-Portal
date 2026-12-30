@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: "Implementation of Graphical Method for Solving Linear Programming Problems using R",

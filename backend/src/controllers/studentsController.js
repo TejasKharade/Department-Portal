@@ -1,14 +1,8 @@
-<<<<<<< HEAD
 import Student from "../models/student.js";
 import Course from "../models/Course.js";
 import LabAssignment from "../models/LabAssignment.js";
-=======
-const Student = require("../models/student.js");
-const Course = require("../models/Course.js");
-const LabAssignment = require("../models/LabAssignment");
-const CourseSyllabus = require("../models/CourseSyllabus");
-const { studentCourseFilter } = require("../utils/studentCourseAccess");
->>>>>>> origin/main
+import CourseSyllabus from "../models/CourseSyllabus.js";
+import { studentCourseFilter } from "../utils/studentCourseAccess.js";
 
 async function getStudent(req, res, next) {
   try {
@@ -106,9 +100,6 @@ async function getStudentLabAssignments(req, res, next) {
   }
 }
 
-<<<<<<< HEAD
-export {
-=======
 async function getStudentCourseSyllabus(req, res, next) {
   try {
     const student = await Student.findOne({ prn: req.params.prn.toUpperCase() });
@@ -171,10 +162,4 @@ async function getStudentCourseSyllabus(req, res, next) {
   }
 }
 
-module.exports = {
->>>>>>> origin/main
-  getStudent,
-  getStudentCourses,
-  getStudentLabAssignments,
-  getStudentCourseSyllabus
-};
+export {getStudent, getStudentCourses, getStudentLabAssignments, getStudentCourseSyllabus};

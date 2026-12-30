@@ -1,19 +1,10 @@
-<<<<<<< HEAD
 import express from "express";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
+import { uploadOptions, handleUploadLimits } from "../middleware/uploadLimits.js";
 import {
-=======
-const express = require("express");
-const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
-const { randomUUID } = require("crypto");
-const { uploadOptions, handleUploadLimits } = require("../middleware/uploadLimits");
-const {
->>>>>>> origin/main
   requireAuth,
   requireRole,
   requireOwnStudentPrn

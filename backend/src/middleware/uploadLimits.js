@@ -1,5 +1,5 @@
-const multer = require("multer");
-const fs = require("node:fs/promises");
+import multer from "multer";
+import fs from "node:fs/promises";
 
 const MB = 1024 * 1024;
 const uploadPolicies = {
@@ -50,4 +50,4 @@ function handleUploadLimits(upload, kind) {
   });
 }
 
-module.exports = { uploadPolicies, uploadOptions, uploadLimitResponse, handleUploadLimits };
+export {uploadPolicies, uploadOptions, uploadLimitResponse, handleUploadLimits};

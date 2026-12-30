@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const moduleSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
@@ -11,4 +11,4 @@ const courseSyllabusSchema = new mongoose.Schema({
   modules: { type: [moduleSchema], default: [] }
 }, { timestamps: true });
 
-module.exports = mongoose.model("CourseSyllabus", courseSyllabusSchema);
+export default mongoose.model("CourseSyllabus", courseSyllabusSchema);

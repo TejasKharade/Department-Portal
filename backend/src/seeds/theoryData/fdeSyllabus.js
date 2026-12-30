@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Frontend Ecosystem & React Fundamentals",
     hours: 11,

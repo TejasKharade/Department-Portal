@@ -1,16 +1,10 @@
 import express from "express";
-
 import {
   getStudent,
   getStudentCourses,
-<<<<<<< HEAD
-  getStudentLabAssignments
-} from "../controllers/studentsController.js";
-=======
   getStudentLabAssignments,
   getStudentCourseSyllabus
-} = require("../controllers/studentsController");
->>>>>>> origin/main
+} from "../controllers/studentsController.js";
 
 import {
   getStudentNotices

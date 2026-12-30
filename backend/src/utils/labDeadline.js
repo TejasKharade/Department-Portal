@@ -17,4 +17,4 @@ function getLabDeadline(value) {
   return date;
 }
 
-module.exports = { getLabDeadline };
+export {getLabDeadline};

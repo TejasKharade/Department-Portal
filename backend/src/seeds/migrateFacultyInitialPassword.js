@@ -1,8 +1,8 @@
 require("dotenv").config();
-const bcrypt = require("bcryptjs");
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const Faculty = require("../models/Faculty");
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import Faculty from "../models/Faculty.js";
 
 // Only rotate accounts still using the old prototype initial password.
 async function migrateFacultyInitialPassword() {

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I NLP Fundamentals and Text Processing",
     hours: 8,

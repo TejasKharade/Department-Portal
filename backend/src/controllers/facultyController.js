@@ -1,15 +1,8 @@
-<<<<<<< HEAD
 import Faculty from "../models/Faculty.js";
 import Course from "../models/Course.js";
 import LabAssignment from "../models/LabAssignment.js";
 import mongoose from "mongoose";
-=======
-const Faculty = require("../models/Faculty");
-const Course = require("../models/Course");
-const LabAssignment = require("../models/LabAssignment");
-const mongoose = require("mongoose");
-const { getLabDeadline } = require("../utils/labDeadline");
->>>>>>> origin/main
+import { getLabDeadline } from "../utils/labDeadline.js";
 
 async function getAvailableFaculty(req, res, next) {
   try {

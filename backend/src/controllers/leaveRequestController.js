@@ -1,18 +1,10 @@
-<<<<<<< HEAD
 import mongoose from "mongoose";
 import fs from "fs/promises";
 import Student from "../models/student.js";
 import Faculty from "../models/Faculty.js";
 import LeaveRequest from "../models/LeaveRequest.js";
+import { uploadLimitResponse } from "../middleware/uploadLimits.js";
 import { buildLeaveRequestPdf } from "../services/leaveRequestPdf.js";
-=======
-const mongoose = require("mongoose");
-const fs = require("fs/promises");
-const Student = require("../models/student");
-const Faculty = require("../models/Faculty");
-const LeaveRequest = require("../models/LeaveRequest");
-const { uploadLimitResponse } = require("../middleware/uploadLimits");
->>>>>>> origin/main
 
 async function findRequestStudent(req, res) {
   const student = await Student.findOne({
@@ -221,12 +213,16 @@ async function addLeaveProofFiles(req, res, next) {
       status: "PENDING",
       $expr: { $lte: [{ $size: "$proofFiles" }, 5 - uploads.length] }
     }, {
-      $push: { proofFiles: { $each: uploads.map((file) => ({
-        fileName: file.originalname,
-        filePath: file.path,
-        fileType: file.mimetype,
-        fileSize: file.size
-      })) } }
+      $push: {
+        proofFiles: {
+          $each: uploads.map((file) => ({
+            fileName: file.originalname,
+            filePath: file.path,
+            fileType: file.mimetype,
+            fileSize: file.size
+          }))
+        }
+      }
     }, { new: true, runValidators: true });
     if (!updated) {
       return res.status(409).json({ success: false, message: "The request changed. Refresh and try again." });

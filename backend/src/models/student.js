@@ -65,13 +65,9 @@ const studentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-<<<<<<< HEAD
-export default mongoose.model("Student", studentSchema);
-=======
 studentSchema.index({ email: 1 }, {
   unique: true,
   partialFilterExpression: { email: { $type: "string" } }
 });
 
-module.exports = mongoose.model("Student", studentSchema);
->>>>>>> origin/main
+export default mongoose.model("Student", studentSchema);

@@ -15,4 +15,4 @@ function studentCourseFilter(student) {
   };
 }
 
-module.exports = { studentCourseFilter };
+export {studentCourseFilter};

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Foundations of Depth Perception",
     hours: 12,

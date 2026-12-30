@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Foundations of Linear Programming and Simplex Methods",
     hours: 6,

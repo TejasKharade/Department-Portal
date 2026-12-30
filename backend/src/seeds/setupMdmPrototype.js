@@ -1,10 +1,10 @@
 require("dotenv").config();
-const { randomInt } = require("node:crypto");
-const dns = require("node:dns");
-const mongoose = require("mongoose");
-const Course = require("../models/Course");
-const Student = require("../models/student");
-const mdmCourses = require("./mdmCourses");
+import { randomInt } from "node:crypto";
+import dns from "node:dns";
+import mongoose from "mongoose";
+import Course from "../models/Course.js";
+import Student from "../models/student.js";
+import mdmCourses from "./mdmCourses.js";
 
 // Prototype only. Existing MDM choices are preserved on every run.
 async function setupMdmPrototype() {

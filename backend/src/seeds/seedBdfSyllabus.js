@@ -1,9 +1,9 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const Course = require("../models/Course");
-const CourseSyllabus = require("../models/CourseSyllabus");
-const modules = require("./theoryData/bdfSyllabus");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import Course from "../models/Course.js";
+import CourseSyllabus from "../models/CourseSyllabus.js";
+import modules from "./theoryData/bdfSyllabus.js";
 
 async function seedBdfSyllabus() {
   try {

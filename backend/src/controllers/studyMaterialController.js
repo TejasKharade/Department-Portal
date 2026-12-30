@@ -1,19 +1,10 @@
-<<<<<<< HEAD
 import Student from "../models/student.js";
 import Course from "../models/Course.js";
 import StudyMaterial from "../models/StudyMaterial.js";
 import Faculty from "../models/Faculty.js";
 import mongoose from "mongoose";
 import fs from "fs/promises";
-=======
-const Student = require("../models/student");
-const Course = require("../models/Course");
-const StudyMaterial = require("../models/StudyMaterial");
-const Faculty = require("../models/Faculty");
-const mongoose = require("mongoose");
-const fs = require("fs/promises");
-const { studentCourseFilter } = require("../utils/studentCourseAccess");
->>>>>>> origin/main
+import { studentCourseFilter } from "../utils/studentCourseAccess.js";
 
 
 // ********************* Utilities ****************************

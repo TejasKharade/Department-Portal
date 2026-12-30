@@ -1,12 +1,8 @@
-<<<<<<< HEAD
 import express from "express";
-=======
-const express = require("express");
-const {
+import {
   getFacultyAssignmentSubmissions,
   downloadFacultySubmissionFile
-} = require("../controllers/submissionController");
->>>>>>> origin/main
+} from "../controllers/submissionController.js";
 
 import {
   getFacultyNotices,

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     code: "2606MD12",
     name: "Fintech: Foundations & Applications",

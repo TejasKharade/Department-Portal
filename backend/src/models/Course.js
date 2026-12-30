@@ -48,8 +48,4 @@ const courseSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-<<<<<<< HEAD
 export default mongoose.model("Course", courseSchema);
-=======
-module.exports = mongoose.model("Course", courseSchema);
->>>>>>> origin/main

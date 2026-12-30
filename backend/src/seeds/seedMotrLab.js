@@ -1,8 +1,8 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const LabAssignment = require("../models/LabAssignment");
-const experiments = require("./labData/motrLab");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import LabAssignment from "../models/LabAssignment.js";
+import experiments from "./labData/motrLab.js";
 
 async function seedMotrLab() {
   try {

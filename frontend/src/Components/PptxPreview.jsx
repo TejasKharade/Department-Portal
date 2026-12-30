@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "@meshesha/pptxjs/style.css";
 
 export default function PptxPreview({ blob }) {
   const container = useRef(null);

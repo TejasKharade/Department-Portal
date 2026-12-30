@@ -9,12 +9,8 @@ import {
 } from "../controllers/authController.js";
 
 
-<<<<<<< HEAD
 import { requireAuth } from "../middleware/authMiddleware.js";
-=======
-const { requireAuth } = require("../middleware/authMiddleware");
-const { loginRateLimit } = require("../middleware/loginRateLimit");
->>>>>>> origin/main
+import { loginRateLimit } from "../middleware/loginRateLimit.js";
 
 const router = express.Router();
 

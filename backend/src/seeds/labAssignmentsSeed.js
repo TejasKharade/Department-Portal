@@ -5,21 +5,13 @@ import connectDB from "../config/db.js";
 import LabAssignment from "../models/LabAssignment.js";
 
 // Import lab experiment data
-<<<<<<< HEAD
 import fdeLab from "./labData/fdeLab.js";
 import bdfLab from "./labData/bdfLab.js";
 import irtLab from "./labData/irtLab.js";
 import visionLab from "./labData/visionLab.js";
 import nlpLab from "./labData/nlpLab.js";
-=======
-const fdeLab = require("./labData/fdeLab");
-const bdfLab = require("./labData/bdfLab");
-const irtLab = require("./labData/irtLab");
-const visionLab = require("./labData/visionLab");
-const nlpLab = require("./labData/nlpLab");
-const fintechTutorial = require("./labData/fintechTutorial");
-const motrLab = require("./labData/motrLab");
->>>>>>> origin/main
+import fintechTutorial from "./labData/fintechTutorial.js";
+import motrLab from "./labData/motrLab.js";
 
 // Lab metadata
 const labs = [

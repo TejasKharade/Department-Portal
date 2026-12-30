@@ -1,9 +1,9 @@
 require("dotenv").config();
 
-const bcrypt = require("bcryptjs");
-const mongoose = require("mongoose");
-const dns = require("node:dns");
-const Student = require("../models/student");
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+import dns from "node:dns";
+import Student from "../models/student.js";
 
 // Prototype records. Existing PRNs or roll numbers are left untouched.
 const samples = [

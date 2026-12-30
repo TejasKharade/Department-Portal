@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Tutorial 1: Introduction to Stock Market Structure & Live Market Observation",
     description: `i. Identify components of the Indian capital market (primary/secondary).

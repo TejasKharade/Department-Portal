@@ -1,5 +1,5 @@
-const { createHash } = require("node:crypto");
-const LoginLimit = require("../models/LoginLimit");
+import { createHash } from "node:crypto";
+import LoginLimit from "../models/LoginLimit.js";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const ACCOUNT_LIMIT = 5;
@@ -100,4 +100,4 @@ function loginRateLimit(role, idField) {
   };
 }
 
-module.exports = { loginRateLimit };
+export {loginRateLimit};

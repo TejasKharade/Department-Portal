@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const loginLimitSchema = new mongoose.Schema({
   _id: { type: String, required: true },
@@ -10,4 +10,4 @@ const loginLimitSchema = new mongoose.Schema({
 
 loginLimitSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-module.exports = mongoose.model("LoginLimit", loginLimitSchema);
+export default mongoose.model("LoginLimit", loginLimitSchema);

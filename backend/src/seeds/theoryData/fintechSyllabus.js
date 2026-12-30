@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Introduction to FinTech & Digital Financial Ecosystem",
     hours: 7,

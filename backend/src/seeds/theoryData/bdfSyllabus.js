@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Module-I Java EE Foundations for Backend Applications",
     hours: 11,

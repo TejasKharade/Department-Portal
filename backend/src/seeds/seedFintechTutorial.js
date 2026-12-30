@@ -1,8 +1,8 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const LabAssignment = require("../models/LabAssignment");
-const tutorials = require("./labData/fintechTutorial");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import LabAssignment from "../models/LabAssignment.js";
+import tutorials from "./labData/fintechTutorial.js";
 
 async function seedFintechTutorial() {
   try {
