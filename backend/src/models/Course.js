@@ -28,6 +28,13 @@ const courseSchema = new mongoose.Schema(
       type: Boolean,
       default: false
     },
+    // Set on an MDM tutorial to the code of its parent subject.
+    mdmSubjectCode: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      default: null
+    },
     isActive: {
       type: Boolean,
       default: true
@@ -41,4 +48,8 @@ const courseSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+<<<<<<< HEAD
 export default mongoose.model("Course", courseSchema);
+=======
+module.exports = mongoose.model("Course", courseSchema);
+>>>>>>> origin/main

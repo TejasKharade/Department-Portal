@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 import Faculty from "../models/Faculty.js";
 import Course from "../models/Course.js";
 import LabAssignment from "../models/LabAssignment.js";
 import mongoose from "mongoose";
+=======
+const Faculty = require("../models/Faculty");
+const Course = require("../models/Course");
+const LabAssignment = require("../models/LabAssignment");
+const mongoose = require("mongoose");
+const { getLabDeadline } = require("../utils/labDeadline");
+>>>>>>> origin/main
 
 async function getAvailableFaculty(req, res, next) {
   try {
@@ -24,7 +32,7 @@ async function getAvailableFaculty(req, res, next) {
 async function getFacultyCourses(req, res, next) {
   try {
     const courses = await Course.find({ isActive: true })
-      .select("code name displayAbbr category isLab track")
+      .select("code name displayAbbr category isLab track mdmSubjectCode")
       .sort({ code: 1 });
 
     return res.status(200).json({
@@ -96,8 +104,8 @@ async function updateFacultyLabAssignment(req, res, next) {
       if (dueDate === null || dueDate === "") {
         assignment.dueDate = null;
       } else {
-        const parsedDueDate = new Date(dueDate);
-        if (Number.isNaN(parsedDueDate.getTime())) {
+        const parsedDueDate = getLabDeadline(dueDate);
+        if (!parsedDueDate) {
           return res.status(400).json({
             success: false,
             message: "Provide a valid due date or leave it blank"

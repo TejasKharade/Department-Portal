@@ -71,15 +71,21 @@ function FacultyDashboard() {
           <span className="faculty-brand-logo">
             <img src={pictLogo} alt="PICT logo" />
           </span>
-          <span>AI &amp; DS Department Portal</span>
+          <span className="portal-brand-text">
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
         </Link>
 
         <div className="faculty-account">
-          <span className="faculty-avatar">
+          <span className="faculty-avatar" aria-hidden="true">
             {user.name?.slice(0, 1).toUpperCase() || "F"}
           </span>
-          <span className="faculty-name">{user.name}</span>
-          <Link to="/change-password">Password</Link>
+          <span className="faculty-account-identity">
+            <span>Faculty name</span>
+            <strong>{user.name}</strong>
+          </span>
+          <Link to="/change-password">Change password</Link>
           <button type="button" onClick={handleLogout}>
             Sign out
           </button>
@@ -107,7 +113,7 @@ function FacultyDashboard() {
               <span className="faculty-card-label">{section.label}</span>
             </span>
             <span className="faculty-card-title">{section.title}</span>
-            <span className="faculty-card-description">
+            <span className="faculty-card-description content-description">
               {section.description}
             </span>
             <span className="faculty-card-arrow" aria-hidden="true">→</span>

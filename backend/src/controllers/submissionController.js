@@ -1,9 +1,20 @@
 import mongoose from "mongoose";
 import fs from "fs/promises";
 
+<<<<<<< HEAD
 import Student from "../models/student.js";
 import LabAssignment from "../models/LabAssignment.js";
 import Submission from "../models/Submission.js";
+=======
+const Student = require("../models/student");
+const Faculty = require("../models/Faculty");
+const Course = require("../models/Course");
+const { studentCourseFilter } = require("../utils/studentCourseAccess");
+const LabAssignment = require("../models/LabAssignment");
+const Submission = require("../models/Submission");
+const { uploadLimitResponse } = require("../middleware/uploadLimits");
+const { getLabDeadline } = require("../utils/labDeadline");
+>>>>>>> origin/main
 
 // Delete stored files
 async function removeFiles(paths) {
@@ -28,9 +39,10 @@ function getFileDetails(files) {
 
 // Determine whether a submission is late
 function getSubmissionStatus(assignment, submittedAt) {
+  const deadline = getLabDeadline(assignment.dueDate);
   if (
-    assignment.dueDate &&
-    submittedAt.getTime() > assignment.dueDate.getTime()
+    deadline &&
+    submittedAt.getTime() > deadline.getTime()
   ) {
     return "LATE";
   }
@@ -133,6 +145,16 @@ async function submitAssignment(req, res, next) {
       });
     }
 
+    const course = await Course.findOne({
+      ...studentCourseFilter(student),
+      code: assignment.courseCode,
+      isLab: true
+    }).select("_id");
+    if (!course || !assignment.isPublished ||
+        !["ALL", student.assignedTrack].includes(assignment.track)) {
+      return res.status(404).json({ success: false, message: "Assignment not found" });
+    }
+
     const existingSubmission = await Submission.findOne({
       student: student._id,
       labAssignment: assignment._id
@@ -223,30 +245,24 @@ async function addSubmissionFiles(req, res, next) {
     const totalFiles =
       submission.files.length + uploadedFiles.length;
 
-    if (totalFiles > 10) {
-      return res.status(400).json({
-        success: false,
-        message: "A submission can contain a maximum of 10 files"
-      });
-    }
-
-    submission.files.push(...getFileDetails(uploadedFiles));
+    if (totalFiles > 10) return uploadLimitResponse(res, "A submission can contain a maximum of 10 files.");
 
     const submittedAt = new Date();
-
-    submission.submittedAt = submittedAt;
-    submission.status = getSubmissionStatus(
-      submission.labAssignment,
-      submittedAt
-    );
-
-    await submission.save();
+    const updated = await Submission.findOneAndUpdate({
+      _id: submission._id,
+      student: submission.student,
+      $expr: { $lte: [{ $size: "$files" }, 10 - uploadedFiles.length] }
+    }, {
+      $push: { files: { $each: getFileDetails(uploadedFiles) } },
+      $set: { submittedAt, status: getSubmissionStatus(submission.labAssignment, submittedAt) }
+    }, { new: true, runValidators: true }).populate("labAssignment");
+    if (!updated) return uploadLimitResponse(res, "A submission can contain a maximum of 10 files.");
     saved = true;
 
     return res.status(200).json({
       success: true,
       message: "Files added successfully",
-      data: submission
+      data: updated
     });
   } catch (error) {
     next(error);
@@ -254,6 +270,35 @@ async function addSubmissionFiles(req, res, next) {
     if (!saved) {
       await removeFiles(uploadedFiles.map((file) => file.path));
     }
+  }
+}
+
+// Download a file belonging to the signed-in student's submission.
+async function downloadSubmissionFile(req, res, next) {
+  try {
+    const { submissionId, fileId } = req.params;
+    if (!mongoose.isValidObjectId(submissionId) || !mongoose.isValidObjectId(fileId)) {
+      return res.status(400).json({ success: false, message: "Invalid submission or file ID" });
+    }
+
+    const submission = await Submission.findOne({
+      _id: submissionId,
+      student: req.student._id
+    });
+    const file = submission?.files.id(fileId);
+    if (!file) {
+      return res.status(404).json({ success: false, message: "Submission file not found" });
+    }
+
+    return res.download(file.filePath, file.fileName, (error) => {
+      if (!error) return;
+      if (error.code === "ENOENT" && !res.headersSent) {
+        return res.status(404).json({ success: false, message: "File is missing from storage" });
+      }
+      return next(error);
+    });
+  } catch (error) {
+    next(error);
   }
 }
 
@@ -321,9 +366,122 @@ async function removeSubmissionFile(req, res, next) {
   }
 }
 
+<<<<<<< HEAD
 export {
+=======
+// Faculty can inspect submissions for one experiment and one batch at a time.
+async function getFacultyAssignmentSubmissions(req, res, next) {
+  try {
+    const { assignmentId } = req.params;
+    const batch = typeof req.query.batch === "string"
+      ? req.query.batch.trim().toUpperCase()
+      : "";
+    if (!mongoose.isValidObjectId(assignmentId) || !["K", "L", "M", "N"].includes(batch)) {
+      return res.status(400).json({
+        success: false, message: "Provide a valid assignment ID and batch (K, L, M or N)"
+      });
+    }
+    const faculty = await Faculty.findOne({ _id: req.user.id, isActive: true }).select("_id");
+    if (!faculty) {
+      return res.status(403).json({ success: false, message: "Active faculty account required" });
+    }
+    const assignment = await LabAssignment.findById(assignmentId)
+      .select("title courseCode part track dueDate isPublished isActive");
+    if (!assignment) {
+      return res.status(404).json({ success: false, message: "Lab assignment not found" });
+    }
+    const course = await Course.findOne({
+      code: assignment.courseCode, isLab: true, isActive: true
+    }).select("track mdmSubjectCode");
+    const eligibleTracks = ["FDE_BDF", "IRT_3DV"].filter((track) =>
+      course && ["ALL", track].includes(course.track) &&
+      ["ALL", track].includes(assignment.track) && assignment.isActive
+    );
+    const students = await Student.find({
+      batch,
+      assignedTrack: { $in: eligibleTracks },
+      ...(course?.mdmSubjectCode ? { assignedMdmCourseCode: course.mdmSubjectCode } : {})
+    })
+      .select("name prn rollNo batch assignedTrack assignedMdmCourseCode")
+      .sort({ rollNo: 1 });
+    const submissions = await Submission.find({
+      labAssignment: assignmentId,
+      student: { $in: students.map((student) => student._id) }
+    });
+    const byStudent = new Map(submissions.map((item) => [item.student.toString(), item]));
+    const now = Date.now();
+    const deadline = getLabDeadline(assignment.dueDate);
+    const overdue = Boolean(deadline && deadline.getTime() < now);
+    const data = students.flatMap((student) => {
+      const item = byStudent.get(student._id.toString());
+      if (!item) {
+        // Unpublished work is not pending for students.
+        if (!assignment.isPublished) return [];
+        return [{
+          _id: null, student, status: "PENDING", overdue,
+          submittedAt: null, files: []
+        }];
+      }
+      return [{
+        _id: item._id,
+        student,
+        status: item.status,
+        overdue: false,
+        submittedAt: item.submittedAt,
+        files: item.files.map((file) => ({
+          _id: file._id,
+          fileName: file.fileName,
+          fileType: file.fileType,
+          fileSize: file.fileSize
+        }))
+      }];
+    });
+    const counts = {
+      submitted: data.filter((item) => item.status === "SUBMITTED").length,
+      late: data.filter((item) => item.status === "LATE").length,
+      pending: data.filter((item) => item.status === "PENDING").length,
+      overdue: data.filter((item) => item.overdue).length
+    };
+    return res.json({ success: true, data, assignment, batch, counts, count: data.length });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function downloadFacultySubmissionFile(req, res, next) {
+  try {
+    const { submissionId, fileId } = req.params;
+    if (!mongoose.isValidObjectId(submissionId) || !mongoose.isValidObjectId(fileId)) {
+      return res.status(400).json({ success: false, message: "Invalid submission or file ID" });
+    }
+    const faculty = await Faculty.findOne({ _id: req.user.id, isActive: true }).select("_id");
+    if (!faculty) {
+      return res.status(403).json({ success: false, message: "Active faculty account required" });
+    }
+    const submission = await Submission.findById(submissionId);
+    const file = submission?.files.id(fileId);
+    if (!file) {
+      return res.status(404).json({ success: false, message: "Submission file not found" });
+    }
+    return res.download(file.filePath, file.fileName, (error) => {
+      if (!error) return;
+      if (error.code === "ENOENT" && !res.headersSent) {
+        return res.status(404).json({ success: false, message: "File is missing from storage" });
+      }
+      next(error);
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  getFacultyAssignmentSubmissions,
+  downloadFacultySubmissionFile,
+>>>>>>> origin/main
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,
+  downloadSubmissionFile,
   removeSubmissionFile
 };

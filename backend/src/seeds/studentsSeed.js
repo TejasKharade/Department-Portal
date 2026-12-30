@@ -8,13 +8,17 @@ import Student from "../models/student.js";
 
 const students = [
   {
+    name: "Tejas Kharade",
     prn: "F24AD035",
     rollNo: "34135",
+    batch: "L",
     assignedTrack: "FDE_BDF"
   },
   {
+    name: "Student F24AD036",
     prn: "F24AD036",
     rollNo: "34136",
+    batch: "K",
     assignedTrack: "IRT_3DV"
   }
 ];
@@ -53,8 +57,11 @@ async function seedStudents() {
           filter: { prn: student.prn },
           update: {
             $set: {
+              name: student.name,
               rollNo: student.rollNo,
-              assignedTrack: student.assignedTrack
+              assignedTrack: student.assignedTrack,
+              ...(student.email ? { email: student.email } : {}),
+              ...(student.batch ? { batch: student.batch } : {})
             },
             $setOnInsert: {
               prn: student.prn,

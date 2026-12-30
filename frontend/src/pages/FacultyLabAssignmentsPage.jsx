@@ -2,20 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import { labDateInputValue, LAB_TIME_ZONE } from "../labDeadline";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLabAssignmentsPage.css";
-
-function toDateInputValue(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return localDate.toISOString().slice(0, 10);
-}
 
 function formatDate(value) {
   if (!value) return "No deadline";
   return new Date(value).toLocaleDateString(undefined, {
+    timeZone: LAB_TIME_ZONE,
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -29,7 +23,7 @@ function formatTrack(track) {
 }
 
 function getExperimentNumber(title = "") {
-  const match = title.match(/^\s*(?:experiment|expt\.?)[\s#]*(\d+)/i);
+  const match = title.match(/^\s*(?:experiment|expt\.?|tutorial)[\s#]*(\d+)/i);
   return match ? Number(match[1]) : null;
 }
 
@@ -125,15 +119,19 @@ function FacultyLabAssignmentsPage() {
     if (!query) return groups;
 
     return groups
-      .map((group) => ({
-        ...group,
-        assignments: group.assignments.filter((assignment) =>
-          `${assignment.title} ${assignment.description} ${assignment.courseCode}`
-            .toLowerCase()
-            .includes(query)
-        ),
-      }))
-      .filter((group) => group.assignments.length > 0);
+      .map((group) => {
+        const matchesCourse = `${group.course?.name || ""} ${group.courseCode}`
+          .toLowerCase().includes(query);
+        return {
+          ...group,
+          assignments: matchesCourse ? group.assignments : group.assignments.filter((assignment) =>
+            `${assignment.title} ${assignment.description} ${assignment.courseCode}`
+              .toLowerCase().includes(query)
+          ),
+          matchesCourse
+        };
+      })
+      .filter((group) => group.matchesCourse || group.assignments.length > 0);
   }, [groups, search]);
 
   const publishedCount = assignments.filter((item) => item.isPublished).length;
@@ -215,7 +213,7 @@ function FacultyLabAssignmentsPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="faculty-lab-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -289,14 +287,14 @@ function FacultyLabAssignmentsPage() {
                         {assignment.isPublished ? "Posted" : "Not posted"}
                       </span>
                     </div>
-                    <p>{assignment.description}</p>
+                    <p className="content-description">{assignment.description}</p>
                     <form onSubmit={(event) => handlePost(event, assignment)}>
                       <label>
                         Due date <span>(optional)</span>
                         <input
                           name="dueDate"
                           type="date"
-                          defaultValue={toDateInputValue(assignment.dueDate)}
+                        defaultValue={labDateInputValue(assignment.dueDate)}
                         />
                       </label>
                       <div className="faculty-lab-actions">
@@ -321,6 +319,14 @@ function FacultyLabAssignmentsPage() {
                           <span className="faculty-lab-current-deadline">
                             Current: {formatDate(assignment.dueDate)}
                           </span>
+                        )}
+                        {assignment.isPublished && (
+                          <Link
+                            className="faculty-lab-submissions-link"
+                            to={`/faculty/lab-assignments/${assignment._id}/submissions`}
+                          >
+                            View submissions →
+                          </Link>
                         )}
                       </div>
                     </form>

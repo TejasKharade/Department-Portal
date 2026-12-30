@@ -1,4 +1,12 @@
+<<<<<<< HEAD
 import express from "express";
+=======
+const express = require("express");
+const {
+  getFacultyAssignmentSubmissions,
+  downloadFacultySubmissionFile
+} = require("../controllers/submissionController");
+>>>>>>> origin/main
 
 import {
   getFacultyNotices,
@@ -44,6 +52,20 @@ router.get(
   requireAuth,
   requireRole("faculty"),
   getFacultyLabAssignments
+);
+
+router.get(
+  "/lab-assignments/:assignmentId/submissions",
+  requireAuth,
+  requireRole("faculty"),
+  getFacultyAssignmentSubmissions
+);
+
+router.get(
+  "/submissions/:submissionId/files/:fileId/download",
+  requireAuth,
+  requireRole("faculty"),
+  downloadFacultySubmissionFile
 );
 
 router.patch(

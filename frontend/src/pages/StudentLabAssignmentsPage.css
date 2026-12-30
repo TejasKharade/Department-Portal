@@ -284,6 +284,7 @@
 }
 
 .lab-assignment-description {
+  white-space: pre-line;
   margin: 12px 0;
   color: #67758a;
   font-size: 12px;
@@ -433,7 +434,7 @@
   white-space: nowrap;
 }
 
-.lab-submission-files li button {
+.lab-submission-files li button:not(.file-preview-trigger) {
   flex: 0 0 auto;
   padding: 5px 8px;
   border: 1px solid #efd0cd;
@@ -446,7 +447,7 @@
   font-weight: 700;
 }
 
-.lab-submission-files li button:disabled {
+.lab-submission-files li button:not(.file-preview-trigger):disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -641,7 +642,7 @@
 .lab-submission-heading p { font-size: 13px; }
 .lab-late-note { font-size: 13px; }
 .lab-submission-files li > span { font-size: 13px; }
-.lab-submission-files li button { font-size: 12px; }
+.lab-submission-files li button:not(.file-preview-trigger) { font-size: 12px; }
 .lab-assignments-empty { font-size: 16px; }
 .lab-assignments-empty h2 { font-size: 19px; }
 .lab-assignments-empty p { font-size: 15px; }
@@ -701,4 +702,48 @@
 .lab-assignments-summary span { color: #e0edf1; }
 @media (max-width: 680px) {
   .lab-assignments-heading { align-items: flex-start; min-height: 0; border-radius: 16px; }
+}
+
+.lab-assignment-first-submit {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.lab-assignment-first-submit > button { align-self: flex-start; }
+.lab-assignment-first-submit > button:disabled { cursor: not-allowed; }
+.lab-assignment-first-submit .lab-first-submit-late {
+  align-self: flex-start;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lab-selected-files {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-selected-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e1e8ee;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lab-selected-files li span { overflow-wrap: anywhere; font-size: 14px; }
+.lab-selected-files button {
+  padding: 5px 9px;
+  border: 1px solid #efd0cd;
+  border-radius: 6px;
+  color: #9e3028;
+  background: #fff7f6;
+  cursor: pointer;
+  font-size: 13px;
 }

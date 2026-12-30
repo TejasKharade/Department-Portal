@@ -80,7 +80,8 @@ async function studentLogin(req, res, next) {
         role: "student",
         prn: student.prn,
         rollNo: student.rollNo,
-        assignedTrack: student.assignedTrack
+        assignedTrack: student.assignedTrack,
+        assignedMdmCourseCode: student.assignedMdmCourseCode || null
       }
     });
   } catch (error) {
@@ -158,7 +159,8 @@ async function getCurrentUser(req, res, next) {
           role: "student",
           prn: student.prn,
           rollNo: student.rollNo,
-          assignedTrack: student.assignedTrack,
+            assignedTrack: student.assignedTrack,
+            assignedMdmCourseCode: student.assignedMdmCourseCode || null,
         },
       });
     }

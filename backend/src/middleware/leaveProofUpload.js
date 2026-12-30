@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -5,6 +6,13 @@ import { randomUUID } from "crypto";
 import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+=======
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const { randomUUID } = require("crypto");
+const { uploadOptions, handleUploadLimits } = require("./uploadLimits");
+>>>>>>> origin/main
 
 const uploadDirectory = path.join(
   __dirname,
@@ -25,6 +33,10 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({ storage });
+const upload = multer({ storage, ...uploadOptions("leave") });
 
+<<<<<<< HEAD
 export default upload.array("proofFiles");
+=======
+module.exports = handleUploadLimits(upload.array("proofFiles"), "leave");
+>>>>>>> origin/main

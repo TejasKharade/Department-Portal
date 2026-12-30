@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyLeaveRequestsPage.css";
 
@@ -155,7 +156,7 @@ function FacultyLeaveRequestsPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="faculty-leave-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -188,11 +189,12 @@ function FacultyLeaveRequestsPage() {
               <div className="faculty-leave-card-top">
                 <div>
                   <span className="faculty-pending-badge">PENDING REVIEW</span>
-                  <h2>{request.student?.prn || "Student"}</h2>
+                  <h2>{request.student?.name || "Student"}</h2>
                   <p className="faculty-student-meta">
-                    Roll {request.student?.rollNo || "—"}
+                    PRN: {request.student?.prn || "—"} · Roll: {request.student?.rollNo || "—"}
+                    {` · Batch: ${request.student?.batch || "—"}`}
                     {request.student?.assignedTrack &&
-                      ` · ${request.student.assignedTrack}`}
+                      ` · Track: ${request.student.assignedTrack}`}
                   </p>
                 </div>
                 <span className="faculty-request-sent">
@@ -225,15 +227,16 @@ function FacultyLeaveRequestsPage() {
                     {request.proofFiles.map((file) => (
                       <div className="faculty-proof-row" key={file._id}>
                         <span>{file.fileName}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadProof(request._id, file)}
-                          disabled={downloadingFileId === file._id}
-                        >
-                          {downloadingFileId === file._id
-                            ? "Downloading…"
-                            : "Download"}
-                        </button>
+                        <div className="file-actions-row">
+                          <FilePreviewActions file={file} path={`/leave-requests/${request._id}/proof-files/${file._id}`} />
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadProof(request._id, file)}
+                            disabled={downloadingFileId === file._id}
+                          >
+                            {downloadingFileId === file._id ? "Downloading…" : "Download"}
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>

@@ -1,9 +1,18 @@
+<<<<<<< HEAD
 import mongoose from "mongoose";
 import fs from "fs/promises";
 import Student from "../models/student.js";
 import Faculty from "../models/Faculty.js";
 import LeaveRequest from "../models/LeaveRequest.js";
 import { buildLeaveRequestPdf } from "../services/leaveRequestPdf.js";
+=======
+const mongoose = require("mongoose");
+const fs = require("fs/promises");
+const Student = require("../models/student");
+const Faculty = require("../models/Faculty");
+const LeaveRequest = require("../models/LeaveRequest");
+const { uploadLimitResponse } = require("../middleware/uploadLimits");
+>>>>>>> origin/main
 
 async function findRequestStudent(req, res) {
   const student = await Student.findOne({
@@ -202,22 +211,32 @@ async function addLeaveProofFiles(req, res, next) {
       });
     }
 
-    request.proofFiles.push(
-      ...uploads.map((file) => ({
+    if (request.proofFiles.length + uploads.length > 5) {
+      return uploadLimitResponse(res, "A leave request can contain a maximum of 5 proof files.");
+    }
+
+    const updated = await LeaveRequest.findOneAndUpdate({
+      _id: requestId,
+      student: student._id,
+      status: "PENDING",
+      $expr: { $lte: [{ $size: "$proofFiles" }, 5 - uploads.length] }
+    }, {
+      $push: { proofFiles: { $each: uploads.map((file) => ({
         fileName: file.originalname,
         filePath: file.path,
         fileType: file.mimetype,
         fileSize: file.size
-      }))
-    );
-
-    await request.save();
+      })) } }
+    }, { new: true, runValidators: true });
+    if (!updated) {
+      return res.status(409).json({ success: false, message: "The request changed. Refresh and try again." });
+    }
     saved = true;
 
     return res.status(200).json({
       success: true,
       message: "Proof files added successfully",
-      data: request
+      data: updated
     });
   } catch (error) {
     next(error);
@@ -335,7 +354,7 @@ async function getPendingLeaveRequests(req, res, next) {
       assignedFaculty: req.user.id,
       status: "PENDING"
     })
-      .populate("student", "prn rollNo assignedTrack")
+      .populate("student", "name prn rollNo assignedTrack batch")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({

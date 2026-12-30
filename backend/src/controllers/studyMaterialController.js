@@ -1,9 +1,19 @@
+<<<<<<< HEAD
 import Student from "../models/student.js";
 import Course from "../models/Course.js";
 import StudyMaterial from "../models/StudyMaterial.js";
 import Faculty from "../models/Faculty.js";
 import mongoose from "mongoose";
 import fs from "fs/promises";
+=======
+const Student = require("../models/student");
+const Course = require("../models/Course");
+const StudyMaterial = require("../models/StudyMaterial");
+const Faculty = require("../models/Faculty");
+const mongoose = require("mongoose");
+const fs = require("fs/promises");
+const { studentCourseFilter } = require("../utils/studentCourseAccess");
+>>>>>>> origin/main
 
 
 // ********************* Utilities ****************************
@@ -36,12 +46,7 @@ async function getStudentStudyMaterials(req, res, next) {
       });
     }
 
-    const courses = await Course.find({
-      isActive: true,
-      track: {
-        $in: ["ALL", student.assignedTrack]
-      }
-    });
+    const courses = await Course.find(studentCourseFilter(student));
 
     const courseCodes = courses.map((course) => course.code);
 
@@ -371,11 +376,8 @@ async function downloadStudyMaterialFile(req, res, next) {
       }
 
       const course = await Course.findOne({
-        code: material.courseCode,
-        isActive: true,
-        track: {
-          $in: ["ALL", student.assignedTrack]
-        }
+        ...studentCourseFilter(student),
+        code: material.courseCode
       });
 
       if (!course) {

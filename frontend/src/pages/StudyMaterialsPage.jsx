@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudyMaterialsPage.css";
 
@@ -145,7 +146,7 @@ function StudentStudyMaterialsPage() {
         <Link className="materials-brand" to="/student">
           <span className="materials-brand-logo"><img src={pictLogo} alt="PICT logo" /></span>
           <span className="materials-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -209,11 +210,11 @@ function StudentStudyMaterialsPage() {
                         {material.files.length} {material.files.length === 1 ? "file" : "files"}
                       </span>
                     </div>
-                    {material.description && <p className="material-description">{material.description}</p>}
+                    {material.description && <p className="material-description content-description">{material.description}</p>}
                     <div className="material-files">
                       <div className="material-files-heading">
                         <strong>Files in this resource</strong>
-                        <span>Download a file to view or save it</span>
+                        <span>View or download a file</span>
                       </div>
                       {material.files.map((file) => (
                         <div className="material-file-row" key={file._id}>
@@ -224,13 +225,16 @@ function StudentStudyMaterialsPage() {
                               <small>{formatFileSize(file.fileSize)}</small>
                             </div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => handleDownload(material._id, file)}
-                            disabled={downloadingFileId === file._id}
-                          >
-                            {downloadingFileId === file._id ? "Downloading…" : "Download"}
-                          </button>
+                          <div className="file-actions-row">
+                            <FilePreviewActions file={file} path={`/study-materials/${material._id}/files/${file._id}/download`} />
+                            <button
+                              type="button"
+                              onClick={() => handleDownload(material._id, file)}
+                              disabled={downloadingFileId === file._id}
+                            >
+                              {downloadingFileId === file._id ? "Downloading…" : "Download"}
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>

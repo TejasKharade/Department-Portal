@@ -39,6 +39,14 @@ p {
   line-height: 1.6;
 }
 
+:root .content-description,
+:root .faculty-material-course-resources .content-description,
+:root .brand-copy > .content-description {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -63,3 +71,23 @@ a:hover {
     padding: 24px;
   }
 }
+
+.portal-college-name.portal-college-name {
+  color: #004880;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 800;
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+.portal-brand-text {
+  display: grid;
+  gap: 3px;
+}
+
+.portal-brand-text > span {
+  color: #76562f;
+  font-size: 15px;
+  font-weight: 650;
+}
+

@@ -505,6 +505,7 @@
   position: sticky;
   overflow: hidden;
   align-items: center;
+  border-radius: 14px;
   padding: 20px 22px;
   border-bottom-color: #31566b;
   background: linear-gradient(115deg, #142f50 0%, #1a4962 68%, #267078 100%);
@@ -542,10 +543,12 @@
   font-size: 14px;
 }
 .faculty-lab-group { border-color: #dcd4c7; background: #fbfaf7; }
+
+.faculty-lab-experiment .content-description { white-space: pre-line; }
 .faculty-lab-experiment-list { gap: 16px; padding-top: 4px; }
 .faculty-lab-experiment { padding: 20px; border-radius: 13px; }
 .faculty-lab-experiment h3 { font-size: 19px; }
-.faculty-lab-experiment > p { font-size: 15px; }
+.faculty-lab-experiment > p { font-size: 19px; font-weight: 600; line-height: 1.6; }
 .faculty-lab-experiment-heading > span { padding: 8px 12px; font-size: 13px; }
 
 @media (max-width: 680px) {

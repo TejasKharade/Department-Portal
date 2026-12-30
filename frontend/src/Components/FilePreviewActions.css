@@ -1,0 +1,86 @@
+.file-preview-actions, .file-actions-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-preview-actions .file-preview-trigger {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #b7d5d2;
+  border-radius: 8px;
+  color: #155b62;
+  background: #edf7f5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.file-preview-actions .file-preview-trigger:hover:not(:disabled) {
+  border-color: #82b8b0;
+  color: #104b50;
+  background: #d9eeea;
+}
+.file-preview-actions .file-preview-trigger:active:not(:disabled) {
+  border-color: #68a59d;
+  color: #104b50;
+  background: #c5e5df;
+}
+.file-preview-actions .file-preview-trigger:focus-visible {
+  outline: 2px solid #28776f;
+  outline-offset: 2px;
+}
+.file-preview-actions [role="alert"] { color: #9e3028; font-size: 14px; }
+
+.file-preview-dialog {
+  width: min(100% - 32px, 1050px);
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid #d6e1e5;
+  border-radius: 16px;
+  color: #173a5c;
+  background: #fff;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 22%);
+}
+
+.file-preview-dialog::backdrop { background: rgb(15 30 48 / 55%); }
+.file-preview-header, .file-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+.file-preview-header { border-bottom: 1px solid #e0e7eb; }
+.file-preview-header strong { overflow-wrap: anywhere; font-size: 18px; }
+.file-preview-footer { justify-content: flex-end; border-top: 1px solid #e0e7eb; }
+.file-preview-dialog button {
+  padding: 9px 15px;
+  border: 1px solid #b7d5d2;
+  border-radius: 8px;
+  color: #155b62;
+  background: #edf7f5;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.file-preview-content {
+  min-height: 120px;
+  max-height: 68vh;
+  overflow: auto;
+  padding: 16px;
+  background: #f5f7f8;
+}
+.file-preview-content iframe { display: block; width: 100%; height: 64vh; border: 0; }
+.file-preview-content iframe[hidden] { display: none; }
+.file-preview-content img, .file-preview-content video { display: block; max-width: 100%; max-height: 62vh; margin: auto; }
+.file-preview-content audio { width: 100%; }
+.file-preview-content pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #24364a; }
+
+.pptx-preview-stage { width: 100%; height: 52vh; min-height: 220px; }
+.pptx-preview-navigation { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 12px; }
+.pptx-preview-navigation span { font-size: 15px; font-weight: 700; }
+.pptx-preview-navigation button:disabled { opacity: .5; cursor: default; }

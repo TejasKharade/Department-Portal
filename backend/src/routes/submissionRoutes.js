@@ -1,9 +1,19 @@
+<<<<<<< HEAD
 import express from "express";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
 import {
+=======
+const express = require("express");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const { randomUUID } = require("crypto");
+const { uploadOptions, handleUploadLimits } = require("../middleware/uploadLimits");
+const {
+>>>>>>> origin/main
   requireAuth,
   requireRole,
   requireOwnStudentPrn
@@ -14,6 +24,7 @@ import {
   submitAssignment,
   getStudentSubmissions,
   addSubmissionFiles,
+  downloadSubmissionFile,
   removeSubmissionFile
 } from "../controllers/submissionController.js";
 import { fileURLToPath } from "url";
@@ -49,14 +60,13 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: {
-    files: 10
-  }
+  ...uploadOptions("lab")
 });
+const uploadLabFiles = handleUploadLimits(upload.array("files"), "lab");
 
 router.post(
   "/:prn/lab-assignments/:assignmentId/submissions",
-  upload.array("files", 10),
+  uploadLabFiles,
   submitAssignment
 );
 
@@ -67,13 +77,18 @@ router.get(
 
 router.post(
   "/:prn/submissions/:submissionId/files",
-  upload.array("files", 10),
+  uploadLabFiles,
   addSubmissionFiles
 );
 
 router.delete(
   "/:prn/submissions/:submissionId/files/:fileId",
   removeSubmissionFile
+);
+
+router.get(
+  "/:prn/submissions/:submissionId/files/:fileId/download",
+  downloadSubmissionFile
 );
 
 router.use((err, req, res, next) => {

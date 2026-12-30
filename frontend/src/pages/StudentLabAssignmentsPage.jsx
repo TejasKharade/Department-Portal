@@ -2,6 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import FilePreviewActions from "../Components/FilePreviewActions";
+import UploadLimitDialog from "../Components/UploadLimitDialog";
+import { uploadLimitMessage } from "../uploadLimits";
+import { getLabDeadline, LAB_TIME_ZONE } from "../labDeadline";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudentLabAssignmentsPage.css";
 
@@ -9,19 +13,69 @@ function formatDate(value) {
   if (!value) return "No deadline";
 
   return new Date(value).toLocaleDateString(undefined, {
+    timeZone: LAB_TIME_ZONE,
     year: "numeric",
     month: "short",
     day: "numeric",
   });
 }
 
-function isPastDue(value) {
-  return Boolean(value) && new Date(value).getTime() < Date.now();
+function isPastDue(value, now) {
+  const deadline = getLabDeadline(value);
+  return Boolean(deadline) && deadline.getTime() < now;
 }
 
 function getExperimentNumber(title = "") {
-  const match = title.match(/^\s*(?:experiment|expt\.?)[\s#]*(\d+)/i);
+  const match = title.match(/^\s*(?:experiment|expt\.?|tutorial)[\s#]*(\d+)/i);
   return match ? Number(match[1]) : null;
+}
+
+function FirstSubmissionForm({ assignment, busy, overdue, onSubmit, onLimit }) {
+  const [files, setFiles] = useState([]);
+
+  function selectFiles(event) {
+    const selected = Array.from(event.currentTarget.files || []);
+    event.currentTarget.value = "";
+    const next = [...files];
+    for (const file of selected) {
+      if (!next.some((item) => item.name === file.name && item.size === file.size &&
+          item.lastModified === file.lastModified)) next.push(file);
+    }
+    const limit = uploadLimitMessage(next, "lab");
+    if (limit) {
+      onLimit(limit);
+      return;
+    }
+    setFiles(next);
+  }
+
+  return (
+    <form className="lab-assignment-first-submit" onSubmit={(event) => {
+      event.preventDefault();
+      if (files.length) onSubmit(assignment, files);
+    }}>
+      <label>
+        Choose files <span>(select again to add more)</span>
+        <input type="file" multiple onChange={selectFiles} disabled={busy} />
+      </label>
+      {files.length > 0 && (
+        <ul className="lab-selected-files" aria-label="Files ready to submit">
+          {files.map((file, index) => (
+            <li key={`${file.name}-${file.size}-${file.lastModified}`}>
+              <span>{file.name}</span>
+              <button type="button" disabled={busy} onClick={() => {
+                setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index));
+              }}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {overdue && <p className="lab-first-submit-late">You can still submit; it will be marked late.</p>}
+      <button type="submit" disabled={busy || files.length === 0}>
+        {busy ? "Submitting…" : `Submit assignment${files.length ? ` (${files.length})` : ""}`}
+      </button>
+    </form>
+  );
 }
 
 function StudentLabAssignmentsPage() {
@@ -37,6 +91,13 @@ function StudentLabAssignmentsPage() {
   const [removingFileId, setRemovingFileId] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [limitMessage, setLimitMessage] = useState("");
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const prn = user?.prn;
 
@@ -140,18 +201,15 @@ function StudentLabAssignmentsPage() {
       });
   }, [courses, visibleAssignments]);
 
-  async function handleCreateSubmission(event, assignment) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const selectedFiles = form.elements.files.files;
-
+  async function handleCreateSubmission(assignment, selectedFiles) {
     if (!selectedFiles.length) {
       setError("Choose at least one file to submit.");
       return;
     }
 
-    if (selectedFiles.length > 10) {
-      setError("A submission can contain at most 10 files.");
+    const limit = uploadLimitMessage(selectedFiles, "lab");
+    if (limit) {
+      setLimitMessage(limit);
       return;
     }
 
@@ -160,15 +218,17 @@ function StudentLabAssignmentsPage() {
     setBusyAssignmentId(assignment._id);
 
     try {
+      const body = new FormData();
+      selectedFiles.forEach((file) => body.append("files", file));
       const result = await apiRequest(
         `/students/${encodeURIComponent(prn)}/lab-assignments/${assignment._id}/submissions`,
-        { method: "POST", body: new FormData(form) }
+        { method: "POST", body }
       );
       setSubmissions((current) => [...current, result.data]);
-      form.reset();
       setSuccess(`Submission sent for ${assignment.title}.`);
     } catch (requestError) {
-      setError(requestError.message || "Could not submit these files.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setError(requestError.message || "Could not submit these files.");
     } finally {
       setBusyAssignmentId("");
     }
@@ -184,8 +244,9 @@ function StudentLabAssignmentsPage() {
       return;
     }
 
-    if (submission.files.length + selectedFiles.length > 10) {
-      setError("A submission can contain at most 10 files in total.");
+    const limit = uploadLimitMessage(Array.from(selectedFiles), "lab", submission.files.length);
+    if (limit) {
+      setLimitMessage(limit);
       return;
     }
 
@@ -204,7 +265,8 @@ function StudentLabAssignmentsPage() {
       form.reset();
       setSuccess("Files added to your submission.");
     } catch (requestError) {
-      setError(requestError.message || "Could not add these files.");
+      if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
+      else setError(requestError.message || "Could not add these files.");
     } finally {
       setBusySubmissionId("");
     }
@@ -260,13 +322,14 @@ function StudentLabAssignmentsPage() {
 
   return (
     <main className="lab-assignments-page">
+      {limitMessage && <UploadLimitDialog message={limitMessage} onClose={() => setLimitMessage("")} />}
       <header className="lab-assignments-brandbar">
         <Link className="lab-assignments-brand" to="/student">
           <span className="lab-assignments-brand-logo">
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="lab-assignments-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -358,7 +421,7 @@ function StudentLabAssignmentsPage() {
             const submission = submissionByAssignment.get(String(assignment._id));
             const experimentNumber = getExperimentNumber(assignment.title);
             const status = submission?.status || "PENDING";
-            const overdue = !submission && isPastDue(assignment.dueDate);
+            const overdue = !submission && isPastDue(assignment.dueDate, now);
             const statusLabel = submission
               ? status === "LATE" ? "Submitted late" : "Submitted"
               : overdue ? "Past due · not submitted" : "Not submitted";
@@ -382,7 +445,7 @@ function StudentLabAssignmentsPage() {
                   </span>
                 </div>
 
-                <p className="lab-assignment-description">{assignment.description}</p>
+                <p className="lab-assignment-description content-description">{assignment.description}</p>
 
                 <div className="lab-assignment-meta">
                   <span><strong>Due</strong> {formatDate(assignment.dueDate)}</span>
@@ -396,7 +459,7 @@ function StudentLabAssignmentsPage() {
                     <div className="lab-submission-heading">
                       <div>
                         <h3>Your submission</h3>
-                        <p>Sent {formatDate(submission.submittedAt)} · {submission.files.length}/10 files</p>
+                        <p>Sent {formatDate(submission.submittedAt)} · {submission.files.length} files</p>
                       </div>
                       {submission.status === "LATE" && <span className="lab-late-note">Late submission recorded</span>}
                     </div>
@@ -405,6 +468,7 @@ function StudentLabAssignmentsPage() {
                       {submission.files.map((file) => (
                         <li key={file._id}>
                           <span title={file.fileName}>{file.fileName}</span>
+                          <FilePreviewActions file={file} path={`/students/${encodeURIComponent(prn)}/submissions/${submission._id}/files/${file._id}/download`} showDownload />
                           <button
                             type="button"
                             onClick={() => handleRemoveFile(submission, file)}
@@ -429,16 +493,13 @@ function StudentLabAssignmentsPage() {
                     )}
                   </div>
                 ) : (
-                  <form className="lab-assignment-first-submit" onSubmit={(event) => handleCreateSubmission(event, assignment)}>
-                    <label>
-                      Choose files <span>(up to 10)</span>
-                      <input name="files" type="file" multiple required />
-                    </label>
-                    <button type="submit" disabled={busyAssignmentId === assignment._id}>
-                      {busyAssignmentId === assignment._id ? "Submitting…" : "Submit assignment"}
-                    </button>
-                    {overdue && <p>You can still submit; it will be marked late.</p>}
-                  </form>
+                  <FirstSubmissionForm
+                    assignment={assignment}
+                    busy={busyAssignmentId === assignment._id}
+                    overdue={overdue}
+                    onSubmit={handleCreateSubmission}
+                    onLimit={setLimitMessage}
+                  />
                 )}
               </article>
             );

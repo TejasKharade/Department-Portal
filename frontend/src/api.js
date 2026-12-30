@@ -28,7 +28,12 @@ export async function apiRequest(path, { method = "GET", body, headers = {} } = 
   }
 
   if (!response.ok) {
-    throw new Error(result?.message || `Request failed (${response.status})`);
+    const error = new Error(result?.message || `Request failed (${response.status})`);
+    error.status = response.status;
+    error.code = result?.code;
+    error.retryAfterSeconds = result?.retryAfterSeconds;
+    error.scope = result?.scope;
+    throw error;
   }
 
   return result;

@@ -81,13 +81,19 @@ function StudentDashboard() {
           <span className="student-brand-logo">
             <img src={pictLogo} alt="PICT logo" />
           </span>
-          <span>AI &amp; DS Department Portal</span>
+          <span className="student-brand-copy">
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
+            <span>AI &amp; DS Department Portal</span>
+          </span>
         </Link>
 
         <div className="student-account">
-          <span className="student-avatar">{user.prn.slice(-2)}</span>
-          <span className="student-prn">{user.prn}</span>
-          <Link to="/change-password">Password</Link>
+          <span className="student-avatar" aria-hidden="true">{user.prn.slice(-2)}</span>
+          <span className="student-account-identity">
+            <span>Student PRN</span>
+            <strong>{user.prn}</strong>
+          </span>
+          <Link to="/change-password">Change password</Link>
           <button type="button" onClick={handleLogout}>
             Sign out
           </button>
@@ -118,7 +124,7 @@ function StudentDashboard() {
               <span className="section-card-label">{section.label}</span>
             </span>
             <span className="section-card-title">{section.title}</span>
-            <span className="section-card-description">
+            <span className="section-card-description content-description">
               {section.description}
             </span>
             <span className="section-card-arrow" aria-hidden="true">

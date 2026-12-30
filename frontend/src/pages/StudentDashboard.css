@@ -346,6 +346,24 @@
   color: #102e50;
 }
 
+.student-brand-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.student-brand-copy strong {
+  color: #004880;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.student-brand-copy > span {
+  color: #76562f;
+  font-size: 15px;
+  font-weight: 650;
+}
+
 .student-account {
   color: #5e6570;
 }
@@ -428,5 +446,81 @@ body:has(.student-dashboard:not(.student-dashboard-state)) {
   .student-dashboard:not(.student-dashboard-state) {
     width: min(100% - 28px, 1320px);
     margin: 12px auto 48px;
+  }
+}
+
+.student-dashboard .student-account {
+  padding: 10px 13px 10px 14px;
+  gap: 13px;
+  border: 1px solid #e4ded3;
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: 0 4px 14px rgb(16 46 80 / 6%);
+}
+
+.student-account .student-avatar {
+  width: 49px;
+  height: 49px;
+  border-color: #d4e4ef;
+  color: #004880;
+  background: #eaf3fa;
+  font-size: 17px;
+}
+
+.student-account-identity {
+  display: grid;
+  gap: 2px;
+  padding-right: 15px;
+  border-right: 1px solid #e4ded3;
+}
+
+.student-account-identity span {
+  color: #697687;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-account-identity strong {
+  color: #102e50;
+  font-size: 19px;
+}
+
+.student-account a,
+.student-account button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid #d5e3ed;
+  border-radius: 9px;
+  color: #004880;
+  background: #f0f6fa;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.student-account a:hover {
+  background: #e1eef7;
+}
+
+.student-account button {
+  border-color: #d9dfe6;
+  color: #24384f;
+  background: #fff;
+}
+
+.student-account a:focus-visible,
+.student-account button:focus-visible {
+  outline: 2px solid #004880;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .student-dashboard .student-account {
+    justify-content: flex-start;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }

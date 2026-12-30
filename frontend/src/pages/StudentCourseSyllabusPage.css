@@ -1,0 +1,40 @@
+.syllabus-page {
+  width: min(100% - 48px, 1440px);
+  margin: 32px auto 60px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #183752;
+}
+.syllabus-brand { padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid #e4ded4; }
+.syllabus-brand a { display: inline-flex; align-items: center; gap: 15px; text-decoration: none; }
+.syllabus-brand img { width: 60px; height: 60px; border-radius: 50%; }
+.syllabus-brand span { display: grid; gap: 4px; }
+.syllabus-brand strong { color: #102e50; font-size: 24px; font-weight: 900; letter-spacing: .08em; }
+.syllabus-brand small { color: #76562f; font-size: 16px; font-weight: 700; }
+.syllabus-back { display: inline-block; margin-bottom: 22px; font-size: 17px; }
+.syllabus-hero {
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid #173a5c;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #142f50, #1a4962 65%, #267078);
+  color: white;
+}
+.syllabus-hero p { margin: 0 0 12px; color: #9be4db; font-size: 14px; font-weight: 800; letter-spacing: .13em; }
+.syllabus-hero h1 { margin: 0 0 18px; color: white; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.15; }
+.syllabus-hero span { display: inline-block; padding: 7px 13px; border: 1px solid #ffffff40; border-radius: 8px; background: #ffffff20; font-weight: 700; }
+.syllabus-section { margin-top: 24px; padding: clamp(20px, 3vw, 34px); border: 1px solid #e4ded4; border-radius: 18px; background: white; }
+.syllabus-section h2 { margin: 0 0 20px; color: #173a5c; font-size: clamp(23px, 2.4vw, 32px); }
+.syllabus-entries { display: grid; gap: 14px; }
+.syllabus-entry { padding: 20px 24px; border: 1px solid #dce4eb; border-left: 4px solid #32817b; border-radius: 12px; background: #f8fafb; }
+.syllabus-entry h3 { margin: 0 0 9px; color: #173a5c; font-size: 22px; line-height: 1.35; }
+.syllabus-entry-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.syllabus-entry-heading span { padding: 5px 10px; border-radius: 8px; color: #155b62; background: #e1f0ed; font-size: 15px; font-weight: 700; }
+.syllabus-entry p { margin: 0; color: #40556b; font-size: 18px; line-height: 1.65; white-space: pre-line; }
+.syllabus-empty, .syllabus-error { margin-top: 24px; padding: 18px; border: 1px dashed #cbd7e2; border-radius: 10px; }
+.syllabus-error { color: #a12b23; }
+@media (max-width: 580px) {
+  .syllabus-page { width: calc(100% - 28px); margin-top: 20px; }
+  .syllabus-entry { padding: 16px; }
+}

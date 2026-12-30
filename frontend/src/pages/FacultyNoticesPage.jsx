@@ -186,7 +186,7 @@ function FacultyNoticesPage() {
             <img src={pictLogo} alt="PICT logo" />
           </span>
           <span className="faculty-notices-brand-copy">
-            <strong>PICT</strong>
+            <strong className="portal-college-name">Pune Institute of Computer Technology</strong>
             <span>AI &amp; DS Department Portal</span>
           </span>
         </Link>
@@ -295,7 +295,7 @@ function FacultyNoticesPage() {
                     </span>
                   </div>
 
-                  <p className="faculty-notice-description">
+                  <p className="faculty-notice-description content-description">
                     {notice.description}
                   </p>
 
