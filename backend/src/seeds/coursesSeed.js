@@ -1,8 +1,8 @@
-require("dotenv").config();
+import "dotenv/config";
 
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const Course = require("../models/Course");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import Course from "../models/Course.js";
 
 const courses = [
   { code: "2646PC11", name: "Natural Language Processing", displayAbbr: "NLP", category: "CORE", isLab: false, isActive: true, track: "ALL" },

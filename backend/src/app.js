@@ -1,14 +1,14 @@
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-const mongoose = require("mongoose");
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import mongoose from "mongoose";
 
-const studentRoutes = require("./routes/studentRoutes.js");
-const submissionRoutes = require("./routes/submissionRoutes");
-const facultyRoutes = require("./routes/facultyRoutes");
-const leaveRequestRoutes = require("./routes/leaveRequestRoutes");
-const authRoutes = require("./routes/authRoutes");
-const studyMaterialRoutes = require("./routes/studyMaterialRoutes");
+import studentRoutes from "./routes/studentRoutes.js";
+import submissionRoutes from "./routes/submissionRoutes.js";
+import facultyRoutes from "./routes/facultyRoutes.js";
+import leaveRequestRoutes from "./routes/leaveRequestRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import studyMaterialRoutes from "./routes/studyMaterialRoutes.js";
 
 console.log(process.env.CLIENT_URL)
 
@@ -57,7 +57,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-module.exports = app;
+export default app;
 
 
 

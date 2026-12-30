@@ -1,11 +1,14 @@
-const express = require("express");
-const uploadProofFiles = require("../middleware/leaveProofUpload");
-const {
+import express from "express";
+import mongoose from "mongoose";
+import LeaveRequest from "../models/LeaveRequest.js";
+import { buildLeaveRequestPdf } from "../services/leaveRequestPdf.js";
+import uploadProofFiles from "../middleware/leaveProofUpload.js";
+import {
   requireAuth,
   requireRole
-} = require("../middleware/authMiddleware");
+} from "../middleware/authMiddleware.js";
 
-const {
+import {
   createLeaveRequest,
   getStudentLeaveRequests,
   updateLeaveRequest,
@@ -15,7 +18,7 @@ const {
   getPendingLeaveRequests,
   reviewLeaveRequest,
   downloadLeaveProof
-} = require("../controllers/leaveRequestController");
+} from "../controllers/leaveRequestController.js";
 
 const router = express.Router();
 
@@ -84,5 +87,39 @@ router.get(
   downloadLeaveProof
 );
 
+router.get("/leave-requests/:id/pdf", requireAuth, async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(400);
 
-module.exports = router;
+    const request = await LeaveRequest.findById(req.params.id);
+    if (!request) return res.sendStatus(404);
+
+    const allowed = [request.student, request.assignedFaculty]
+      .some((id) => String(id) === String(req.user.id));
+    if (!allowed) return res.sendStatus(403);
+
+    await request.populate(["student", "assignedFaculty"]);
+
+    const pdf = await buildLeaveRequestPdf({
+      request,
+      student: request.student,
+      faculty: request.assignedFaculty,
+      proofFiles: request.proofFiles
+    });
+    const fileName = `leave-request-${request._id}.pdf`;
+
+    await LeaveRequest.updateOne(
+      { _id: request._id },
+      { requestPdf: { data: pdf, contentType: "application/pdf", fileName } }
+    );
+
+    res.type("application/pdf");
+    res.attachment(fileName);
+    res.send(pdf);
+  } catch (error) {
+    next(error);
+  }
+});
+
+
+export default router;

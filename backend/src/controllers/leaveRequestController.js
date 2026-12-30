@@ -1,8 +1,9 @@
-const mongoose = require("mongoose");
-const fs = require("fs/promises");
-const Student = require("../models/student");
-const Faculty = require("../models/Faculty");
-const LeaveRequest = require("../models/LeaveRequest");
+import mongoose from "mongoose";
+import fs from "fs/promises";
+import Student from "../models/student.js";
+import Faculty from "../models/Faculty.js";
+import LeaveRequest from "../models/LeaveRequest.js";
+import { buildLeaveRequestPdf } from "../services/leaveRequestPdf.js";
 
 async function findRequestStudent(req, res) {
   const student = await Student.findOne({
@@ -29,6 +30,7 @@ async function findRequestStudent(req, res) {
 }
 
 // Create leave request
+// Keep your existing imports (mongoose, fs/promises, Faculty, LeaveRequest, findRequestStudent).
 async function createLeaveRequest(req, res, next) {
   const uploads = Array.isArray(req.files) ? req.files : [];
   let saved = false;
@@ -40,22 +42,12 @@ async function createLeaveRequest(req, res, next) {
     if (!student) return;
 
     if (!mongoose.isValidObjectId(facultyId)) {
-      return res.status(400).json({
-        success: false,
-        message: "A valid faculty ID is required"
-      });
+      return res.status(400).json({ success: false, message: "A valid faculty ID is required" });
     }
 
-    const faculty = await Faculty.findOne({
-      _id: facultyId,
-      isActive: true
-    });
-
+    const faculty = await Faculty.findOne({ _id: facultyId, isActive: true });
     if (!faculty) {
-      return res.status(404).json({
-        success: false,
-        message: "Active faculty member not found"
-      });
+      return res.status(404).json({ success: false, message: "Active faculty member not found" });
     }
 
     const proofFiles = uploads.map((file) => ({
@@ -65,7 +57,8 @@ async function createLeaveRequest(req, res, next) {
       fileSize: file.size
     }));
 
-    const request = await LeaveRequest.create({
+    // Build the document first so we have an _id and validated data for the PDF.
+    const request = new LeaveRequest({
       student: student._id,
       assignedFaculty: faculty._id,
       startDate,
@@ -74,14 +67,22 @@ async function createLeaveRequest(req, res, next) {
       proofFiles,
       status: "PENDING"
     });
+    await request.validate();
 
+    const pdf = await buildLeaveRequestPdf({ request, student, faculty, proofFiles });
+    request.requestPdf = {
+      data: pdf,
+      contentType: "application/pdf",
+      fileName: `leave-request-${request._id}.pdf`
+    };
+
+    await request.save(); // request and PDF are saved in one write
     saved = true;
 
-    return res.status(201).json({
-      success: true,
-      message: "Leave request sent to faculty",
-      data: request
-    });
+    const data = request.toObject();
+    delete data.requestPdf; // don't send the binary back in JSON
+
+    return res.status(201).json({ success: true, message: "Leave request sent to faculty", data });
   } catch (error) {
     next(error);
   } finally {
@@ -501,7 +502,7 @@ async function downloadLeaveProof(req, res, next) {
   }
 }
 
-module.exports = {
+export {
   createLeaveRequest,
   getStudentLeaveRequests,
   updateLeaveRequest,

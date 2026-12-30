@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: "Write a PHP script that accepts form input and stores the data in a MySQL database."

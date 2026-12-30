@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     title: "Experiment 1",
     description: "Load an image using Python and display it. Convert the image to grayscale and analyze pixel intensity values."

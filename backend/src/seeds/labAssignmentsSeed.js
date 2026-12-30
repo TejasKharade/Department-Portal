@@ -1,15 +1,15 @@
-require("dotenv").config();
+import "dotenv/config";
 
-const mongoose = require("mongoose");
-const connectDB = require("../config/db");
-const LabAssignment = require("../models/LabAssignment");
+import mongoose from "mongoose";
+import connectDB from "../config/db.js";
+import LabAssignment from "../models/LabAssignment.js";
 
 // Import lab experiment data
-const fdeLab = require("./labData/fdeLab");
-const bdfLab = require("./labData/bdfLab");
-const irtLab = require("./labData/irtLab");
-const visionLab = require("./labData/visionLab");
-const nlpLab = require("./labData/nlpLab");
+import fdeLab from "./labData/fdeLab.js";
+import bdfLab from "./labData/bdfLab.js";
+import irtLab from "./labData/irtLab.js";
+import visionLab from "./labData/visionLab.js";
+import nlpLab from "./labData/nlpLab.js";
 
 // Lab metadata
 const labs = [

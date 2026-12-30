@@ -1,10 +1,10 @@
-require("dotenv").config();
+import "dotenv/config";
 
-const bcrypt = require("bcryptjs");
-const mongoose = require("mongoose");
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
 
-const connectDB = require("../config/db");
-const Faculty = require("../models/Faculty");
+import connectDB from "../config/db.js";
+import Faculty from "../models/Faculty.js";
 
 const faculty = [
   {

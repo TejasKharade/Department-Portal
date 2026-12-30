@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const proofFileSchema = new mongoose.Schema({
   fileName: {
@@ -86,12 +86,20 @@ const leaveRequestSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Faculty",
       required: true
+    },
+    requestPdf: {
+      type: {
+        data: Buffer,
+        contentType: String,
+        fileName: String
+      },
+      select: false // keeps the binary out of list queries
     }
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model(
+export default mongoose.model(
   "LeaveRequest",
   leaveRequestSchema
 );
