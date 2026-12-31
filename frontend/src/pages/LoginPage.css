@@ -64,8 +64,8 @@
 
 .portal-logo-frame {
   display: grid;
-  width: clamp(110px, 8.5vw, 180px);
-  height: clamp(110px, 8.5vw, 180px);
+  width: 148px;
+  height: 148px;
   flex: 0 0 auto;
   place-items: center;
   overflow: hidden;
@@ -84,21 +84,21 @@
 
 .portal-brand-copy {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .portal-brand-copy strong {
   color: #fff;
-  font-size: clamp(24px, 2vw, 38px);
+  font-size: 28px;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
 
 .portal-brand-copy > span {
-  max-width: 420px;
+  max-width: 290px;
   color: #c7d2df;
-  font-size: clamp(17px, 1.25vw, 24px);
+  font-size: 18px;
   line-height: 1.5;
 }
 
@@ -107,43 +107,43 @@
   color: #f2f7fc;
   background: transparent;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(22px, 2vw, 36px);
+  font-size: clamp(19px, 1.8vw, 25px);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.22;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
 .brand-copy {
   position: relative;
   z-index: 1;
-  width: min(100%, 960px);
+  width: min(100%, 570px);
   margin: auto 0;
-  padding: 48px 0;
+  padding: 60px 0;
 }
 
 .department-label {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   color: #e2af6a;
-  font-size: clamp(19px, 1.6vw, 30px);
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
 
 .department-name {
-  max-width: 920px;
-  margin: 0 0 42px;
+  max-width: 530px;
+  margin: 0 0 38px;
   color: #fff;
-  font-size: clamp(2.4rem, 3.8vw, 4.4rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 650;
   letter-spacing: -0.035em;
-  line-height: 1.15;
+  line-height: 1.24;
 }
 
 .brand-kicker,
 .form-kicker {
-  margin: 0 0 16px;
-  font-size: clamp(13px, 1vw, 18px);
+  margin: 0 0 15px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.17em;
 }
@@ -153,36 +153,36 @@
 }
 
 .brand-copy h1 {
-  max-width: 900px;
-  margin: 0 0 22px;
+  max-width: 500px;
+  margin: 0 0 16px;
   color: #fff;
-  font-size: clamp(3.2rem, 5.8vw, 6.4rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(2.45rem, 5vw, 4.3rem);
+  letter-spacing: -0.06em;
   line-height: 1.02;
 }
 
 .brand-copy > p:last-of-type {
-  max-width: 780px;
+  max-width: 460px;
   margin: 0;
   color: #cad6e0;
-  font-size: clamp(19px, 1.55vw, 28px);
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .brand-feature-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 38px;
+  gap: 9px;
+  margin-top: 28px;
 }
 
 .brand-feature-list span {
-  padding: 13px 22px;
+  padding: 9px 12px;
   border: 1px solid rgb(255 255 255 / 15%);
   border-radius: 999px;
   color: #e0e8ef;
   background: rgb(255 255 255 / 5%);
-  font-size: clamp(15px, 1.1vw, 20px);
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -217,51 +217,51 @@
 }
 
 .login-form-wrap {
-  width: min(100%, 840px);
+  width: min(100%, 620px);
   margin: auto;
-  padding: clamp(44px, 4.8vw, 76px);
+  padding: clamp(36px, 4vw, 52px);
   border: 1px solid #e9e4db;
-  border-radius: 22px;
+  border-radius: 18px;
   background: #fff;
   box-shadow: 0 22px 60px rgb(26 40 55 / 8%);
 }
 
 .form-kicker {
-  margin-bottom: 14px;
+  margin-bottom: 11px;
   color: #a87537;
   font-weight: 800;
 }
 
 .login-form-wrap h2 {
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   color: #132b45;
-  font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
   letter-spacing: -0.05em;
 }
 
 .form-intro {
   margin: 0;
   color: #6f7782;
-  font-size: clamp(17px, 1.3vw, 23px);
+  font-size: 16px;
   line-height: 1.6;
 }
 
 .role-picker {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 32px 0 28px;
-  padding: 7px;
+  gap: 6px;
+  margin: 26px 0 22px;
+  padding: 5px;
   border: 1px solid #ece8e0;
-  border-radius: 14px;
+  border-radius: 11px;
   background: #f6f4ef;
 }
 
 .role-option {
-  padding: 15px 20px;
-  border-radius: 9px;
+  padding: 11px 16px;
+  border-radius: 7px;
   color: #737c88;
-  font-size: clamp(16px, 1.2vw, 21px);
+  font-size: 15px;
   font-weight: 700;
   text-align: center;
   transition: color 140ms ease, background 140ms ease, box-shadow 140ms ease;
@@ -285,23 +285,23 @@
 }
 
 .login-form label {
-  margin-top: 12px;
+  margin-top: 9px;
   color: #29394d;
-  font-size: clamp(15px, 1.1vw, 20px);
+  font-size: 14px;
   font-weight: 700;
 }
 
 .login-form input {
   width: 100%;
-  min-height: clamp(58px, 4.2vw, 72px);
-  padding: 0 20px;
+  min-height: 54px;
+  padding: 0 15px;
   border: 1px solid #dedfdc;
-  border-radius: 10px;
+  border-radius: 8px;
   outline: none;
   color: #172033;
   background: #fff;
   font: inherit;
-  font-size: clamp(16px, 1.15vw, 21px);
+  font-size: 15px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -326,16 +326,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: clamp(58px, 4.2vw, 72px);
-  margin-top: 24px;
-  padding: 0 24px;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #fff;
   background: #153b5b;
   cursor: pointer;
   font: inherit;
-  font-size: clamp(16px, 1.15vw, 21px);
+  font-size: 15px;
   font-weight: 750;
   transition: background 150ms ease, transform 150ms ease;
 }
@@ -383,17 +383,17 @@
 }
 
 .login-help {
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   color: #7a8189;
-  font-size: clamp(14px, 0.95vw, 17px);
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .login-copyright {
-  width: min(100%, 840px);
+  width: min(100%, 620px);
   margin: 26px auto 0;
   color: #92969b;
-  font-size: clamp(13px, 0.9vw, 16px);
+  font-size: 12px;
   letter-spacing: 0.03em;
   text-align: center;
 }

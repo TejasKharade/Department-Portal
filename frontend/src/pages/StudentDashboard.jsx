@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import pictLogo from "../assets/pict-logo.png";
 import "./StudentDashboard.css";
@@ -53,50 +51,6 @@ const studentSections = [
 function StudentDashboard() {
   const { user, logout, isLoading } = useAuth();
   const navigate = useNavigate();
-  const [badges, setBadges] = useState({});
-
-  useEffect(() => {
-    if (!user?.prn) return undefined;
-    let active = true;
-    const prn = encodeURIComponent(user.prn);
-
-    Promise.allSettled([
-      apiRequest(`/students/${prn}/notices`),
-      apiRequest(`/students/${prn}/lab-assignments`),
-      apiRequest(`/students/${prn}/leave-requests`),
-      apiRequest(`/students/${prn}/achievements`),
-    ]).then(([noticesRes, labsRes, leaveRes, achRes]) => {
-      if (!active) return;
-      const next = {};
-      if (noticesRes.status === "fulfilled") {
-        const count = noticesRes.value?.count ?? noticesRes.value?.data?.length ?? 0;
-        next["/student/notices"] = { text: `${count} active`, tone: "calm" };
-      }
-      if (labsRes.status === "fulfilled") {
-        const count = labsRes.value?.count ?? labsRes.value?.data?.length ?? 0;
-        next["/student/lab-assignments"] = {
-          text: `${count} posted`,
-          tone: count > 0 ? "alert" : "calm",
-        };
-      }
-      if (leaveRes.status === "fulfilled") {
-        const pending = (leaveRes.value?.data || []).filter((r) => r.status === "PENDING").length;
-        if (pending > 0) {
-          next["/student/leave-requests"] = { text: `${pending} pending`, tone: "alert" };
-        }
-      }
-      if (achRes.status === "fulfilled") {
-        const count = achRes.value?.data?.length ?? 0;
-        next["/student/achievements"] = {
-          text: `${count} saved`,
-          tone: "calm",
-        };
-      }
-      setBadges(next);
-    });
-
-    return () => { active = false; };
-  }, [user?.prn]);
 
   async function handleLogout() {
     try {
@@ -166,33 +120,25 @@ function StudentDashboard() {
       </section>
 
       <section className="student-sections" aria-label="Student portal sections">
-        {studentSections.map((section) => {
-          const badge = badges[section.path];
-          return (
-            <Link
-              className="student-section-card"
-              key={section.path}
-              to={section.path}
-            >
-              <span className="section-card-topline">
-                <span className="section-card-number">{section.number}</span>
-                <span className="section-card-label">{section.label}</span>
-              </span>
-              <span className="section-card-title">{section.title}</span>
-              <span className="section-card-description content-description">
-                {section.description}
-              </span>
-              {badge && (
-                <span className={`section-card-badge section-card-badge--${badge.tone}`}>
-                  {badge.text}
-                </span>
-              )}
-              <span className="section-card-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          );
-        })}
+        {studentSections.map((section) => (
+          <Link
+            className="student-section-card"
+            key={section.path}
+            to={section.path}
+          >
+            <span className="section-card-topline">
+              <span className="section-card-number">{section.number}</span>
+              <span className="section-card-label">{section.label}</span>
+            </span>
+            <span className="section-card-title">{section.title}</span>
+            <span className="section-card-description content-description">
+              {section.description}
+            </span>
+            <span className="section-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        ))}
       </section>
     </main>
   );

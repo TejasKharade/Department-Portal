@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import pictLogo from "../assets/pict-logo.png";
 import "./FacultyDashboard.css";
@@ -46,36 +44,6 @@ const facultySections = [
 function FacultyDashboard() {
   const { user, logout, isLoading } = useAuth();
   const navigate = useNavigate();
-  const [badges, setBadges] = useState({});
-
-  useEffect(() => {
-    if (!user?.facultyId) return undefined;
-    let active = true;
-
-    Promise.allSettled([
-      apiRequest("/faculty/leave-requests/pending"),
-      apiRequest("/faculty/achievements"),
-    ]).then(([leaveRes, achRes]) => {
-      if (!active) return;
-      const next = {};
-      if (leaveRes.status === "fulfilled") {
-        const pendingCount = leaveRes.value?.count ?? leaveRes.value?.data?.length ?? 0;
-        next["/faculty/leave-requests"] = pendingCount > 0
-          ? { text: `${pendingCount} pending`, tone: "alert" }
-          : { text: "All caught up", tone: "calm" };
-      }
-      if (achRes.status === "fulfilled") {
-        const total = Object.values(achRes.value?.counts || {}).reduce((sum, n) => sum + Number(n || 0), 0);
-        next["/faculty/achievements"] = {
-          text: `${total} record${total === 1 ? "" : "s"}`,
-          tone: "calm",
-        };
-      }
-      setBadges(next);
-    });
-
-    return () => { active = false; };
-  }, [user?.facultyId]);
 
   async function handleLogout() {
     try {
@@ -141,31 +109,23 @@ function FacultyDashboard() {
       </section>
 
       <section className="faculty-sections" aria-label="Faculty portal sections">
-        {facultySections.map((section) => {
-          const badge = badges[section.path];
-          return (
-            <Link
-              className="faculty-section-card"
-              key={section.path}
-              to={section.path}
-            >
-              <span className="faculty-card-topline">
-                <span className="faculty-card-number">{section.number}</span>
-                <span className="faculty-card-label">{section.label}</span>
-              </span>
-              <span className="faculty-card-title">{section.title}</span>
-              <span className="faculty-card-description content-description">
-                {section.description}
-              </span>
-              {badge && (
-                <span className={`faculty-card-badge faculty-card-badge--${badge.tone}`}>
-                  {badge.text}
-                </span>
-              )}
-              <span className="faculty-card-arrow" aria-hidden="true">→</span>
-            </Link>
-          );
-        })}
+        {facultySections.map((section) => (
+          <Link
+            className="faculty-section-card"
+            key={section.path}
+            to={section.path}
+          >
+            <span className="faculty-card-topline">
+              <span className="faculty-card-number">{section.number}</span>
+              <span className="faculty-card-label">{section.label}</span>
+            </span>
+            <span className="faculty-card-title">{section.title}</span>
+            <span className="faculty-card-description content-description">
+              {section.description}
+            </span>
+            <span className="faculty-card-arrow" aria-hidden="true">→</span>
+          </Link>
+        ))}
       </section>
     </main>
   );
