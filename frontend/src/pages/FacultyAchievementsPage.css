@@ -1,9 +1,4 @@
 .faculty-achievements { max-width: 1320px; width: min(100% - 48px, 1320px); }
-.faculty-ach-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-.faculty-ach-brand img { width: 58px; height: 58px; object-fit: contain; }
-.faculty-ach-brand div { display: grid; gap: 3px; color: #173a5c; }
-.faculty-ach-brand strong { font-size: clamp(18px, 2vw, 26px); }
-.faculty-ach-brand span { font-size: 15px; font-weight: 650; }
 .faculty-ach-count, .faculty-ach-note { color: #65758a; font-size: 15px; }
 .faculty-ach-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
 .faculty-ach-filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 14px 0 20px; }
