@@ -15,6 +15,7 @@ import FacultyNoticesPage from "./pages/FacultyNoticesPage.jsx";
 import FacultyStudyMaterialsPage from "./pages/FacultyStudyMaterialsPage.jsx";
 import FacultyLabAssignmentsPage from "./pages/FacultyLabAssignmentsPage.jsx";
 import FacultyAssignmentSubmissionsPage from "./pages/FacultyAssignmentSubmissionsPage.jsx";
+import ThemeToggle from "./Components/ThemeToggle.jsx";
 
 function PagePlaceholder({ title, role }) {
   const { user, logout } = useAuth();
@@ -66,6 +67,8 @@ function FacultySectionPlaceholder({ title }) {
 
 function App() {
   return (
+    <>
+    <ThemeToggle />
     <Routes>
       <Route path="/" element={<Navigate to="/login/student" replace />} />
       <Route
@@ -131,6 +134,7 @@ function App() {
  
       <Route path="*" element={<PagePlaceholder title="Page not found" />} />
     </Routes>
+    </>
   );
 }
 

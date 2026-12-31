@@ -1,0 +1,42 @@
+.theme-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #b5d5d2;
+  border-radius: 24px;
+  color: #155d63;
+  background: #edf7f5;
+  box-shadow: 0 4px 16px rgb(16 46 80 / 15%);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle:focus-visible { outline: 3px solid #39847f; outline-offset: 3px; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e2eaf4;
+  background: #101923;
+}
+
+:root[data-theme="dark"] body { background: #101923; }
+:root[data-theme="dark"] .theme-toggle {
+  border-color: #41636c;
+  color: #a6e4dc;
+  background: #243b43;
+}
+
+/* Keep the original logo artwork on its white backing. */
+:root[data-theme="dark"] [class$="brand-logo"],
+:root[data-theme="dark"] .portal-logo-frame {
+  background: #fff !important;
+}

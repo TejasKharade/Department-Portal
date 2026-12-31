@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
+import LeaveProofPicker from "../Components/LeaveProofPicker";
 import LeavePdfDownload from "../Components/LeavePdfDownload";
 import UploadLimitDialog from "../Components/UploadLimitDialog";
 import { uploadLimitMessage } from "../uploadLimits";
@@ -54,14 +55,8 @@ function StudentLeaveRequestsPage() {
   const [removingProofFileId, setRemovingProofFileId] = useState("");
   const [proofError, setProofError] = useState("");
   const [limitMessage, setLimitMessage] = useState("");
-
-  function checkProofSelection(event, existingCount = 0) {
-    const limit = uploadLimitMessage(Array.from(event.currentTarget.files || []), "leave", existingCount);
-    if (limit) {
-      event.currentTarget.value = "";
-      setLimitMessage(limit);
-    }
-  }
+  const [proofFiles, setProofFiles] = useState([]);
+  const [additionalFiles, setAdditionalFiles] = useState({});
 
   const prn = user?.prn;
 
@@ -115,7 +110,7 @@ function StudentLeaveRequestsPage() {
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const limit = uploadLimitMessage(Array.from(form.elements.proofFiles.files), "leave");
+    const limit = uploadLimitMessage(proofFiles, "leave");
     if (limit) { setLimitMessage(limit); return; }
     setError("");
     setSuccess("");
@@ -123,6 +118,7 @@ function StudentLeaveRequestsPage() {
 
     try {
       const formData = new FormData(form);
+      proofFiles.forEach((file) => formData.append("proofFiles", file));
 
       const result = await apiRequest(
         `/students/${encodeURIComponent(prn)}/leave-requests`,
@@ -141,6 +137,7 @@ function StudentLeaveRequestsPage() {
       setEndDate("");
       setReason("");
       setFacultyId("");
+      setProofFiles([]);
       form.reset();
     } catch (requestError) {
       if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
@@ -218,9 +215,12 @@ function StudentLeaveRequestsPage() {
     event.preventDefault();
     const form = event.currentTarget;
     const existingCount = requests.find((request) => request._id === requestId)?.proofFiles?.length || 0;
-    const limit = uploadLimitMessage(Array.from(form.elements.proofFiles.files), "leave", existingCount);
+    const selected = additionalFiles[requestId] || [];
+    if (!selected.length) return;
+    const limit = uploadLimitMessage(selected, "leave", existingCount);
     if (limit) { setLimitMessage(limit); return; }
-    const formData = new FormData(form);
+    const formData = new FormData();
+    selected.forEach((file) => formData.append("proofFiles", file));
 
     setError("");
     setSuccess("");
@@ -242,6 +242,7 @@ function StudentLeaveRequestsPage() {
         )
       );
       setSuccess("Proof files added to your pending request.");
+      setAdditionalFiles((current) => ({ ...current, [requestId]: [] }));
       form.reset();
     } catch (requestError) {
       if (requestError.code === "UPLOAD_LIMIT_EXCEEDED") setLimitMessage(requestError.message);
@@ -424,10 +425,8 @@ function StudentLeaveRequestsPage() {
             />
           </label>
 
-          <label>
-            Supporting files <span className="leave-optional">(optional)</span>
-            <input name="proofFiles" type="file" multiple onChange={(event) => checkProofSelection(event)} />
-          </label>
+          <LeaveProofPicker files={proofFiles} onChange={setProofFiles}
+            onLimit={setLimitMessage} disabled={isSubmitting} />
 
           {error && <p className="leave-error" role="alert">{error}</p>}
           {success && <p className="leave-success" role="status">{success}</p>}
@@ -542,19 +541,16 @@ function StudentLeaveRequestsPage() {
                           handleAddProofFiles(event, request._id)
                         }
                       >
-                        <label>
-                          Add files
-                          <input
-                            type="file"
-                            name="proofFiles"
-                            multiple
-                            onChange={(event) => checkProofSelection(event, request.proofFiles?.length || 0)}
-                            required
-                          />
-                        </label>
+                        <LeaveProofPicker
+                          files={additionalFiles[request._id] || []}
+                          onChange={(files) => setAdditionalFiles((current) => ({ ...current, [request._id]: files }))}
+                          onLimit={setLimitMessage}
+                          existingCount={request.proofFiles?.length || 0}
+                          disabled={addingProofRequestId === request._id}
+                        />
                         <button
                           type="submit"
-                          disabled={addingProofRequestId === request._id}
+                          disabled={addingProofRequestId === request._id || !additionalFiles[request._id]?.length}
                         >
                           {addingProofRequestId === request._id
                             ? "Uploading…"

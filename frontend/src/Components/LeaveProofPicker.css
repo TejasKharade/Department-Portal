@@ -1,0 +1,25 @@
+.leave-proof-picker { display: grid; gap: 10px; }
+.leave-proof-picker label { display: grid; gap: 8px; }
+.leave-proof-picker label span { font-size: 14px; font-weight: 500; }
+.leave-proof-picker ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.leave-proof-picker li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid #e6dfd4;
+  border-radius: 8px;
+  background: #fff;
+}
+.leave-proof-picker li span { overflow-wrap: anywhere; font-size: 15px; }
+.leave-proof-picker li button {
+  padding: 6px 10px;
+  border: 1px solid #efd0cd;
+  border-radius: 7px;
+  color: #9e3028;
+  background: #fff7f6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
