@@ -18,6 +18,7 @@ function setAuthCookie(res, token) {
   });
 }
 
+
 function createLoginToken(accountId, role) {
   const secret = process.env.JWT_SECRET;
 
@@ -50,6 +51,15 @@ async function studentLogin(req, res, next) {
     const student = await Student.findOne({
       prn: prn.trim().toUpperCase()
     }).select("+passwordHash");
+
+    console.log("Received PRN:", prn.trim().toUpperCase());
+    console.log("Student found:", !!student);
+
+    if (student) {
+      console.log("Stored PRN:", student.prn);
+      console.log("Password hash exists:", !!student.passwordHash);
+      console.log("Hash type:", typeof student.passwordHash);
+    }
 
     if (!student || !student.passwordHash) {
       return res.status(401).json({
@@ -159,8 +169,8 @@ async function getCurrentUser(req, res, next) {
           role: "student",
           prn: student.prn,
           rollNo: student.rollNo,
-            assignedTrack: student.assignedTrack,
-            assignedMdmCourseCode: student.assignedMdmCourseCode || null,
+          assignedTrack: student.assignedTrack,
+          assignedMdmCourseCode: student.assignedMdmCourseCode || null,
         },
       });
     }
