@@ -1,0 +1,13 @@
+.portal-page-brand { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; padding: 0 2px 18px; border-bottom: 1px solid #e8e1d7; }
+.portal-page-brand-link { display: inline-flex; align-items: center; gap: 15px; color: #102e50; text-decoration: none; }
+.portal-page-brand-link:hover { text-decoration: none; }
+.portal-page-brand-logo { display: grid; width: 62px; height: 62px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid #e6dfd4; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgb(26 49 78 / 9%); }
+.portal-page-brand-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portal-page-brand-copy { display: grid; gap: 3px; }
+.portal-page-brand-copy strong { color: #102e50; font-size: 22px; font-weight: 900; letter-spacing: .08em; }
+.portal-page-brand-copy > span { color: #76562f; font-size: 15px; font-weight: 700; }
+.portal-page-brand-context { color: #9a805d; font-size: 13px; font-weight: 800; letter-spacing: .13em; }
+@media (max-width: 680px) {
+  .portal-page-brand { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .portal-page-brand-context { margin-left: 77px; font-size: 10px; }
+}

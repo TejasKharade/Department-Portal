@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { API_BASE_URL, apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
 import FilePreviewActions from "../Components/FilePreviewActions";
-import pictLogo from "../assets/pict-logo.png";
+import PortalPageBrand from "../Components/PortalPageBrand";
 import "./StudentAchievementsPage.css";
 import "./FacultyAchievementsPage.css";
 
@@ -69,10 +69,7 @@ export default function FacultyAchievementsPage() {
 
   return (
     <main className="ach-page faculty-achievements">
-      <header className="faculty-ach-brand">
-        <img src={pictLogo} alt="PICT logo" />
-        <div><strong>Pune Institute of Computer Technology</strong><span>AI &amp; DS Department Portal</span></div>
-      </header>
+      <PortalPageBrand role="faculty" />
       <Link className="ach-back-link" to="/faculty">← Faculty dashboard</Link>
       <header className="ach-heading">
         <p className="ach-kicker">Student records</p>
