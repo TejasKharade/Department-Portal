@@ -57,6 +57,8 @@ function StudentLeaveRequestsPage() {
   const [limitMessage, setLimitMessage] = useState("");
   const [proofFiles, setProofFiles] = useState([]);
   const [additionalFiles, setAdditionalFiles] = useState({});
+  const [downloadingPdfId, setDownloadingPdfId] = useState("");
+  const [pdfError, setPdfError] = useState({ id: "", message: "" });
 
   const prn = user?.prn;
 
@@ -288,6 +290,35 @@ function StudentLeaveRequestsPage() {
       setProofError(requestError.message || "Could not download this file.");
     } finally {
       setDownloadingProofFileId("");
+    }
+  }
+  async function handleDownloadPdf(requestId) {
+    setPdfError({ id: "", message: "" });
+    setDownloadingPdfId(requestId);
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/leave-requests/${requestId}/pdf`,
+        { credentials: "include" }
+      );
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(result?.message || "Could not download the PDF.");
+      }
+
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `leave-request-${requestId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (requestError) {
+      setPdfError({ id: requestId, message: requestError.message });
+    } finally {
+      setDownloadingPdfId("");
     }
   }
 
@@ -559,6 +590,19 @@ function StudentLeaveRequestsPage() {
                       </form>
                     )}
                   </section>
+
+                  <div className="leave-request-actions">
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadPdf(request._id)}
+                      disabled={downloadingPdfId === request._id}
+                    >
+                      {downloadingPdfId === request._id ? "Preparing PDF…" : "Download application (PDF)"}
+                    </button>
+                  </div>
+                  {pdfError.id === request._id && (
+                    <p className="leave-error" role="alert">{pdfError.message}</p>
+                  )}
 
                   {request.reviewRemarks && (
                     <p className="leave-remarks">
