@@ -489,30 +489,6 @@
   letter-spacing: -0.01em;
 }
 
-.ach-status {
-  flex: 0 0 auto;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.ach-status--pending {
-  color: #8a6212;
-  background: #fff5d9;
-}
-
-.ach-status--verified {
-  color: #176c49;
-  background: #e7f7ef;
-}
-
-.ach-status--rejected {
-  color: #9e3028;
-  background: #fff0ee;
-}
-
 .ach-details {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -540,16 +516,6 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-}
-
-.ach-remarks {
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border-radius: 9px;
-  color: #53647a;
-  background: #f8f6f1;
-  font-size: 14px;
-  line-height: 1.55;
 }
 
 .ach-files {
@@ -602,10 +568,42 @@
 
 .ach-card-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: flex-end;
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid #f0f2f5;
+}
+
+.ach-card-meta {
+  margin: 4px 0;
+  color: #65758a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ach-edit {
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid #b9d8d8;
+  border-radius: 8px;
+  color: #155963;
+  background: #edf7f5;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ach-existing-files {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ach-existing-files h3,
+.ach-existing-files p {
+  margin: 0;
 }
 
 .ach-delete {

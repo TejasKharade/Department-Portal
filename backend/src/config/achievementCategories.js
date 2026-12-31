@@ -5,7 +5,13 @@ const f = (key, label, type = "text", extra = {}) => ({
 const pick = (key, label, options, extra) => f(key, label, "select", { options: options.split("|"), ...extra });
 const file = (key, label, max = 1, extra = {}) => f(key, label, "file", { max, ...extra });
 
-const academicYear = pick("academicYear", "Academic year", "2024-2025|2025-2026|2026-2027");
+const now = new Date();
+const currentAcademicStart = now.getFullYear() - (now.getMonth() < 6 ? 1 : 0);
+const academicYears = Array.from(
+  { length: Math.max(currentAcademicStart + 6 - 2024, 1) },
+  (_, index) => `${2024 + index}-${2025 + index}`
+);
+const academicYear = f("academicYear", "Academic year", "select", { options: academicYears });
 const year = pick("year", "Year", "Second Year|Third Year|Fourth Year");
 const base = [academicYear, year];
 const contact = [f("mobile", "Mobile no.", "tel"), f("email", "Email ID", "email")];

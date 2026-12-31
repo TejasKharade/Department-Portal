@@ -50,6 +50,8 @@ const removeFiles = (paths) => Promise.all(paths.map((p) => unlink(p).catch(() =
 
 const toClient = (doc) => {
   const data = doc.toObject({ flattenMaps: true });
+  delete data.status;
+  delete data.reviewRemarks;
   // never expose server paths
   data.files = data.files.map(({ _id, field, fileName }) => ({ _id, field, fileName }));
   return data;
@@ -90,6 +92,54 @@ router.post("/:prn/achievements", ...ownStudent, receiveFiles, async (req, res, 
   }
 });
 
+router.patch("/:prn/achievements/:id", ...ownStudent, receiveFiles, async (req, res, next) => {
+  const uploaded = Object.values(req.files || {}).flat();
+  let keptUploads = new Set();
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(400);
+    const item = await Achievement.findOne({ _id: req.params.id, student: req.student._id });
+    if (!item) return res.status(404).json({ success: false, message: "Record not found." });
+
+    let keepIds;
+    try {
+      keepIds = JSON.parse(req.body.keepFileIds || "[]");
+    } catch {
+      return res.status(400).json({ success: false, message: "Invalid attachment selection." });
+    }
+    if (!Array.isArray(keepIds)) {
+      return res.status(400).json({ success: false, message: "Invalid attachment selection." });
+    }
+    const retained = item.files.filter((file) => keepIds.includes(String(file._id)));
+    const combined = {};
+    for (const file of retained) {
+      const ext = path.extname(file.filePath).toLowerCase();
+      const mimetype = Object.keys(ALLOWED).find((type) => ALLOWED[type] === ext) ||
+        (ext === ".jpeg" ? "image/jpeg" : "");
+      (combined[file.field] ||= []).push({
+        fieldname: file.field, originalname: file.fileName, path: file.filePath, mimetype, existing: file
+      });
+    }
+    for (const file of uploaded) (combined[file.fieldname] ||= []).push(file);
+    const { details, accepted, error } = validateSubmission(item.category, req.body, combined);
+    if (error) return res.status(400).json({ success: false, message: error });
+
+    const retainedPaths = new Set(accepted.filter((file) => file.existing).map((file) => file.path));
+    const removed = item.files.filter((file) => !retainedPaths.has(file.filePath));
+    item.details = details;
+    item.files = accepted.map((file) => file.existing || ({
+      field: file.fieldname, fileName: file.originalname, filePath: file.path
+    }));
+    await item.save();
+    keptUploads = new Set(accepted.filter((file) => !file.existing).map((file) => file.path));
+    await removeFiles(removed.map((file) => file.filePath));
+    res.json({ success: true, data: toClient(item) });
+  } catch (error) {
+    next(error);
+  } finally {
+    await removeFiles(uploaded.map((file) => file.path).filter((filePath) => !keptUploads.has(filePath)));
+  }
+});
+
 router.get("/:prn/achievements/:id/files/:fileId", ...ownStudent, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(400);
@@ -105,13 +155,11 @@ router.get("/:prn/achievements/:id/files/:fileId", ...ownStudent, async (req, re
 router.delete("/:prn/achievements/:id", ...ownStudent, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(400);
-    // Verified records are department data, so students cannot delete them.
     const item = await Achievement.findOneAndDelete({
       _id: req.params.id,
-      student: req.student._id,
-      status: { $ne: "VERIFIED" }
+      student: req.student._id
     });
-    if (!item) return res.status(404).json({ success: false, message: "Record not found or already verified." });
+    if (!item) return res.status(404).json({ success: false, message: "Record not found." });
     await removeFiles(item.files.map((f) => f.filePath));
     res.json({ success: true });
   } catch (error) {

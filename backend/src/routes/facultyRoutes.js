@@ -1,5 +1,10 @@
 import express from "express";
 import {
+  getFacultyAchievements,
+  downloadAchievementReport,
+  downloadAchievementFile
+} from "../controllers/facultyAchievementController.js";
+import {
   getFacultyAssignmentSubmissions,
   downloadFacultySubmissionFile
 } from "../controllers/submissionController.js";
@@ -28,6 +33,10 @@ import {
 } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+
+router.get("/achievements", requireAuth, requireRole("faculty"), getFacultyAchievements);
+router.get("/achievements/report", requireAuth, requireRole("faculty"), downloadAchievementReport);
+router.get("/achievements/:id/files/:fileId", requireAuth, requireRole("faculty"), downloadAchievementFile);
 
 router.get(
   "/available",

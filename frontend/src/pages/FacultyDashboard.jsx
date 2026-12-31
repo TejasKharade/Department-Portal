@@ -32,6 +32,13 @@ const facultySections = [
     path: "/faculty/lab-assignments",
     label: "PRACTICAL WORK",
   },
+  {
+    number: "05",
+    title: "Student achievements",
+    description: "Browse student records by category and download Excel reports.",
+    path: "/faculty/achievements",
+    label: "STUDENT RECORDS",
+  },
 ];
 
 function FacultyDashboard() {

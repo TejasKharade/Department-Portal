@@ -6,6 +6,8 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [connectionError, setConnectionError] = useState(false);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -17,9 +19,10 @@ export function AuthProvider({ children }) {
         if (isMounted) {
           setUser(result.user);
         }
-      } catch {
+      } catch (error) {
         if (isMounted) {
           setUser(null);
+          setConnectionError(error.code === "NETWORK_ERROR" || error.status >= 500);
         }
       } finally {
         if (isMounted) {
@@ -33,7 +36,13 @@ export function AuthProvider({ children }) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [restoreAttempt]);
+
+  function retryConnection() {
+    setConnectionError(false);
+    setIsLoading(true);
+    setRestoreAttempt((attempt) => attempt + 1);
+  }
 
   async function login(role, loginId, password) {
     const isStudent = role === "student";
@@ -65,7 +74,13 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ user, isLoading, login, logout }}>
-      {children}
+      {connectionError ? (
+        <main className="connection-error" role="alert">
+          <h1>Portal temporarily unavailable</h1>
+          <p>The server could not be reached. Your sign-in may still be active.</p>
+          <button type="button" onClick={retryConnection}>Retry connection</button>
+        </main>
+      ) : children}
     </AuthContext.Provider>
   );
 }

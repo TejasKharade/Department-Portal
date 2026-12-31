@@ -44,18 +44,6 @@ const achievementSchema = new mongoose.Schema(
     files: {
       type: [achievementFileSchema],
       default: []
-    },
-
-    status: {
-      type: String,
-      enum: ["PENDING", "VERIFIED", "REJECTED"],
-      default: "PENDING"
-    },
-
-    reviewRemarks: {
-      type: String,
-      trim: true,
-      default: ""
     }
   },
   { timestamps: true }
