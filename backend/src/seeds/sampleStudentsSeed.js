@@ -1,4 +1,4 @@
-require("dotenv").config();
+import "dotenv/config";
 
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";

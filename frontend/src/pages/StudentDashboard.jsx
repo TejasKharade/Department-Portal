@@ -39,6 +39,13 @@ const studentSections = [
     path: "/student/leave-requests",
     label: "STUDENT SERVICES",
   },
+  {
+    number: "06",
+    title: "Achievements",
+    description: "Add internships, publications, hackathons and more.",
+    path: "/student/achievements",
+    label: "STUDENT RECORD",
+  },
 ];
 
 function StudentDashboard() {

@@ -1,6 +1,6 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { getLabDeadline } = require("../src/utils/labDeadline");
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getLabDeadline } from "../src/utils/labDeadline.js";
 
 test("date-only and legacy deadlines include the full India day", () => {
   const expected = "2026-12-30T18:29:59.999Z";

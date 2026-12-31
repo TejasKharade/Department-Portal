@@ -1,8 +1,8 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const express = require("express");
-const multer = require("multer");
-const { uploadOptions, handleUploadLimits } = require("../src/middleware/uploadLimits");
+import test from "node:test";
+import assert from "node:assert/strict";
+import express from "express";
+import multer from "multer";
+import { uploadOptions, handleUploadLimits } from "../src/middleware/uploadLimits.js";
 
 test("upload size and count limits", async () => {
   const app = express();

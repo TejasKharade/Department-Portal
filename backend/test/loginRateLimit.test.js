@@ -1,12 +1,13 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { randomUUID, createHash } = require("node:crypto");
-const express = require("express");
-const mongoose = require("mongoose");
-require("dotenv").config();
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID, createHash } from "node:crypto";
+import dns from "node:dns";
+import express from "express";
+import mongoose from "mongoose";
+import "dotenv/config";
 
-const LoginLimit = require("../src/models/LoginLimit");
-const { loginRateLimit } = require("../src/middleware/loginRateLimit");
+import LoginLimit from "../src/models/LoginLimit.js";
+import { loginRateLimit } from "../src/middleware/loginRateLimit.js";
 
 test("login cooldown and successful reset", { skip: process.env.RUN_MONGO_TESTS !== "1" }, async () => {
   const id = `test-${randomUUID()}`;
@@ -16,7 +17,7 @@ test("login cooldown and successful reset", { skip: process.env.RUN_MONGO_TESTS 
     hash(`account:faculty:${id.toUpperCase()}`)];
   let server;
   try {
-    require("node:dns").setServers((process.env.MONGO_DNS_SERVERS || "1.1.1.1,8.8.8.8")
+    dns.setServers((process.env.MONGO_DNS_SERVERS || "1.1.1.1,8.8.8.8")
       .split(",").map((server) => server.trim()).filter(Boolean));
     await mongoose.connect(process.env.MONGO_URI);
     const app = express();

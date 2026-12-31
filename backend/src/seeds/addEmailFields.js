@@ -1,4 +1,4 @@
-require("dotenv").config();
+import "dotenv/config";
 import mongoose from "mongoose";
 import connectDB from "../config/db.js";
 import Student from "../models/student.js";

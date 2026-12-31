@@ -2,13 +2,14 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
-
 import studentRoutes from "./routes/studentRoutes.js";
 import submissionRoutes from "./routes/submissionRoutes.js";
 import facultyRoutes from "./routes/facultyRoutes.js";
 import leaveRequestRoutes from "./routes/leaveRequestRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import studyMaterialRoutes from "./routes/studyMaterialRoutes.js";
+import achievementRoutes from "./routes/achievementRoutes.js";
+
 
 console.log(process.env.CLIENT_URL)
 
@@ -26,7 +27,7 @@ app.use(cookieParser());
 
 app.get("/api/health", (req, res) => {
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
-
+  
   res.json({
     status: "ok",
     timestamp: new Date().toISOString(),
@@ -35,6 +36,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/students", studentRoutes);
+app.use("/api/students", achievementRoutes);
 app.use("/api/students", submissionRoutes);
 app.use("/api/faculty", facultyRoutes);
 app.use("/api", leaveRequestRoutes);

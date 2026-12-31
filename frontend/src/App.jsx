@@ -16,6 +16,8 @@ import FacultyStudyMaterialsPage from "./pages/FacultyStudyMaterialsPage.jsx";
 import FacultyLabAssignmentsPage from "./pages/FacultyLabAssignmentsPage.jsx";
 import FacultyAssignmentSubmissionsPage from "./pages/FacultyAssignmentSubmissionsPage.jsx";
 import ThemeToggle from "./Components/ThemeToggle.jsx";
+import StudentAchievementsPage from "./pages/StudentAchievementsPage.jsx";
+
 
 function PagePlaceholder({ title, role }) {
   const { user, logout } = useAuth();
@@ -110,6 +112,7 @@ function App() {
       />
       <Route path="/faculty" element={<FacultyDashboard />} />
       <Route path="/change-password" element={<ChangePasswordPage />} />
+      <Route path="/student/achievements" element={<StudentAchievementsPage />} />
 
         <Route
         path="/faculty/leave-requests"

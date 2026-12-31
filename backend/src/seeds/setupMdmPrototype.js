@@ -1,4 +1,4 @@
-require("dotenv").config();
+import "dotenv/config";
 import { randomInt } from "node:crypto";
 import dns from "node:dns";
 import mongoose from "mongoose";
