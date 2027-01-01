@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest, API_BASE_URL } from "../api";
 import { useAuth } from "../context/AuthContext.jsx";
+import PortalPageBrand from "../Components/PortalPageBrand";
 import "./StudentAchievementsPage.css";
 
 function formatValue(value) {
@@ -186,6 +187,7 @@ export default function StudentAchievementsPage() {
 
   return (
     <main className="ach-page">
+      <PortalPageBrand role="student" />
       <Link className="ach-back-link" to="/student">← Student dashboard</Link>
 
       <header className="ach-heading">
