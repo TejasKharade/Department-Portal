@@ -1,8 +1,20 @@
 .faculty-achievements { max-width: 1440px; width: min(100% - 48px, 1440px); }
 .faculty-ach-count, .faculty-ach-note { color: #65758a; font-size: 15px; }
 .faculty-ach-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-.faculty-ach-search { display: grid; gap: 6px; margin: 12px 0 20px; color: #173a5c; font-weight: 700; }
-.faculty-ach-search input { max-width: 440px; padding: 11px 14px; border: 1px solid #d4dce5; border-radius: 9px; font: inherit; }
+.faculty-ach-filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 14px 0 20px; }
+.faculty-ach-search { display: grid; gap: 6px; flex: 1 1 300px; max-width: 460px; color: #173a5c; font-weight: 700; }
+.faculty-ach-search-row { display: flex; gap: 8px; }
+.faculty-ach-search input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid #d4dce5; border-radius: 9px; font: inherit; }
+.faculty-ach-clear { padding: 10px 14px; border: 1px solid #d4dce5; border-radius: 9px; background: #fff; color: #34445b; font: inherit; font-weight: 600; cursor: pointer; }
+.faculty-ach-batches { display: grid; gap: 6px; color: #173a5c; font-weight: 700; }
+.faculty-ach-batch-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.faculty-ach-batch-btn { min-height: 42px; padding: 8px 14px; border: 1px solid #d4dce5; border-radius: 9px; background: #fff; color: #34445b; font: inherit; font-weight: 650; cursor: pointer; }
+.faculty-ach-batch-btn.active { border-color: #173a5c; background: #173a5c; color: #fff; }
+.faculty-achievements .ach-tile.is-empty:not(.active) { opacity: 0.72; }
+.faculty-achievements .ach-tile.has-records .faculty-ach-count { color: #155d63; font-weight: 700; }
+.faculty-ach-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.faculty-ach-toggle { min-height: 38px; padding: 8px 14px; border: 1px solid #d5e3ed; border-radius: 9px; background: #f0f6fa; color: #004880; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.faculty-ach-toggle:hover { background: #e1eef7; }
 .faculty-achievements button:disabled { opacity: .6; cursor: not-allowed; }
 .faculty-achievements .ach-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .faculty-achievements .ach-files li > span { overflow-wrap: anywhere; }
