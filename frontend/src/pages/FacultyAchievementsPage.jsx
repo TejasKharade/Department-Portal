@@ -16,7 +16,29 @@ export default function FacultyAchievementsPage() {
   const [loadedCategory, setLoadedCategory] = useState("");
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [batchFilter, setBatchFilter] = useState("ALL");
+  const [expandedIds, setExpandedIds] = useState(() => new Set());
   const [downloading, setDownloading] = useState(false);
+
+  function toggleExpanded(id) {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function renderDetailValue(value) {
+    const text = String(value || "");
+    if (/^https?:\/\/\S+$/i.test(text)) {
+      return <a href={text} target="_blank" rel="noreferrer">{text}</a>;
+    }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+      return <a href={`mailto:${text}`}>{text}</a>;
+    }
+    return text;
+  }
 
   useEffect(() => {
     if (!user?.facultyId) return undefined;
@@ -63,8 +85,14 @@ export default function FacultyAchievementsPage() {
   );
 
   const query = search.trim().toLowerCase();
-  const visible = records.filter((record) => [record.student?.name, record.student?.prn, record.student?.rollNo]
-    .some((value) => String(value || "").toLowerCase().includes(query)));
+  const visible = records.filter((record) => {
+    if (batchFilter !== "ALL" && String(record.student?.batch || "").toUpperCase() !== batchFilter) {
+      return false;
+    }
+    if (!query) return true;
+    return [record.student?.name, record.student?.prn, record.student?.rollNo]
+      .some((value) => String(value || "").toLowerCase().includes(query));
+  });
   const fields = categories[category]?.fields || [];
 
   return (
@@ -83,50 +111,101 @@ export default function FacultyAchievementsPage() {
       <section aria-label="Achievement categories">
         <div className="ach-section-heading"><h2>Choose a category</h2><p>Select a category to view its records.</p></div>
         <div className="ach-grid">
-          {Object.entries(categories).map(([key, value]) => (
-            <button type="button" key={key} aria-pressed={category === key}
-              className={`ach-tile ${category === key ? "active" : ""}`}
-              onClick={() => { setCategory(key); setSearch(""); setError(""); }}>
-              <strong>{value.label}</strong><span className="faculty-ach-count">{counts[key] || 0} records</span>
-            </button>
-          ))}
+          {Object.entries(categories).map(([key, value]) => {
+            const count = counts[key] || 0;
+            return (
+              <button type="button" key={key} aria-pressed={category === key}
+                className={`ach-tile ${category === key ? "active" : ""} ${count > 0 ? "has-records" : "is-empty"}`}
+                onClick={() => { setCategory(key); setSearch(""); setBatchFilter("ALL"); setExpandedIds(new Set()); setError(""); }}>
+                <strong>{value.label}</strong>
+                <span className="faculty-ach-count">{count} record{count === 1 ? "" : "s"}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
       <section className="ach-records" aria-label="Student achievement records">
         <div className="faculty-ach-toolbar">
           <div className="ach-section-heading">
             <h2>{categories[category]?.label || "Achievements"}</h2>
-            <p>Sorted by roll number · {loadedCategory === category ? records.length : 0} records</p>
+            <p>Sorted by roll number · {loadedCategory === category ? records.length : 0} record{records.length === 1 ? "" : "s"}</p>
           </div>
           <button type="button" className="ach-submit" onClick={downloadReport}
             disabled={downloading || loadedCategory !== category || !records.length}>
             {downloading ? "Preparing report…" : "Download Excel report"}
           </button>
         </div>
-        <label className="faculty-ach-search">Search student
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, PRN or roll number" />
-        </label>
+        <div className="faculty-ach-filters">
+          <label className="faculty-ach-search">Search student
+            <div className="faculty-ach-search-row">
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, PRN or roll number" />
+              {search && (
+                <button type="button" className="faculty-ach-clear" onClick={() => setSearch("")}>Clear</button>
+              )}
+            </div>
+          </label>
+          <div className="faculty-ach-batches" role="group" aria-label="Filter by batch">
+            <span>Batch</span>
+            <div className="faculty-ach-batch-pills">
+              {["ALL", "K", "L", "M", "N"].map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  aria-pressed={batchFilter === b}
+                  className={`faculty-ach-batch-btn ${batchFilter === b ? "active" : ""}`}
+                  onClick={() => setBatchFilter(b)}
+                >
+                  {b === "ALL" ? "All" : b}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
         {loadedCategory !== category ? <p className="ach-loading">Loading records…</p> : visible.length === 0 ? (
           <p className="ach-empty">No matching records.</p>
-        ) : <div className="ach-card-list">{visible.map((record) => (
+        ) : <div className="ach-card-list">{visible.map((record) => {
+          const isExpanded = expandedIds.has(record._id);
+          const summaryTitle = record.details?.title || record.details?.eventName || record.details?.activity ||
+            record.details?.institute || record.details?.subEvent || record.details?.companyName || "";
+          const fileCount = record.files?.length || 0;
+          return (
           <article className="ach-card" key={record._id}>
-            <header className="ach-card-header"><div>
-              <p className="ach-card-meta">Roll {record.student?.rollNo || "—"} · PRN {record.student?.prn || "—"} · Batch {record.student?.batch || "—"}</p>
-              <h3>{record.student?.name || "Student unavailable"}</h3>
-              {record.createdAt && <p className="ach-card-meta">Saved {new Date(record.createdAt).toLocaleDateString("en-IN")}</p>}
-            </div></header>
-            <dl className="ach-details">{fields.filter((field) => record.details?.[field.name]).map((field) => (
-              <div key={field.name}><dt>{field.label}</dt><dd>{record.details[field.name]}</dd></div>
-            ))}</dl>
-            {record.files?.length > 0 && <div className="ach-files"><h4>Attachments</h4><ul>
-              {record.files.map((file) => <li key={file._id}>
-                <span>{file.fileName}</span>
-                <FilePreviewActions file={file}
-                  path={`/faculty/achievements/${record._id}/files/${file._id}`} showDownload />
-              </li>)}
-            </ul></div>}
+            <header className="ach-card-header faculty-ach-card-head">
+              <div>
+                <p className="ach-card-meta">Roll {record.student?.rollNo || "—"} · PRN {record.student?.prn || "—"} · Batch {record.student?.batch || "—"}</p>
+                <h3>{record.student?.name || "Student unavailable"}</h3>
+                <p className="ach-card-meta">
+                  {summaryTitle ? `${summaryTitle} · ` : ""}
+                  {record.createdAt ? `Saved ${new Date(record.createdAt).toLocaleDateString("en-IN")}` : ""}
+                  {fileCount > 0 ? ` · ${fileCount} attachment${fileCount === 1 ? "" : "s"}` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="faculty-ach-toggle"
+                aria-expanded={isExpanded}
+                onClick={() => toggleExpanded(record._id)}
+              >
+                {isExpanded ? "Hide details" : "View details"}
+              </button>
+            </header>
+            {isExpanded && (
+              <>
+                <dl className="ach-details">{fields.filter((field) => record.details?.[field.name]).map((field) => (
+                  <div key={field.name}><dt>{field.label}</dt><dd>{renderDetailValue(record.details[field.name])}</dd></div>
+                ))}</dl>
+                {fileCount > 0 && <div className="ach-files"><h4>Attachments</h4><ul>
+                  {record.files.map((file) => <li key={file._id}>
+                    <span>{file.fileName}</span>
+                    <FilePreviewActions file={file}
+                      path={`/faculty/achievements/${record._id}/files/${file._id}`} showDownload />
+                  </li>)}
+                </ul></div>}
+              </>
+            )}
           </article>
-        ))}</div>}
+          );
+        })}</div>}
         <p className="faculty-ach-note">Excel exports include all records in the selected category, regardless of search.</p>
       </section>
     </main>
